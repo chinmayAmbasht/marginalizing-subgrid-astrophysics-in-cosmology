@@ -1,0 +1,573 @@
+budget: 1000
+n_used: 5
+n_records: 5
+counted_statuses:
+- presentable
+- scored
+- screened
+score: logZ_box (per-box evidence, higher is better)
+trials:
+- trial: T01
+  expr: -D*(((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))*(A + B*(k*D**0.5/k0)/(1 + (k*D**0.5/k0))) + C*(k/k1)**2/(1 + (k/k1)**2)
+    + E*(k/k1)**2/(1 + (k/k1)**2)**2)
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  hypothesis: 'T07 soft-tail sqrt(D) knee plus a D^1 small-scale core at one nl scale k1 with a linear shape basis (step C*W2(k/k1)
+    + bump E*y^2/(1+y^2)^2): unifies T10 and T11''s core terms; nests T10.'
+  predicted_logZ_box: null
+  predicted_chi2_mean: 7.0
+  submission: agentic_loop/stage0/candidates/T13.json
+  submitted: '2026-12-09 07:06:52'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 144338.5
+  single_best_coefficient: k0
+  logZ_box_empty: 64230.6
+  chi2_per_suite:
+    IllustrisTNG: 0.293
+    SIMBA: 2.067
+    Astrid: 0.38
+    Swift-EAGLE: 0.325
+  chi2_mean: 0.766
+  chi2_std: 0.752
+  L_zero_shot: 64.101
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.908
+    SIMBA: 234.452
+    Astrid: 12.297
+    Swift-EAGLE: 4.748
+  fold_mu:
+    IllustrisTNG:
+      A: 1.2159
+      B: 1.9844
+      C: -0.2441
+      E: 0.2228
+      k0: -0.2883
+      k1: -0.1507
+    SIMBA:
+      A: 1.7644
+      B: 1.9325
+      C: -0.47
+      E: 0.733
+      k0: -0.2001
+      k1: -0.0046
+    Astrid:
+      A: 1.9839
+      B: 1.1058
+      C: 0.142
+      E: -0.2201
+      k0: -0.1134
+      k1: -0.1819
+    Swift-EAGLE:
+      A: 0.9861
+      B: 1.6019
+      C: 0.3752
+      E: -0.3201
+      k0: -0.2327
+      k1: -0.252
+  residuals: agentic_loop/stage0/shard_1/residuals/T01.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  status: presentable
+  logZ_box: 144338.5
+  logZ_box_per_box: 38.7382
+  marginalized:
+  - k0
+  sigma_fold: 10632.5
+  ladder:
+  - R: []
+    logZ_box: 64230.6
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 144338.5
+    promoted: true
+    gain: 80107.9
+    threshold: 48790.9
+  - R:
+    - k0
+    - k1
+    logZ_box: 149066.7
+    promoted: false
+    gain: 4728.2
+    threshold: 10632.5
+  logZ_box_per_fold:
+    IllustrisTNG: 42286.8
+    SIMBA: 20196.8
+    Astrid: 40104.9
+    Swift-EAGLE: 41750.0
+  quadrature:
+    conv_max: 0.0042
+    tail_max: 0.1553
+    not_pd: 0
+    n_dense_grid: 83
+  seconds: 277
+- trial: T02
+  expr: -D*(((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + C*(k/k1)**4/(1 + (k/k1)**2)**2)
+  lin:
+  - A
+  - B
+  - C
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  hypothesis: 'T10 with a sharper D^1 core W2(k/k1)^2 (leading k^4): confines the inner-halo redistribution to small scales
+    so it stops over-suppressing k = 0.36 (TNG/Astrid) and k ~ 1-4 (TNG/Swift).'
+  predicted_logZ_box: null
+  predicted_chi2_mean: 7.3
+  submission: agentic_loop/stage0/candidates/T14.json
+  submitted: '2026-12-09 07:11:30'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 139343.3
+  single_best_coefficient: k0
+  logZ_box_empty: 59569.7
+  chi2_per_suite:
+    IllustrisTNG: 0.246
+    SIMBA: 2.135
+    Astrid: 0.319
+    Swift-EAGLE: 0.269
+  chi2_mean: 0.742
+  chi2_std: 0.804
+  L_zero_shot: 66.641
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.952
+    SIMBA: 244.572
+    Astrid: 12.678
+    Swift-EAGLE: 4.361
+  fold_mu:
+    IllustrisTNG:
+      A: 2.1462
+      B: 1.2661
+      C: -0.5442
+      k0: -0.1736
+      k1: -0.074
+    SIMBA:
+      A: 1.9754
+      B: 2.1014
+      C: -0.846
+      k0: -0.2
+      k1: 0.0186
+    Astrid:
+      A: 2.0226
+      B: 1.1242
+      C: 0.0689
+      k0: -0.085
+      k1: -0.1435
+    Swift-EAGLE:
+      A: 0.9501
+      B: 1.8984
+      C: 0.1733
+      k0: -0.2124
+      k1: -0.2129
+  residuals: agentic_loop/stage0/shard_1/residuals/T02.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  status: presentable
+  logZ_box: 139343.3
+  logZ_box_per_box: 37.3975
+  marginalized:
+  - k0
+  sigma_fold: 12455.1
+  ladder:
+  - R: []
+    logZ_box: 59569.7
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 139343.3
+    promoted: true
+    gain: 79773.6
+    threshold: 51113.7
+  - R:
+    - k0
+    - k1
+    logZ_box: 148154.0
+    promoted: false
+    gain: 8810.7
+    threshold: 12455.1
+  logZ_box_per_fold:
+    IllustrisTNG: 42256.5
+    SIMBA: 16297.1
+    Astrid: 38839.6
+    Swift-EAGLE: 41950.0
+  quadrature:
+    conv_max: 0.0024
+    tail_max: 0.1437
+    not_pd: 0
+    n_dense_grid: 130
+  seconds: 191
+- trial: T03
+  expr: -A*D*((f_b/Omega_b_over_Omega_m)*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1-(f_b/Omega_b_over_Omega_m))*((k*D**0.5/k0)**4/(1
+    + (k*D**0.5/k0)**4))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[orchestrator-proposed; Chi2Push X06, chi2-targeted; resubmitted to the main loop as T56 on 2026-11-14] T36
+    with sharp k^4 expelled-gas knee'
+  predicted_logZ_box: null
+  predicted_chi2_mean: null
+  submission: agentic_loop/stage0/candidates/T56.json
+  submitted: '2026-12-09 07:14:43'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 146570.8
+  single_best_coefficient: A
+  logZ_box_empty: 55206.4
+  chi2_per_suite:
+    IllustrisTNG: 0.257
+    SIMBA: 3.817
+    Astrid: 0.358
+    Swift-EAGLE: 0.317
+  chi2_mean: 1.187
+  chi2_std: 1.519
+  L_zero_shot: 69.02
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.468
+    SIMBA: 255.807
+    Astrid: 10.193
+    Swift-EAGLE: 5.612
+  fold_mu:
+    IllustrisTNG:
+      A: 0.1466
+      C: 2.136
+      E: -0.3929
+      k0: -0.5
+      k1: 0.5956
+    SIMBA:
+      A: -0.0547
+      C: 2.3314
+      E: -0.6108
+      k0: -0.425
+      k1: 0.6668
+    Astrid:
+      A: 0.176
+      C: 2.059
+      E: -0.7555
+      k0: -0.475
+      k1: 0.6907
+    Swift-EAGLE:
+      A: 0.6574
+      C: 1.6069
+      E: -0.4001
+      k0: -0.675
+      k1: 0.6192
+  residuals: agentic_loop/stage0/shard_1/residuals/T03.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  status: presentable
+  logZ_box: 146570.8
+  logZ_box_per_box: 39.3373
+  marginalized:
+  - A
+  sigma_fold: 9749.1
+  ladder:
+  - R: []
+    logZ_box: 55206.4
+    promoted: true
+  - R:
+    - A
+    logZ_box: 146570.8
+    promoted: true
+    gain: 91364.4
+    threshold: 53801.1
+  - R:
+    - A
+    - k0
+    logZ_box: 156160.7
+    promoted: false
+    gain: 9590.0
+    threshold: 9749.1
+  logZ_box_per_fold:
+    IllustrisTNG: 42465.6
+    SIMBA: 22071.4
+    Astrid: 40452.0
+    Swift-EAGLE: 41581.8
+  quadrature:
+    conv_max: 0.0042
+    tail_max: 0.3223
+    not_pd: 0
+    n_dense_grid: 261
+  seconds: 231
+- trial: T04
+  expr: -D*(((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + C*((k/k1)**2/(1 + (k/k1)**2)))
+  lin:
+  - A
+  - B
+  - C
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  hypothesis: T07 soft-tail sqrt(D) knee plus a D^1 small-scale core term C*D*W2(k/k1) at a D-independent scale; marginalized
+    C supplies the per-box second DOF.
+  predicted_logZ_box: null
+  predicted_chi2_mean: 7.8
+  submission: agentic_loop/stage0/candidates/T10.json
+  submitted: '2026-12-09 07:18:35'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 117723.9
+  single_best_coefficient: k1
+  logZ_box_empty: 64721.5
+  chi2_per_suite:
+    IllustrisTNG: 0.262
+    SIMBA: 2.475
+    Astrid: 0.392
+    Swift-EAGLE: 0.283
+  chi2_mean: 0.853
+  chi2_std: 0.938
+  L_zero_shot: 63.816
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.395
+    SIMBA: 229.9
+    Astrid: 13.026
+    Swift-EAGLE: 5.941
+  fold_mu:
+    IllustrisTNG:
+      A: 1.9942
+      B: -0.5648
+      C: 1.361
+      k0: -0.1242
+      k1: 0.1344
+    SIMBA:
+      A: 1.3051
+      B: 0.6277
+      C: 1.3698
+      k0: -0.35
+      k1: 0.4353
+    Astrid:
+      A: 2.1652
+      B: -0.8557
+      C: 1.8251
+      k0: -0.0733
+      k1: 0.4816
+    Swift-EAGLE:
+      A: 0.4785
+      B: 1.1308
+      C: 1.2606
+      k0: -0.2549
+      k1: 0.0649
+  residuals: agentic_loop/stage0/shard_1/residuals/T04.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  status: presentable
+  logZ_box: 148666.6
+  logZ_box_per_box: 39.8998
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 8313.3
+  ladder:
+  - R: []
+    logZ_box: 64721.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 117723.9
+    promoted: true
+    gain: 53002.3
+    threshold: 47475.1
+  - R:
+    - k1
+    - k0
+    logZ_box: 148666.6
+    promoted: true
+    gain: 30942.7
+    threshold: 23622.6
+  logZ_box_per_fold:
+    IllustrisTNG: 41960.6
+    SIMBA: 24741.9
+    Astrid: 40324.9
+    Swift-EAGLE: 41639.1
+  quadrature:
+    conv_max: 0.0037
+    tail_max: 0.3596
+    not_pd: 0
+    n_dense_grid: 785
+  seconds: 210
+- trial: T05
+  expr: -D*(A*((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2)) + B*((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))**2) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1
+    + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T23 (D^0.75 f_b/D core) with a linear mix of soft and sharp sqrt(D) knee, -D(A W2(x) + B W2(x)^2): knee sharpness
+    is suite-dependent (T25: k^4 helps TNG/Astrid k=0.36, hurts SIMBA/Swift), so let the k^2 low-k knee amplitude A be a per-box
+    DOF while B sets the sharp plateau.'
+  predicted_logZ_box: null
+  predicted_chi2_mean: 9.5
+  submission: agentic_loop/stage0/candidates/T28.json
+  submitted: '2026-12-09 07:22:06'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 142556.1
+  single_best_coefficient: k0
+  logZ_box_empty: 84541.5
+  chi2_per_suite:
+    IllustrisTNG: 0.322
+    SIMBA: 3.102
+    Astrid: 0.447
+    Swift-EAGLE: 0.288
+  chi2_mean: 1.04
+  chi2_std: 1.192
+  L_zero_shot: 52.954
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.456
+    SIMBA: 177.561
+    Astrid: 8.533
+    Swift-EAGLE: 16.268
+  fold_mu:
+    IllustrisTNG:
+      A: 2.7554
+      B: -1.4815
+      C: 0.9162
+      E: -0.4437
+      k0: -0.35
+      k1: 0.5742
+    SIMBA:
+      A: 1.7019
+      B: -0.4055
+      C: 0.8563
+      E: -0.5748
+      k0: -0.425
+      k1: 0.5974
+    Astrid:
+      A: 1.5973
+      B: -1.2419
+      C: 1.7903
+      E: -1.0208
+      k0: -0.4
+      k1: 0.7826
+    Swift-EAGLE:
+      A: 2.1563
+      B: -0.7424
+      C: 0.8207
+      E: -0.3164
+      k0: -0.525
+      k1: 0.5511
+  residuals: agentic_loop/stage0/shard_1/residuals/T05.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  status: presentable
+  logZ_box: 153229.1
+  logZ_box_per_box: 41.1243
+  marginalized:
+  - k0
+  - k1
+  sigma_fold: 4719.1
+  ladder:
+  - R: []
+    logZ_box: 84541.5
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 142556.1
+    promoted: true
+    gain: 58014.5
+    threshold: 34756.9
+  - R:
+    - k0
+    - k1
+    logZ_box: 153229.1
+    promoted: true
+    gain: 10673.0
+    threshold: 8482.9
+  logZ_box_per_fold:
+    IllustrisTNG: 41685.8
+    SIMBA: 31318.3
+    Astrid: 39985.2
+    Swift-EAGLE: 40239.8
+  quadrature:
+    conv_max: 0.0012
+    tail_max: 0.6467
+    not_pd: 0
+    n_dense_grid: 613
+  seconds: 301

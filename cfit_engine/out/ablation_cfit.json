@@ -1,0 +1,115 @@
+{
+ "sigma_fold_box": 1.6474771873322598,
+ "rank_one": "T59",
+ "rows": [
+  {
+   "name": "Agent loop",
+   "n_equations": 60,
+   "n_gate0_fail": 0,
+   "best": "T59",
+   "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.03125/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.03125/(f_b*k0))**2)))*(A*k0**0.484375 + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.00390625 - C*D*(sigma_8/0.8)**0.140625*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))",
+   "logZ_box": -0.17611379495437468,
+   "delta_box": 0.0,
+   "delta_sigma": 0.0,
+   "chi2_nu": 0.4159521913603664,
+   "L_map": 6.2392828704054955,
+   "marginalized": [
+    "A"
+   ],
+   "p": 6
+  },
+  {
+   "name": "Unconstrained symbolic regression, MSE selection",
+   "n_equations": 1,
+   "n_gate0_fail": 0,
+   "best": "U_c12",
+   "expr": "-A1*D*k**2/((f_b/Omega_b_over_Omega_m) + k/b0)**2",
+   "logZ_box": -15.834326355340847,
+   "delta_box": -15.658212560386474,
+   "delta_sigma": -9.50435774211941,
+   "chi2_nu": 2.6276730612453956,
+   "L_map": 42.04276897992633,
+   "marginalized": [],
+   "p": 2
+  },
+  {
+   "name": "Constrained symbolic regression, MSE selection",
+   "n_equations": 1,
+   "n_gate0_fail": 0,
+   "best": "C_c11",
+   "expr": "-A0*D*k**2*exp(-2*b1*((f_b/Omega_b_over_Omega_m) - exp(-(f_b/Omega_b_over_Omega_m)*b2)))/(k**2*exp(-2*b1*((f_b/Omega_b_over_Omega_m) - exp(-(f_b/Omega_b_over_Omega_m)*b2))) + 1)",
+   "logZ_box": -3.528395061728395,
+   "delta_box": -3.35228126677402,
+   "delta_sigma": -2.0347967744563,
+   "chi2_nu": 1.5711175695359316,
+   "L_map": 23.566763543038974,
+   "marginalized": [
+    "b2"
+   ],
+   "p": 3
+  },
+  {
+   "name": "Unconstrained symbolic regression, $\\log Z$ selection",
+   "n_equations": 23,
+   "n_gate0_fail": 21,
+   "best": "U_c11",
+   "expr": "-A0*D*k**4/((f_b/Omega_b_over_Omega_m) + k)**4",
+   "logZ_box": -13.456441223832527,
+   "delta_box": -13.280327428878154,
+   "delta_sigma": -8.061008389671745,
+   "chi2_nu": 2.326364708800569,
+   "L_map": 37.2218353408091,
+   "marginalized": [],
+   "p": 1
+  },
+  {
+   "name": "Constrained symbolic regression, $\\log Z$ selection",
+   "n_equations": 19,
+   "n_gate0_fail": 0,
+   "best": "C_c14",
+   "expr": "-A0*D*k**2*exp(-2*Omega_m - 2*((f_b/Omega_b_over_Omega_m) - exp(-(f_b/Omega_b_over_Omega_m)*b1))*exp(Omega_m))/(k**2*exp(-2*Omega_m - 2*((f_b/Omega_b_over_Omega_m) - exp(-(f_b/Omega_b_over_Omega_m)*b1))*exp(Omega_m)) + 1)",
+   "logZ_box": -1.5901771336553945,
+   "delta_box": -1.41406333870102,
+   "delta_sigma": -0.8583204365887432,
+   "chi2_nu": 0.6171075140918602,
+   "L_map": 9.256612711377903,
+   "marginalized": [
+    "b1"
+   ],
+   "p": 2
+  },
+  {
+   "name": "Seed-grammar enumeration",
+   "n_equations": 60,
+   "n_gate0_fail": 0,
+   "best": "G157",
+   "expr": "-D*(A1*Omega_b_over_Omega_m*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)))",
+   "logZ_box": -2.419753086419753,
+   "delta_box": -2.2436392914653784,
+   "delta_sigma": -1.3618636474708805,
+   "chi2_nu": 0.32644577343881265,
+   "L_map": 4.570240828143376,
+   "marginalized": [
+    "alpha",
+    "k1"
+   ],
+   "p": 4
+  },
+  {
+   "name": "Best seed form",
+   "n_equations": 1,
+   "n_gate0_fail": 0,
+   "best": "S2",
+   "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2)))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+   "logZ_box": -2.2475040257648957,
+   "delta_box": -2.071390230810521,
+   "delta_sigma": -1.257310417854525,
+   "chi2_nu": 0.25075593002425073,
+   "L_map": 3.761338950363761,
+   "marginalized": [
+    "k0"
+   ],
+   "p": 6
+  }
+ ]
+}

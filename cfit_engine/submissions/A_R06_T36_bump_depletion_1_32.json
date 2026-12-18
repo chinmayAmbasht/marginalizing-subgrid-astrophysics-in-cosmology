@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "Round 6 lane A on parent T36 (no improving sibling, so no combination): give the B-bump wavenumber a weak halo-depletion factor, u = k (Ob/Om) (s8/0.8)^(5/64) (d/0.3)^(1/32)/f_b with d = D/(Ob/Om), in both places u appears. Haloes that expelled a larger share of their baryons place the ejected-gas/depleted-halo transition slightly further in. Scratch rung-1 scan: p 1/64 -724.9, 3/128 -719.6, 1/32 -716.4, 5/128 -1092.7; SIMBA rises with p while Astrid stays in its high state up to 1/32.",
+ "predicted_logZ_cross": -716.4,
+ "predicted_chi2_mean": 0.17
+}

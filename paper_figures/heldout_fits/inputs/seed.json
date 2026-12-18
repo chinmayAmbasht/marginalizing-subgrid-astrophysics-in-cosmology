@@ -1,0 +1,29 @@
+{
+ "key": "S3",
+ "rank": null,
+ "name": "Best seed form",
+ "n_coeff": 6,
+ "marginalized": [
+  "k0",
+  "A"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 6.863719784773787,
+   "L_map": 4.0531553800913676
+  },
+  "SIMBA": {
+   "L_zero": 212.52291936067567,
+   "L_map": 25.10660521567318
+  },
+  "Astrid": {
+   "L_zero": 11.182353996213214,
+   "L_map": 4.0471721151592
+  },
+  "Swift-EAGLE": {
+   "L_zero": 8.873531463616386,
+   "L_map": 3.9673220507498503
+  }
+ },
+ "map_search": "multistart (run/multistart_map.py), 2026-12-14"
+}

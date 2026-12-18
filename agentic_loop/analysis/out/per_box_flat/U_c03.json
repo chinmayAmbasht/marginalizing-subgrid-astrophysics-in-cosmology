@@ -1,0 +1,114 @@
+{
+ "key": "U_c03",
+ "prior": "flat",
+ "coefficients": [
+  "A0"
+ ],
+ "n_coeff": 1,
+ "n_boxes": 3726,
+ "selected_R": [],
+ "score": 23424.13290917596,
+ "score_per_box": 6.286670131287161,
+ "path": [
+  [],
+  [
+   "A0"
+  ]
+ ],
+ "ladder": [
+  {
+   "R": [],
+   "total": 23424.13290917596,
+   "sigma_fold": 56375.50367579365,
+   "promoted": true
+  },
+  {
+   "R": [
+    "A0"
+   ],
+   "total": NaN,
+   "sigma_fold": NaN,
+   "gain": NaN,
+   "threshold": 56375.50367579365,
+   "promoted": false,
+   "candidates": {
+    "A0": NaN
+   }
+  }
+ ],
+ "sets": {
+  "": {
+   "total": 23424.13290917596,
+   "per_fold": {
+    "IllustrisTNG": 35350.62387598877,
+    "SIMBA": -78693.10582020393,
+    "Astrid": 32834.30688344455,
+    "Swift-EAGLE": 33932.30796994657
+   },
+   "sigma_fold": 56375.50367579365,
+   "conv_max": 0.0,
+   "tail_max": 0.0,
+   "not_pd": 0,
+   "n_dense_grid": 0,
+   "n_undefined": 0,
+   "n_unresolved": 0,
+   "outside_fraction_max": 0.0,
+   "resolution_max": 0.0
+  },
+  "A0": {
+   "total": NaN,
+   "per_fold": {
+    "IllustrisTNG": 34972.32442414282,
+    "SIMBA": NaN,
+    "Astrid": 32928.150005238014,
+    "Swift-EAGLE": 33621.21712570828
+   },
+   "sigma_fold": NaN,
+   "conv_max": 0.0,
+   "tail_max": 0.1727442697341199,
+   "not_pd": 918,
+   "n_dense_grid": 3722,
+   "bounds": {
+    "IllustrisTNG": {
+     "lower": [
+      -3.026061235269303
+     ],
+     "upper": [
+      -1.813174607608696
+     ]
+    },
+    "SIMBA": {
+     "lower": [
+      -3.026061235269303
+     ],
+     "upper": [
+      -3.026061235269303
+     ]
+    },
+    "Astrid": {
+     "lower": [
+      -3.026061235269303
+     ],
+     "upper": [
+      -1.8205356270022643
+     ]
+    },
+    "Swift-EAGLE": {
+     "lower": [
+      -3.026061235269303
+     ],
+     "upper": [
+      -1.8117802167597914
+     ]
+    }
+   },
+   "n_undefined": 0,
+   "n_unresolved": 0,
+   "outside_fraction_max": 3.3936499033105865e-14,
+   "resolution_max": 0.0008302771505555029
+  }
+ },
+ "gaussian_empty": 23424.13290917596,
+ "flat_equals_gaussian_empty": true,
+ "seconds": 8
+}

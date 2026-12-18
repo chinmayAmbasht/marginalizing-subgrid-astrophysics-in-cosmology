@@ -1,0 +1,22 @@
+{
+ "gate_quantity": "logZ_box_single_best",
+ "higher_is_better": true,
+ "gate_margin": 1000000000000.0,
+ "best_seed_value": 145255.2,
+ "rule": "trial needs logZ_box_single_best >= best logZ_box_single_best so far (seeds and earlier trials) - gate_margin to get the full per-box ladder; logZ_box_single_best = highest per-box evidence over single-coefficient sets (the ladder's first step); gate_margin = 1.10 * max over seeds of (best candidate value - seed value)",
+ "spearman_single_best_vs_logZ_box": {
+  "rho": 0.28571428571428564,
+  "p_value": 0.30193635132254926,
+  "n": 15
+ },
+ "spearman_L_zero_vs_minus_logZ_box": {
+  "rho": 0.13928571428571426,
+  "p_value": 0.6205460876279013,
+  "n": 15
+ },
+ "spearman_chi2_vs_minus_logZ_box": {
+  "rho": -0.14119755414742285,
+  "p_value": 0.615709131134363,
+  "n": 15
+ }
+}

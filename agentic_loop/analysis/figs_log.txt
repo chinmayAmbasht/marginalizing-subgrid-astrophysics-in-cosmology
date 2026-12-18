@@ -1,0 +1,34 @@
+== gaussian prior
+  152 forms, 453 predicted sets
+  $M=0$, best $\log Z_\mathrm{box}$: T20       R = []  score/box 27.694  L_MAP 42.82
+  $M=1$, best $\log Z_\mathrm{box}$: T50       R = ['k1']  score/box 40.656  L_MAP 18.26
+  $M=2$, best $\log Z_\mathrm{box}$: T64       R = ['k1', 'E']  score/box 43.145  L_MAP 16.39
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_gaussian_best_per_M_score.png
+  $M=0$, best $L_\mathrm{MAP}$: T20            R = []  score/box 27.694  L_MAP 42.82
+  $M=1$, best $L_\mathrm{MAP}$: T07            R = ['k1']  score/box 39.846  L_MAP 15.73
+  $M=2$, best $L_\mathrm{MAP}$: T48            R = ['k1', 'k0']  score/box 42.859  L_MAP 9.80
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_gaussian_best_per_M_Lmap.png
+  \#1: T64                                     R = ['k1', 'E']  score/box 43.145  L_MAP 16.39
+  \#2: T63                                     R = ['k1', 'E']  score/box 43.134  L_MAP 17.00
+  \#3: T62                                     R = ['k1', 'E']  score/box 43.096  L_MAP 17.01
+  \#4: T65                                     R = ['k1', 'E']  score/box 43.094  L_MAP 13.53
+  \#5: T56                                     R = ['k1', 'E']  score/box 43.083  L_MAP 17.11
+  \#6: T58                                     R = ['k1', 'E']  score/box 43.068  L_MAP 17.10
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_gaussian_top_forms.png
+== flat prior
+  152 forms, 453 predicted sets
+  $M=0$, best $\log Z_\mathrm{box}$: T20       R = []  score/box 27.694  L_MAP 42.82
+  $M=1$, best $\log Z_\mathrm{box}$: T65       R = ['k1']  score/box 40.824  L_MAP 16.48
+  $M=2$, best $\log Z_\mathrm{box}$: T65       R = ['k1', 'k0']  score/box 42.980  L_MAP 8.50
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_flat_best_per_M_score.png
+  $M=0$, best $L_\mathrm{MAP}$: T20            R = []  score/box 27.694  L_MAP 42.82
+  $M=1$, best $L_\mathrm{MAP}$: S4             R = ['k0']  score/box 39.588  L_MAP 14.95
+  $M=2$, best $L_\mathrm{MAP}$: T50            R = ['k1', 'k0']  score/box 42.974  L_MAP 8.07
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_flat_best_per_M_Lmap.png
+  \#1: T65                                     R = ['k1', 'k0']  score/box 42.980  L_MAP 8.50
+  \#2: T50                                     R = ['k1', 'k0']  score/box 42.974  L_MAP 8.07
+  \#3: T64                                     R = ['k1', 'k0']  score/box 42.961  L_MAP 8.60
+  \#4: T54                                     R = ['k1', 'k0']  score/box 42.902  L_MAP 8.51
+  \#5: T62                                     R = ['k1', 'k0']  score/box 42.822  L_MAP 8.42
+  \#6: T47                                     R = ['k1', 'k0']  score/box 42.820  L_MAP 8.32
+  <repository root>/agentic_loop/analysis/figs/heldout_fits_flat_top_forms.png

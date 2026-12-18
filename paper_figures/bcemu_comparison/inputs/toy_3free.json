@@ -1,0 +1,29 @@
+{
+ "key": "toy_3free",
+ "rank": null,
+ "name": "Toy model",
+ "n_coeff": 5,
+ "marginalized": [
+  "toy_R_far",
+  "toy_phi",
+  "toy_a"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 4.3539396541099435,
+   "L_map": 0.6619642952966791
+  },
+  "SIMBA": {
+   "L_zero": 202.3074374620108,
+   "L_map": 15.282782904964344
+  },
+  "Astrid": {
+   "L_zero": 5.186602011784291,
+   "L_map": 1.2179874893638882
+  },
+  "Swift-EAGLE": {
+   "L_zero": 3.7020519349955276,
+   "L_map": 0.7471845313537523
+  }
+ }
+}

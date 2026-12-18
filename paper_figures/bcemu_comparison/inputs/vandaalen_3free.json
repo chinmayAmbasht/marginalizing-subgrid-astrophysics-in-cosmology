@@ -1,0 +1,29 @@
+{
+ "key": "vandaalen_3free",
+ "rank": null,
+ "name": "van Daalen+20 (refit)",
+ "n_coeff": 5,
+ "marginalized": [
+  "b",
+  "C",
+  "A"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 100.38264859395477,
+   "L_map": 1.4971613688557635
+  },
+  "SIMBA": {
+   "L_zero": 222.6493965192244,
+   "L_map": 78.06681686699955
+  },
+  "Astrid": {
+   "L_zero": 110.76016686233254,
+   "L_map": 4.446090811381208
+  },
+  "Swift-EAGLE": {
+   "L_zero": 113.22976031979674,
+   "L_map": 1.3394809275293393
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "key": "T46",
+ "logZ_cross": 58629.243136256155,
+ "sigma_fold": 47550.48619074625,
+ "per_fold_logZ": {
+  "IllustrisTNG": 38715.13961946448,
+  "SIMBA": -56646.8072193929,
+  "Astrid": 39691.82320265971,
+  "Swift-EAGLE": 36869.087533524864
+ },
+ "marginalized": [],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 58629.243136256155
+  },
+  {
+   "R": [
+    "C"
+   ],
+   "logZ_cross": 88616.01075493508
+  }
+ ],
+ "n_coeff": 5,
+ "engine": "vsurvey_polished",
+ "seconds": 3
+}

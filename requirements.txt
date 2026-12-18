@@ -1,0 +1,9 @@
+# Versions the paper's results were reproduced with (Python 3.12). The figures also need a LaTeX installation
+# (usetex labels; the paper PDFs go through the pgf backend and pdflatex).
+numpy>=2.0
+scipy>=1.14
+matplotlib>=3.9
+h5py>=3.11
+sympy>=1.13
+pyyaml>=6.0
+scikit-learn>=1.5        # only for the random-forest row of the held-out heatmap

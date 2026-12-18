@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m**2/0.16 - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))",
+ "lin": ["A", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T34 with the retained-gas plateau amplitude E*Obm replaced by E*Obm**2/0.16: the plateau scales as the square of the cosmic baryon fraction, absorbing more cross-box plateau scatter at the fold mean (stride-60 chi2 0.81 vs 1.04, pair total within noise).",
+ "predicted_logZ_box": 159000, "predicted_chi2_mean": 0.81}

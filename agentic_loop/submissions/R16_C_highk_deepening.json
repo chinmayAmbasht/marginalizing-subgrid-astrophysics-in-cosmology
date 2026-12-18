@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3)) - G*D*((k/5)**4/(1 + (k/5)**4))",
+ "lin": ["A", "C", "E", "G"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "G": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "Parent T38 plus a fixed-wavenumber, deficit-scaled inner-halo deepening -G*D*(k/5)^4/(1+(k/5)^4): all held-out suites are under-suppressed at k>=6, and a term fixed in k is learned by the population prior (fold mu G 0.73-0.90) without moving the per-box k0/k1 knees.",
+ "predicted_logZ_box": 160300, "predicted_chi2_mean": 0.82}

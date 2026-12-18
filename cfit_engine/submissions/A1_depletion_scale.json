@@ -1,0 +1,10 @@
+{
+ "expr": "-D*((k*(D/Omega_b_over_Omega_m)**0.5/k0)**2/(1 + (k*(D/Omega_b_over_Omega_m)**0.5/k0)**2))*(A + B*(k*(D/Omega_b_over_Omega_m)**0.5/k0)/(1 + k*(D/Omega_b_over_Omega_m)**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.03, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "Seed S4 with the low-k displacement scale set by the baryon depletion d = D/(Omega_b/Omega_m) (x = k sqrt(d)/k0) instead of sqrt(D): the low-k amplitude follows D*d, which fits SIMBA and Astrid at k <= 0.6 much better than D^2.",
+ "predicted_logZ_cross": -8000,
+ "predicted_chi2_mean": 0.09
+}

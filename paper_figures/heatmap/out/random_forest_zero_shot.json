@@ -1,0 +1,26 @@
+{
+  "model": "random forest (bench.rf_fit), trained on the three other suites",
+  "covariance": "C_fit,b^(-j)",
+  "suites": {
+    "IllustrisTNG": {
+      "L_zero": 4.171326534070422,
+      "n_boxes": 943
+    },
+    "SIMBA": {
+      "L_zero": 215.73567256840846,
+      "n_boxes": 918
+    },
+    "Astrid": {
+      "L_zero": 10.925037383967439,
+      "n_boxes": 927
+    },
+    "Swift-EAGLE": {
+      "L_zero": 5.371541944847495,
+      "n_boxes": 938
+    }
+  },
+  "pooled": {
+    "L_zero": 58.27829424010525,
+    "n_boxes": 3726
+  }
+}

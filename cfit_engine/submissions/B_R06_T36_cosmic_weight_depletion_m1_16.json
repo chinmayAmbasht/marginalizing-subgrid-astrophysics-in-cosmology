@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*(D/Omega_b_over_Omega_m/0.3)**-0.0625*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "T36 with the cosmic-baryon step weight Ob/Om multiplied by (d/0.3)^(-1/16), d = D/(Ob/Om): in haloes that lost a larger share of their baryons, less of the deficit stays in the large-scale cosmic channel and more goes into the depleted step. Amplitude-like weight only, so k^2 onset and bounded high-k end unchanged.",
+ "predicted_logZ_cross": -774.3,
+ "predicted_chi2_mean": 0.17
+}

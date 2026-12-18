@@ -1,0 +1,254 @@
+{
+ "boxes": "Omega_b/Omega_m in [0.10, 0.25], every suite",
+ "fold_rule": "median of the all-free fits of the training boxes",
+ "prior": "none",
+ "free": {
+  "rank1": [
+   "k1",
+   "E",
+   "A"
+  ],
+  "toy": [
+   "k1",
+   "E",
+   "A"
+  ],
+  "vandaalen": [
+   "b",
+   "C",
+   "A"
+  ],
+  "bcemu": [
+   "log10Mc",
+   "thej",
+   "deta"
+  ]
+ },
+ "suites": {
+  "IllustrisTNG": {
+   "boxes": 735,
+   "rank1": {
+    "L_fit_mean": 0.6991552086409196,
+    "L_fit_median": 0.4517234407363973,
+    "L_0_mean": 7.251788868952543,
+    "L_0_median": 5.378390556198601,
+    "rms_median": 0.005935149513532582,
+    "rms_zero_shot_median": 0.04681215093617332,
+    "at_bound_share": 0.09659863945578231
+   },
+   "toy": {
+    "L_fit_mean": 0.6619642952966791,
+    "L_fit_median": 0.4060942076238018,
+    "L_0_mean": 4.3539396541099435,
+    "L_0_median": 2.9322266325186948,
+    "rms_median": 0.004974545349901035,
+    "rms_zero_shot_median": 0.03950547660106889,
+    "at_bound_share": 0.06666666666666667,
+    "rank1_lower_loss_share": 0.39591836734693875,
+    "rank1_lower_rms_share": 0.3306122448979592
+   },
+   "vandaalen": {
+    "L_fit_mean": 1.4971613688557635,
+    "L_fit_median": 0.6652583185623975,
+    "L_0_mean": 100.38264859395477,
+    "L_0_median": 40.00419600040546,
+    "rms_median": 0.009182680416544202,
+    "rms_zero_shot_median": 0.2750154385108508,
+    "at_bound_share": 0.6326530612244898,
+    "rank1_lower_loss_share": 0.7292517006802721,
+    "rank1_lower_rms_share": 0.7523809523809524
+   },
+   "bcemu": {
+    "L_fit_mean": 1.1466247623326697,
+    "L_fit_median": 0.8398488261865641,
+    "L_0_mean": 3.717154402323752,
+    "L_0_median": 2.5535573348846965,
+    "rms_median": 0.011011135408310281,
+    "rms_zero_shot_median": 0.044971572286830845,
+    "at_bound_share": 0.2585034013605442,
+    "rank1_lower_loss_share": 0.817687074829932,
+    "rank1_lower_rms_share": 0.7836734693877551
+   }
+  },
+  "SIMBA": {
+   "boxes": 734,
+   "rank1": {
+    "L_fit_mean": 10.884875969887807,
+    "L_fit_median": 7.160717585731186,
+    "L_0_mean": 226.14895530321917,
+    "L_0_median": 87.77930976801105,
+    "rms_median": 0.029931056578737764,
+    "rms_zero_shot_median": 0.06565474002755885,
+    "at_bound_share": 0.02452316076294278
+   },
+   "toy": {
+    "L_fit_mean": 15.282782904964344,
+    "L_fit_median": 9.05040628976586,
+    "L_0_mean": 202.3074374620108,
+    "L_0_median": 79.39540581351463,
+    "rms_median": 0.03370586833911067,
+    "rms_zero_shot_median": 0.07297093336645274,
+    "at_bound_share": 0.043596730245231606,
+    "rank1_lower_loss_share": 0.6539509536784741,
+    "rank1_lower_rms_share": 0.5871934604904632
+   },
+   "vandaalen": {
+    "L_fit_mean": 78.06681686699955,
+    "L_fit_median": 45.81962699980192,
+    "L_0_mean": 222.6493965192244,
+    "L_0_median": 99.5779274836919,
+    "rms_median": 0.08704199511338673,
+    "rms_zero_shot_median": 0.19030452070046208,
+    "at_bound_share": 0.9809264305177112,
+    "rank1_lower_loss_share": 0.9877384196185286,
+    "rank1_lower_rms_share": 0.9128065395095368
+   },
+   "bcemu": {
+    "L_fit_mean": 46.71540225177642,
+    "L_fit_median": 22.089493134474928,
+    "L_0_mean": 236.3077177850631,
+    "L_0_median": 118.52737380981188,
+    "rms_median": 0.06351266209870969,
+    "rms_zero_shot_median": 0.1628633188614232,
+    "at_bound_share": 0.9073569482288828,
+    "rank1_lower_loss_share": 0.9141689373297003,
+    "rank1_lower_rms_share": 0.7629427792915532
+   }
+  },
+  "Astrid": {
+   "boxes": 735,
+   "rank1": {
+    "L_fit_mean": 1.1919649510737433,
+    "L_fit_median": 0.3819397266746816,
+    "L_0_mean": 4.9883975884953955,
+    "L_0_median": 2.6818858961211705,
+    "rms_median": 0.008167953113721673,
+    "rms_zero_shot_median": 0.0335031781604458,
+    "at_bound_share": 0.12380952380952381
+   },
+   "toy": {
+    "L_fit_mean": 1.2179874893638882,
+    "L_fit_median": 0.364582090122107,
+    "L_0_mean": 5.186602011784291,
+    "L_0_median": 2.271333305855008,
+    "rms_median": 0.0070291605959262714,
+    "rms_zero_shot_median": 0.03252695068333692,
+    "at_bound_share": 0.16598639455782313,
+    "rank1_lower_loss_share": 0.41904761904761906,
+    "rank1_lower_rms_share": 0.3442176870748299
+   },
+   "vandaalen": {
+    "L_fit_mean": 4.446090811381208,
+    "L_fit_median": 0.6503072447341478,
+    "L_0_mean": 110.76016686233254,
+    "L_0_median": 66.13055381298956,
+    "rms_median": 0.011482877899915919,
+    "rms_zero_shot_median": 0.3694410319355055,
+    "at_bound_share": 0.7891156462585034,
+    "rank1_lower_loss_share": 0.7891156462585034,
+    "rank1_lower_rms_share": 0.7278911564625851
+   },
+   "bcemu": {
+    "L_fit_mean": 2.5073592041506116,
+    "L_fit_median": 0.9985631734902446,
+    "L_0_mean": 15.950924365354156,
+    "L_0_median": 8.533852516986983,
+    "rms_median": 0.013584203907710023,
+    "rms_zero_shot_median": 0.0998031566373851,
+    "at_bound_share": 0.4489795918367347,
+    "rank1_lower_loss_share": 0.8312925170068027,
+    "rank1_lower_rms_share": 0.6925170068027211
+   }
+  },
+  "Swift-EAGLE": {
+   "boxes": 735,
+   "rank1": {
+    "L_fit_mean": 0.8313426628024972,
+    "L_fit_median": 0.5631690570295224,
+    "L_0_mean": 6.235426792121801,
+    "L_0_median": 4.531963316417087,
+    "rms_median": 0.00911226321878941,
+    "rms_zero_shot_median": 0.0432741369434152,
+    "at_bound_share": 0.11156462585034013
+   },
+   "toy": {
+    "L_fit_mean": 0.7471845313537523,
+    "L_fit_median": 0.48690158442359144,
+    "L_0_mean": 3.7020519349955276,
+    "L_0_median": 2.5456853587574395,
+    "rms_median": 0.007373590871343289,
+    "rms_zero_shot_median": 0.033100867933992306,
+    "at_bound_share": 0.10884353741496598,
+    "rank1_lower_loss_share": 0.24217687074829933,
+    "rank1_lower_rms_share": 0.22040816326530613
+   },
+   "vandaalen": {
+    "L_fit_mean": 1.3394809275293393,
+    "L_fit_median": 0.6417200601145195,
+    "L_0_mean": 113.22976031979674,
+    "L_0_median": 42.45918287648493,
+    "rms_median": 0.010063113059478457,
+    "rms_zero_shot_median": 0.284740824143108,
+    "at_bound_share": 0.6095238095238096,
+    "rank1_lower_loss_share": 0.6136054421768707,
+    "rank1_lower_rms_share": 0.5877551020408164
+   },
+   "bcemu": {
+    "L_fit_mean": 1.210592956405742,
+    "L_fit_median": 0.8454983227748751,
+    "L_0_mean": 4.502497641785138,
+    "L_0_median": 3.063493570675031,
+    "rms_median": 0.01258755533902525,
+    "rms_zero_shot_median": 0.053410669162333106,
+    "at_bound_share": 0.3360544217687075,
+    "rank1_lower_loss_share": 0.7482993197278912,
+    "rank1_lower_rms_share": 0.7006802721088435
+   }
+  },
+  "pooled": {
+   "boxes": 2939,
+   "rank1": {
+    "L_fit_mean": 3.399288579941396,
+    "L_fit_median": 0.7715479730108409,
+    "L_0_mean": 61.10000303878756,
+    "L_0_median": 6.043490638246716,
+    "rms_median": 0.010217553506674703,
+    "rms_zero_shot_median": 0.04601642794546662,
+    "at_bound_share": 0.08914596801633208
+   },
+   "toy": {
+    "L_fit_mean": 4.473803281563238,
+    "L_fit_median": 0.6780955035175404,
+    "L_0_mean": 53.83700761952019,
+    "L_0_median": 3.9315914598469113,
+    "rms_median": 0.00861470605935626,
+    "rms_zero_shot_median": 0.04256198468017423,
+    "at_bound_share": 0.09629125552909153,
+    "rank1_lower_loss_share": 0.4276964954066009,
+    "rank1_lower_rms_share": 0.37053419530452536
+   },
+   "vandaalen": {
+    "L_fit_mean": 21.318085204010174,
+    "L_fit_median": 1.2176649415282499,
+    "L_0_mean": 136.72626751974568,
+    "L_0_median": 58.939782717932815,
+    "rms_median": 0.015498459351593151,
+    "rms_zero_shot_median": 0.258706888433896,
+    "at_bound_share": 0.7529772031303165,
+    "rank1_lower_loss_share": 0.7798570942497448,
+    "rank1_lower_rms_share": 0.7451514120449132
+   },
+   "bcemu": {
+    "L_fit_mean": 12.883487339614607,
+    "L_fit_median": 1.2445742951490173,
+    "L_0_mean": 65.06132647675797,
+    "L_0_median": 5.941674155093943,
+    "rms_median": 0.015494430454177144,
+    "rms_zero_shot_median": 0.07622430649531402,
+    "at_bound_share": 0.48758080979925145,
+    "rank1_lower_loss_share": 0.8278325961211296,
+    "rank1_lower_rms_share": 0.7349438584552569
+   }
+  }
+ }
+}

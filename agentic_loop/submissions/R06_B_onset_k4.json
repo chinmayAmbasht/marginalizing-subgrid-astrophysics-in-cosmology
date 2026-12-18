@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A","B","C","E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A":"amplitude","B":"amplitude","C":"amplitude","E":"amplitude","k0":"scale","k1":"scale"},
+ "features": ["D","f_b"],
+ "hypothesis": "T03 with the ejection onset x^3/(1+x^2)^1.5 replaced by x^4/(1+x^2)^2: steeper k^4 onset, same saturation; the k^2 retained-gas term carries the largest scales, improving the SIMBA fold-mean fit and evening the 1-coef fold totals.",
+ "predicted_logZ_box": 155500, "predicted_chi2_mean": 0.77}

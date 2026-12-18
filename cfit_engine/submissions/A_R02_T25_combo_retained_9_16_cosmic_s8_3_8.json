@@ -1,0 +1,13 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {
+  "k0": {"lo": 0.1, "hi": 30, "spacing": "log"},
+  "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}
+ },
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m", "sigma_8"],
+ "hypothesis": "Combine rule, round 2: T25 (outer prefactor -D (d/0.3)^(1/16)) plus T23's retained-gas amplitude E f_b ((Ob/Om)/0.16)^(9/16) plus T24's larger sigma_8 power in the cosmic-baryon wavenumber, taken as q = 3/8 (on T24's plateau; +7 nats over q = 1/2 in the combination). Scratch: pairs fall to Astrid's low state, the triple keeps it high; full ladder -810.8 with A marginalized. Amplitude and wavenumber changes only.",
+ "predicted_logZ_cross": -810.8,
+ "predicted_chi2_mean": 0.17
+}

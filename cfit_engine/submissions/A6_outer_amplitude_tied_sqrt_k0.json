@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2/(1 + (k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "T15 (bump + inner wavenumber y = k (D/0.05)^0.75 (sigma_8/0.8)/k1) with the large-scale outer amplitude tied to the feedback reach, A sqrt(k0): the low-k limit of the displaced-gas term then scales as A k0^(-3/2) instead of k0^(-2), so a suite with a far reach (small k0, SIMBA) is not over-predicted for the others and TNG/Swift get their low-k relief; one freed A covers the held-out suite. Scratch engine -1924.5 with {A}.",
+ "predicted_logZ_cross": -1924.5,
+ "predicted_chi2_mean": 0.2
+}

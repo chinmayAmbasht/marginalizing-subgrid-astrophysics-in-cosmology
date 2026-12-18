@@ -1,0 +1,28 @@
+{
+ "key": "T64",
+ "rank": null,
+ "name": "Rank 1, $M=1$",
+ "n_coeff": 5,
+ "marginalized": [
+  "k1"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 9.34069824091755,
+   "L_map": 3.7590143428493445
+  },
+  "SIMBA": {
+   "L_zero": 192.11217503311303,
+   "L_map": 39.82182399003173
+  },
+  "Astrid": {
+   "L_zero": 7.4166185346166,
+   "L_map": 7.033645749481191
+  },
+  "Swift-EAGLE": {
+   "L_zero": 12.520200193990469,
+   "L_map": 5.213406522392436
+  }
+ },
+ "map_search": "multistart (run/multistart_map.py), 2026-12-14"
+}

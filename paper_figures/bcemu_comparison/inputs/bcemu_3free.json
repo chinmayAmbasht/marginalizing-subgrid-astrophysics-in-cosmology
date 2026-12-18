@@ -1,0 +1,29 @@
+{
+ "key": "bcemu_3free",
+ "rank": null,
+ "name": "BCemu",
+ "n_coeff": 7,
+ "marginalized": [
+  "log10Mc",
+  "thej",
+  "deta"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 3.717154402323752,
+   "L_map": 1.1466247623326697
+  },
+  "SIMBA": {
+   "L_zero": 236.3077177850631,
+   "L_map": 46.71540225177642
+  },
+  "Astrid": {
+   "L_zero": 15.950924365354156,
+   "L_map": 2.5073592041506116
+  },
+  "Swift-EAGLE": {
+   "L_zero": 4.502497641785138,
+   "L_map": 1.210592956405742
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(Omega_b_over_Omega_m/0.16)**-0.0625*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {
+  "k0": {"lo": 0.1, "hi": 30, "spacing": "log"},
+  "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}
+ },
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m", "sigma_8"],
+ "hypothesis": "Round 5 lane C on parent T34: add an Omega_b/Omega_m power to the inner deficit amplitude, -C D ((Ob/Om)/0.16)^(-1/16) (sigma_8/0.8)^(1/8) k1^(17/64), i.e. C D Omega_m^(1/16) at fixed Omega_b: in a deeper-potential box the same halo baryon deficit removes slightly more inner power. Targets SIMBA's low-Omega_m tail (scratch SIMBA +17); Astrid stays high only at p = -1/16.",
+ "predicted_logZ_cross": -756.7,
+ "predicted_chi2_mean": 0.17
+}

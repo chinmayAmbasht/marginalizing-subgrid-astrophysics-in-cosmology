@@ -1,0 +1,7242 @@
+budget: 60
+n_used: 60
+n_records: 60
+counted_statuses:
+- presentable
+- scored
+- screened
+trials:
+- trial: T01
+  expr: -D*((k*(D/Omega_b_over_Omega_m)**0.5/k0)**2/(1 + (k*(D/Omega_b_over_Omega_m)**0.5/k0)**2))*(A + B*(k*(D/Omega_b_over_Omega_m)**0.5/k0)/(1
+    + k*(D/Omega_b_over_Omega_m)**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.03
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Seed S4 with the low-k displacement scale set by the baryon depletion d = D/(Omega_b/Omega_m) (x = k sqrt(d)/k0)
+    instead of sqrt(D): the low-k amplitude follows D*d, which fits SIMBA and Astrid at k <= 0.6 much better than D^2.'
+  predicted_logZ_cross: -8000
+  predicted_chi2_mean: 0.09
+  submitted: '2026-12-04 15:02:31'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: L_zero_shot
+    value: 56.492
+    threshold: 58.787
+    best_before: 47.674
+    factor: 1.2331
+    passed: true
+  chi2_per_suite:
+    IllustrisTNG: 0.105
+    SIMBA: 1.084
+    Astrid: 0.1
+    Swift-EAGLE: 0.054
+  chi2_mean: 0.335
+  chi2_std: 0.432
+  L_zero_shot: 56.492
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.742
+    SIMBA: 215.211
+    Astrid: 5.088
+    Swift-EAGLE: 2.926
+  fold_mu:
+    IllustrisTNG:
+      A: -0.329
+      B: 1.719
+      C: 1.0452
+      E: -0.186
+      k0: -0.3354
+      k1: 0.5853
+    SIMBA:
+      A: 0.1166
+      B: 0.9775
+      C: 1.1816
+      E: -0.2845
+      k0: -0.1465
+      k1: 0.5749
+    Astrid:
+      A: -0.261
+      B: 1.4517
+      C: 0.9076
+      E: -0.7077
+      k0: -0.2835
+      k1: 0.6814
+    Swift-EAGLE:
+      A: -0.4844
+      B: 2.0245
+      C: 0.6721
+      E: -0.3503
+      k0: -0.3487
+      k1: 0.5673
+  residuals: cfit_engine/harness/residuals/T01.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -10884.2
+  marginalized:
+  - k0
+  sigma_fold: 10657.2
+  ladder:
+  - R: []
+    logZ_cross: -85512.8
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -10884.2
+    promoted: true
+  - R:
+    - k0
+    - E
+    logZ_cross: -7405.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2893.7
+    SIMBA: -18686.1
+    Astrid: 1837.9
+    Swift-EAGLE: 3070.2
+  L_map: 3.354
+  L_map_per_fold:
+    IllustrisTNG: 1.046
+    SIMBA: 10.835
+    Astrid: 0.998
+    Swift-EAGLE: 0.538
+  seconds: 488
+- trial: T02
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/(f_b*k0))/(1 + k*Omega_b_over_Omega_m/(f_b*k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Best seed S2 with the feedback reach set by the inverse retained baryon fraction: x = k (Omega_b/Omega_m)/(f_b
+    k0) instead of k sqrt(D)/k0. Per-box reach fits show k_r follows f_b/(Omega_b/Omega_m) within every suite and barely follows
+    sqrt(D); this shrinks SIMBA''s k0 offset from the training suites.'
+  predicted_logZ_cross: -7000
+  predicted_chi2_mean: 0.13
+  submitted: '2026-12-04 15:17:01'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: L_zero_shot
+    value: 19.071
+    threshold: 58.787
+    best_before: 47.674
+    factor: 1.2331
+    passed: true
+  chi2_per_suite:
+    IllustrisTNG: 0.125
+    SIMBA: 0.103
+    Astrid: 0.147
+    Swift-EAGLE: 0.152
+  chi2_mean: 0.132
+  chi2_std: 0.019
+  L_zero_shot: 19.071
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.947
+    SIMBA: 44.929
+    Astrid: 3.043
+    Swift-EAGLE: 12.367
+  fold_mu:
+    IllustrisTNG:
+      A: 2.2332
+      B: -1.1016
+      C: 0.5942
+      E: -0.3556
+      k0: 0.5086
+      k1: -0.1145
+    SIMBA:
+      A: 2.4191
+      B: -1.4894
+      C: 0.603
+      E: -0.5615
+      k0: 0.6148
+      k1: 0.0348
+    Astrid:
+      A: 0.3271
+      B: 0.8988
+      C: 0.7574
+      E: -0.688
+      k0: 0.3452
+      k1: 0.4931
+    Swift-EAGLE:
+      A: 1.9799
+      B: -0.5598
+      C: 0.1931
+      E: -0.4584
+      k0: 0.4703
+      k1: -0.1581
+  residuals: cfit_engine/harness/residuals/T02.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -5027.8
+  marginalized:
+  - E
+  sigma_fold: 8051.0
+  ladder:
+  - R: []
+    logZ_cross: -17059.4
+    promoted: true
+  - R:
+    - E
+    logZ_cross: -5027.8
+    promoted: true
+  - R:
+    - E
+    - k0
+    logZ_cross: -3374.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3030.7
+    SIMBA: -13318.7
+    Astrid: 2200.2
+    Swift-EAGLE: 3060.0
+  L_map: 1.318
+  L_map_per_fold:
+    IllustrisTNG: 1.245
+    SIMBA: 1.033
+    Astrid: 1.474
+    Swift-EAGLE: 1.519
+  seconds: 500
+- trial: T03
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*(D*Omega_b_over_Omega_m/f_b)**0.5/k0)**2/(1
+    + (k*(D*Omega_b_over_Omega_m/f_b)**0.5/k0)**2)))*(A + B*(k*(D*Omega_b_over_Omega_m/f_b)**0.5/k0)/(1 + (k*(D*Omega_b_over_Omega_m/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Seed S2 with the feedback reach x = k sqrt(D)/k0 replaced by x = k sqrt(D (Omega_b/Omega_m)/f_b)/k0: the displacement
+    length grows with the halo baryon deficit divided by the retained fraction f_b/(Omega_b/Omega_m), so low-f_b suites (SIMBA)
+    reach larger scales at the same D. Low-k limit -A D^2 (Omega_b/Omega_m)/f_b k^2/k0^2.'
+  predicted_logZ_cross: -11200
+  predicted_chi2_mean: 0.15
+  submitted: '2026-12-04 15:25:24'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  chi2_per_suite:
+    IllustrisTNG: 0.126
+    SIMBA: 0.304
+    Astrid: 0.09
+    Swift-EAGLE: 0.096
+  chi2_mean: 0.154
+  chi2_std: 0.088
+  L_zero_shot: 31.415
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.401
+    SIMBA: 113.053
+    Astrid: 4.346
+    Swift-EAGLE: 2.859
+  fold_mu:
+    IllustrisTNG:
+      A: 3.0675
+      B: -0.616
+      C: -0.4979
+      E: -0.4843
+      k0: -0.2487
+      k1: 0.3084
+    SIMBA:
+      A: 3.4766
+      B: -0.9682
+      C: -0.6837
+      E: -0.6051
+      k0: -0.0757
+      k1: 0.5371
+    Astrid:
+      A: 1.5739
+      B: 0.8996
+      C: -0.3848
+      E: -0.6922
+      k0: -0.2747
+      k1: 0.3337
+    Swift-EAGLE:
+      A: 3.5199
+      B: -0.3287
+      C: -1.2942
+      E: -0.417
+      k0: -0.2304
+      k1: 0.185
+  residuals: cfit_engine/harness/residuals/T03.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  seconds: 103
+  screened_by_lzero_gate:
+    quantity: L_zero_shot
+    value: 31.415
+    threshold: 23.516
+    best_before: 19.071
+    factor: 1.2331
+    passed: false
+  rescored_after_gate_change: true
+  logZ_single_best: -11216.8
+  single_best_coefficient: C
+  logZ_cross: -11216.8
+  marginalized:
+  - C
+  sigma_fold: 10570.2
+  ladder:
+  - R: []
+    logZ_cross: -39500.6
+    promoted: true
+  - R:
+    - C
+    logZ_cross: -11216.8
+    promoted: true
+  - R:
+    - C
+    - k1
+    logZ_cross: -4226.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2632.6
+    SIMBA: -18629.1
+    Astrid: 1601.7
+    Swift-EAGLE: 3178.0
+  L_map: 1.541
+  L_map_per_fold:
+    IllustrisTNG: 1.264
+    SIMBA: 3.039
+    Astrid: 0.895
+    Swift-EAGLE: 0.965
+  rescore_seconds: 366
+- trial: T04
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*D**0.5/k0)**2/(1
+    + (k*D**0.5/k0)**2)))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.5/k1)**2/(1 + k*(D/0.05)**0.5/k1)**2)
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Seed S2 with the inner (high-k) term''s sharp transition y^2/(1+y^2) replaced by the broad y^2/(1+y)^2 and
+    its scale y = k sqrt(D/0.05)/k1: the inner gas profile spreads over a decade in k, which steadies the k0-conditioned transfer
+    of the training population to SIMBA.'
+  predicted_logZ_cross: -7900
+  predicted_chi2_mean: 0.13
+  submitted: '2026-12-04 15:27:11'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  chi2_per_suite:
+    IllustrisTNG: 0.058
+    SIMBA: 0.709
+    Astrid: 0.161
+    Swift-EAGLE: 0.076
+  chi2_mean: 0.251
+  chi2_std: 0.267
+  L_zero_shot: 51.459
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.581
+    SIMBA: 191.093
+    Astrid: 4.943
+    Swift-EAGLE: 4.218
+  fold_mu:
+    IllustrisTNG:
+      A: 1.6202
+      B: 0.9661
+      C: -0.0123
+      E: -0.8137
+      k0: -0.4624
+      k1: 0.2573
+    SIMBA:
+      A: 0.8984
+      B: 1.6428
+      C: 0.3147
+      E: -0.6472
+      k0: -0.389
+      k1: 0.3378
+    Astrid:
+      A: 0.8051
+      B: 1.3866
+      C: 0.4699
+      E: -1.5682
+      k0: -0.4679
+      k1: 0.506
+    Swift-EAGLE:
+      A: 0.8276
+      B: 1.502
+      C: 0.1477
+      E: -0.7325
+      k0: -0.5641
+      k1: 0.5564
+  residuals: cfit_engine/harness/residuals/T04.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  seconds: 112
+  screened_by_lzero_gate:
+    quantity: L_zero_shot
+    value: 51.459
+    threshold: 23.516
+    best_before: 19.071
+    factor: 1.2331
+    passed: false
+  rescored_after_gate_change: true
+  logZ_single_best: -7872.7
+  single_best_coefficient: k0
+  logZ_cross: -7872.7
+  marginalized:
+  - k0
+  sigma_fold: 9121.2
+  ladder:
+  - R: []
+    logZ_cross: -76319.9
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -7872.7
+    promoted: true
+  - R:
+    - k0
+    - B
+    logZ_cross: -7363.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2919.2
+    SIMBA: -15612.1
+    Astrid: 1633.8
+    Swift-EAGLE: 3186.5
+  L_map: 2.509
+  L_map_per_fold:
+    IllustrisTNG: 0.584
+    SIMBA: 7.089
+    Astrid: 1.607
+    Swift-EAGLE: 0.757
+  rescore_seconds: 325
+- trial: T05
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T02 (retained-fraction reach x = k (Omega_b/Omega_m)/(f_b k0)) with the scale-dependent amplitude B x/(1+x)
+    replaced by B x^2/(1+x^2): the extra suppression of the ejected gas switches on with the same k^2 onset and reach as the
+    displaced-gas weight, so the low-k limit is set by A alone. Scratch engine: L_zero 18.46, log Z -5295 with C marginalized.'
+  predicted_logZ_cross: -5295
+  predicted_chi2_mean: 0.13
+  submitted: '2026-12-04 16:08:49'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: L_zero_shot
+    value: 18.459
+    threshold: 23.516
+    best_before: 19.071
+    factor: 1.2331
+    passed: true
+  chi2_per_suite:
+    IllustrisTNG: 0.156
+    SIMBA: 0.116
+    Astrid: 0.089
+    Swift-EAGLE: 0.182
+  chi2_mean: 0.136
+  chi2_std: 0.036
+  L_zero_shot: 18.459
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.835
+    SIMBA: 45.087
+    Astrid: 3.021
+    Swift-EAGLE: 10.894
+  fold_mu:
+    IllustrisTNG:
+      A: 2.3662
+      B: -1.0134
+      C: 0.7134
+      E: -0.32
+      k0: 0.5564
+      k1: -0.058
+    SIMBA:
+      A: 2.35
+      B: -0.9995
+      C: 0.5429
+      E: -0.5548
+      k0: 0.6631
+      k1: 0.0473
+    Astrid:
+      A: 1.2019
+      B: -0.073
+      C: 0.7751
+      E: -0.6561
+      k0: 0.4674
+      k1: 0.5477
+    Swift-EAGLE:
+      A: 2.4876
+      B: -0.9129
+      C: 0.2816
+      E: -0.4281
+      k0: 0.5818
+      k1: -0.0879
+  residuals: cfit_engine/harness/residuals/T05.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -5295.2
+  marginalized:
+  - C
+  sigma_fold: 8214.3
+  ladder:
+  - R: []
+    logZ_cross: -15906.6
+    promoted: true
+  - R:
+    - C
+    logZ_cross: -5295.2
+    promoted: true
+  - R:
+    - C
+    - E
+    logZ_cross: -4633.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3021.6
+    SIMBA: -13632.8
+    Astrid: 2256.8
+    Swift-EAGLE: 3059.2
+  L_map: 1.356
+  L_map_per_fold:
+    IllustrisTNG: 1.557
+    SIMBA: 1.161
+    Astrid: 0.891
+    Swift-EAGLE: 1.816
+  seconds: 488
+- trial: T06
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*((A + B*(k*Omega_b_over_Omega_m/(f_b*k0)))/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30.0
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30.0
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T02 with the outer amplitude A + B x/(1+x) rewritten as (A + B x)/(1+x), x = k (Omega_b/Omega_m)/(f_b k0):
+    A is the suppression amplitude where the feedback reach is small (large scales), B where it is large. Same function space
+    as T02 (B_T02 = B - A), so Stage 1 and the good mode are kept, but the ladder can marginalize the large-scale amplitude
+    on its own (direction 1/(1+x)), which T02 could not.'
+  predicted_logZ_cross: -5449
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 16:31:51'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -5449.366
+    threshold: -18806.6
+    best_before: -5027.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -5449.4
+  single_best_coefficient: k1
+  chi2_per_suite:
+    IllustrisTNG: 0.192
+    SIMBA: 0.207
+    Astrid: 0.155
+    Swift-EAGLE: 0.206
+  chi2_mean: 0.19
+  chi2_std: 0.021
+  L_zero_shot: 19.483
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.733
+    SIMBA: 47.63
+    Astrid: 3.043
+    Swift-EAGLE: 11.527
+  fold_mu:
+    IllustrisTNG:
+      A: 2.2345
+      B: 1.1332
+      C: 0.5886
+      E: -0.3548
+      k0: 0.5096
+      k1: -0.1132
+    SIMBA:
+      A: 2.3633
+      B: 0.8262
+      C: 0.6803
+      E: -0.5884
+      k0: 0.5895
+      k1: 0.0499
+    Astrid:
+      A: 0.3293
+      B: 1.2266
+      C: 0.7508
+      E: -0.6882
+      k0: 0.347
+      k1: 0.4927
+    Swift-EAGLE:
+      A: 1.9992
+      B: 1.4504
+      C: 0.1746
+      E: -0.4488
+      k0: 0.4792
+      k1: -0.1603
+  residuals: cfit_engine/harness/residuals/T06.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -5449.4
+  marginalized:
+  - k1
+  sigma_fold: 8239.1
+  ladder:
+  - R: []
+    logZ_cross: -17804.7
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -5449.4
+    promoted: true
+  - R:
+    - k1
+    - E
+    logZ_cross: -3974.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2970.5
+    SIMBA: -13707.4
+    Astrid: 2208.3
+    Swift-EAGLE: 3079.2
+  L_map: 1.9
+  L_map_per_fold:
+    IllustrisTNG: 1.916
+    SIMBA: 2.074
+    Astrid: 1.551
+    Swift-EAGLE: 2.058
+  seconds: 404
+- trial: T07
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))) + (E*f_b
+    - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T02 with the scale-dependent amplitude B x/(1+x) evaluated on the coefficient-free retained-fraction wavenumber
+    u = k (Omega_b/Omega_m)/f_b instead of the fitted reach x = u/k0: the reach k0 sets only where the displaced-gas weight
+    switches on, the extra suppression of the ejected gas grows with the retention-scaled wavenumber in every suite. Decoupling
+    the amplitude shape from k0 removes the A/B-k0 trade that made SIMBA need a joint three-coefficient move.'
+  predicted_logZ_cross: -4566
+  predicted_chi2_mean: 0.14
+  submitted: '2026-12-04 16:45:48'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -4565.862
+    threshold: -18806.6
+    best_before: -5027.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -4565.9
+  single_best_coefficient: E
+  chi2_per_suite:
+    IllustrisTNG: 0.116
+    SIMBA: 0.13
+    Astrid: 0.128
+    Swift-EAGLE: 0.145
+  chi2_mean: 0.13
+  chi2_std: 0.01
+  L_zero_shot: 17.995
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.328
+    SIMBA: 43.162
+    Astrid: 3.126
+    Swift-EAGLE: 12.363
+  fold_mu:
+    IllustrisTNG:
+      A: 4.2864
+      B: -2.6748
+      C: 0.4755
+      E: -0.3423
+      k0: 0.5234
+      k1: -0.078
+    SIMBA:
+      A: 4.5184
+      B: -3.1799
+      C: 0.5258
+      E: -0.5544
+      k0: 0.6383
+      k1: 0.0816
+    Astrid:
+      A: 0.7612
+      B: 0.5574
+      C: 0.625
+      E: -0.6664
+      k0: 0.4247
+      k1: 0.4913
+    Swift-EAGLE:
+      A: 3.6169
+      B: -1.849
+      C: 0.1428
+      E: -0.4578
+      k0: 0.4761
+      k1: -0.1223
+  residuals: cfit_engine/harness/residuals/T07.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -4565.9
+  marginalized:
+  - E
+  sigma_fold: 7849.7
+  ladder:
+  - R: []
+    logZ_cross: -15049.9
+    promoted: true
+  - R:
+    - E
+    logZ_cross: -4565.9
+    promoted: true
+  - R:
+    - E
+    - k0
+    logZ_cross: -2884.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3022.5
+    SIMBA: -12903.4
+    Astrid: 2265.7
+    Swift-EAGLE: 3049.3
+  L_map: 1.297
+  L_map_per_fold:
+    IllustrisTNG: 1.157
+    SIMBA: 1.297
+    Astrid: 1.285
+    Swift-EAGLE: 1.449
+  seconds: 450
+- trial: T08
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))) + (E*Omega_b_over_Omega_m
+    - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T07 with the inner amplitude written E (Omega_b/Omega_m) - C D instead of E f_b - C D (same function space):
+    the per-box free direction becomes the cosmic-fraction inner amplitude (E) or the deficit amplitude (C); scratch engine:
+    {C} gives the best SIMBA fold so far (-12414) but costs Swift, {E} gives -4959.'
+  predicted_logZ_cross: -4959
+  predicted_chi2_mean: 0.107
+  submitted: '2026-12-04 17:01:50'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -4958.942
+    threshold: -18344.7
+    best_before: -4565.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -4958.9
+  single_best_coefficient: E
+  chi2_per_suite:
+    IllustrisTNG: 0.116
+    SIMBA: 0.126
+    Astrid: 0.127
+    Swift-EAGLE: 0.06
+  chi2_mean: 0.107
+  chi2_std: 0.028
+  L_zero_shot: 18.374
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.153
+    SIMBA: 42.965
+    Astrid: 3.108
+    Swift-EAGLE: 14.27
+  fold_mu:
+    IllustrisTNG:
+      A: 4.3115
+      B: -2.696
+      C: 0.1197
+      E: -0.3463
+      k0: 0.5245
+      k1: -0.0751
+    SIMBA:
+      A: 4.4588
+      B: -3.1681
+      C: 0.0096
+      E: -0.5609
+      k0: 0.6246
+      k1: 0.0867
+    Astrid:
+      A: 0.7575
+      B: 0.57
+      C: -0.0418
+      E: -0.6624
+      k0: 0.427
+      k1: 0.4894
+    Swift-EAGLE:
+      A: 3.5524
+      B: -1.8451
+      C: -0.2748
+      E: -0.4709
+      k0: 0.4589
+      k1: -0.1112
+  residuals: cfit_engine/harness/residuals/T08.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -4958.9
+  marginalized:
+  - E
+  sigma_fold: 7780.7
+  ladder:
+  - R: []
+    logZ_cross: -15763.2
+    promoted: true
+  - R:
+    - E
+    logZ_cross: -4958.9
+    promoted: true
+  - R:
+    - E
+    - k0
+    logZ_cross: -3106.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3015.7
+    SIMBA: -12902.5
+    Astrid: 2299.4
+    Swift-EAGLE: 2628.5
+  L_map: 1.074
+  L_map_per_fold:
+    IllustrisTNG: 1.161
+    SIMBA: 1.263
+    Astrid: 1.271
+    Swift-EAGLE: 0.601
+  seconds: 591
+- trial: T09
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*(Omega_b_over_Omega_m/f_b)**0.75)/(1 + (k*(Omega_b_over_Omega_m/f_b)**0.75)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T07 with the coefficient-free amplitude wavenumber u = k (Omega_b/Omega_m)/f_b replaced by u = k ((Omega_b/Omega_m)/f_b)^(3/4):
+    the extra suppression of the ejected gas grows on a retention-scaled wavenumber whose length follows the inverse retained
+    fraction less than linearly, so low-retention SIMBA boxes are not pushed as far; the reach k0 keeps T02''s linear law.
+    Scratch engine: log Z -4312 with E marginalized, L_zero 18.97; stable for a fixed scale 0.8-1.25 (-4515 to -4312).'
+  predicted_logZ_cross: -4312
+  predicted_chi2_mean: 0.13
+  submitted: '2026-12-04 17:14:11'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -4312.022
+    threshold: -18344.7
+    best_before: -4565.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -4312.0
+  single_best_coefficient: E
+  chi2_per_suite:
+    IllustrisTNG: 0.117
+    SIMBA: 0.173
+    Astrid: 0.091
+    Swift-EAGLE: 0.13
+  chi2_mean: 0.128
+  chi2_std: 0.03
+  L_zero_shot: 18.974
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.605
+    SIMBA: 43.095
+    Astrid: 3.525
+    Swift-EAGLE: 16.672
+  fold_mu:
+    IllustrisTNG:
+      A: 4.6239
+      B: -3.0964
+      C: 0.455
+      E: -0.3455
+      k0: 0.514
+      k1: -0.0284
+    SIMBA:
+      A: 4.888
+      B: -3.6698
+      C: 0.5095
+      E: -0.5706
+      k0: 0.659
+      k1: 0.1336
+    Astrid:
+      A: 0.4981
+      B: 0.7503
+      C: 0.7142
+      E: -0.6841
+      k0: 0.3285
+      k1: 0.4973
+    Swift-EAGLE:
+      A: 3.8874
+      B: -2.2897
+      C: 0.2196
+      E: -0.4616
+      k0: 0.42
+      k1: -0.0599
+  residuals: cfit_engine/harness/residuals/T09.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -4312.0
+  marginalized:
+  - E
+  sigma_fold: 7575.3
+  ladder:
+  - R: []
+    logZ_cross: -16884.7
+    promoted: true
+  - R:
+    - E
+    logZ_cross: -4312.0
+    promoted: true
+  - R:
+    - E
+    - k0
+    logZ_cross: -2532.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3016.0
+    SIMBA: -12425.2
+    Astrid: 2140.6
+    Swift-EAGLE: 2956.6
+  L_map: 1.278
+  L_map_per_fold:
+    IllustrisTNG: 1.166
+    SIMBA: 1.734
+    Astrid: 0.909
+    Swift-EAGLE: 1.301
+  seconds: 464
+- trial: T10
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))) + (E*f_b/k0**2.0
+    - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T07 with the inner (high-k) f_b amplitude tied to the feedback reach: E f_b/k0^2 instead of E f_b. The high-k
+    plateau of the ejected gas then scales as 1/k0^2, like the k^2 coefficient of the outer displaced-gas term, so a suite
+    whose feedback reaches farther (small k0, SIMBA) is also more suppressed at high k. Same Stage-1 function space per suite
+    (k0 is suite-level); it changes the population of the inner amplitude and the conditional path of the marginalized coefficient.
+    Scratch engine: -3857 with k1.'
+  predicted_logZ_cross: -3857
+  predicted_chi2_mean: 0.141
+  submitted: '2026-12-04 17:26:38'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -3857.126
+    threshold: -18090.8
+    best_before: -4312.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -3857.1
+  single_best_coefficient: k1
+  chi2_per_suite:
+    IllustrisTNG: 0.116
+    SIMBA: 0.159
+    Astrid: 0.152
+    Swift-EAGLE: 0.139
+  chi2_mean: 0.141
+  chi2_std: 0.016
+  L_zero_shot: 18.787
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.714
+    SIMBA: 40.971
+    Astrid: 3.622
+    Swift-EAGLE: 14.843
+  fold_mu:
+    IllustrisTNG:
+      A: 4.0149
+      B: -2.4693
+      C: 0.5594
+      E: -3.5351
+      k0: 0.4981
+      k1: -0.0782
+    SIMBA:
+      A: 4.2148
+      B: -2.9784
+      C: 0.6402
+      E: -5.8116
+      k0: 0.604
+      k1: 0.0836
+    Astrid:
+      A: 0.2956
+      B: 0.8076
+      C: 0.8327
+      E: -4.9521
+      k0: 0.3376
+      k1: 0.5072
+    Swift-EAGLE:
+      A: 3.341
+      B: -1.7851
+      C: 0.3114
+      E: -1.5196
+      k0: 0.3846
+      k1: -0.1003
+  residuals: cfit_engine/harness/residuals/T10.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -3857.1
+  marginalized:
+  - k1
+  sigma_fold: 7375.4
+  ladder:
+  - R: []
+    logZ_cross: -16562.5
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -3857.1
+    promoted: true
+  - R:
+    - k1
+    - E
+    logZ_cross: -3312.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3004.2
+    SIMBA: -12006.9
+    Astrid: 2083.9
+    Swift-EAGLE: 3061.7
+  L_map: 1.415
+  L_map_per_fold:
+    IllustrisTNG: 1.156
+    SIMBA: 1.587
+    Astrid: 1.523
+    Swift-EAGLE: 1.392
+  seconds: 373
+- trial: T11
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) +
+    (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T07 with the scale-dependent amplitude B u/(1+u) replaced by a bump B u/(1+u)^2 on the same coefficient-free
+    retained-fraction wavenumber u = k (Omega_b/Omega_m)/f_b: the extra suppression from the ejected gas acts only around
+    the retention scale and switches off at small scales where the inner halo-gas term sets S, so B becomes a mid-k (0.6-2.4
+    h/Mpc) direction, where SIMBA is more suppressed than its neighbours at matched features.'
+  predicted_logZ_cross: -3240
+  predicted_chi2_mean: 0.15
+  submitted: '2026-12-04 17:32:54'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -3239.737
+    threshold: -17635.9
+    best_before: -3857.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -3239.7
+  single_best_coefficient: B
+  chi2_per_suite:
+    IllustrisTNG: 0.208
+    SIMBA: 0.174
+    Astrid: 0.168
+    Swift-EAGLE: 0.221
+  chi2_mean: 0.193
+  chi2_std: 0.022
+  L_zero_shot: 21.634
+  L_zero_shot_per_fold:
+    IllustrisTNG: 19.792
+    SIMBA: 55.219
+    Astrid: 3.962
+    Swift-EAGLE: 7.565
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4815
+      B: 3.6564
+      C: 0.559
+      E: -0.3202
+      k0: 0.375
+      k1: -0.1195
+    SIMBA:
+      A: 1.3295
+      B: 4.5257
+      C: 0.4948
+      E: -0.5291
+      k0: 0.5046
+      k1: 0.0278
+    Astrid:
+      A: 1.3845
+      B: -1.7723
+      C: 0.6347
+      E: -0.6376
+      k0: 0.299
+      k1: 0.4847
+    Swift-EAGLE:
+      A: 1.7403
+      B: 5.1686
+      C: 0.069
+      E: -0.4206
+      k0: 0.6103
+      k1: -0.1462
+  residuals: cfit_engine/harness/residuals/T11.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -3239.7
+  marginalized:
+  - B
+  sigma_fold: 7020.3
+  ladder:
+  - R: []
+    logZ_cross: -21769.1
+    promoted: true
+  - R:
+    - B
+    logZ_cross: -3239.7
+    promoted: true
+  - R:
+    - B
+    - k1
+    logZ_cross: -2974.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2829.2
+    SIMBA: -11328.5
+    Astrid: 2237.6
+    Swift-EAGLE: 3021.9
+  L_map: 1.926
+  L_map_per_fold:
+    IllustrisTNG: 2.079
+    SIMBA: 1.739
+    Astrid: 1.68
+    Swift-EAGLE: 2.206
+  seconds: 455
+- trial: T12
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*(Omega_b_over_Omega_m/f_b)**0.75)/(1 + (k*(Omega_b_over_Omega_m/f_b)**0.75)))
+    - C*D*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parsimony test: T09 without the retained-baryon inner term E f_b, so the high-k suppression is set by the deficit
+    alone, -C D y^2/(1+y^2); 5 coefficients. Tests how much of T09''s evidence the f_b-driven high-k amplitude carries.'
+  predicted_logZ_cross: -7292
+  predicted_chi2_mean: 0.15
+  submitted: '2026-12-04 17:42:12'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -7291.554
+    threshold: -17018.5
+    best_before: -3239.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -7291.6
+  single_best_coefficient: k1
+  chi2_per_suite:
+    IllustrisTNG: 0.035
+    SIMBA: 0.164
+    Astrid: 0.05
+    Swift-EAGLE: 0.099
+  chi2_mean: 0.087
+  chi2_std: 0.05
+  L_zero_shot: 19.418
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.199
+    SIMBA: 49.414
+    Astrid: 7.552
+    Swift-EAGLE: 14.508
+  fold_mu:
+    IllustrisTNG:
+      A: 5.1111
+      B: -3.5762
+      C: 0.6966
+      k0: 0.5467
+      k1: 0.1993
+    SIMBA:
+      A: 6.6689
+      B: -5.1497
+      C: 0.8028
+      k0: 0.7076
+      k1: 0.1214
+    Astrid:
+      A: 1.4652
+      B: -0.1508
+      C: 1.3626
+      k0: 0.3028
+      k1: 0.4363
+    Swift-EAGLE:
+      A: 5.4121
+      B: -3.5787
+      C: 0.4423
+      k0: 0.4558
+      k1: -0.0863
+  residuals: cfit_engine/harness/residuals/T12.md
+  n_coeff: 5
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -7291.6
+  marginalized:
+  - k1
+  sigma_fold: 8218.9
+  ladder:
+  - R: []
+    logZ_cross: -17616.3
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -7291.6
+    promoted: true
+  - R:
+    - k1
+    - k0
+    logZ_cross: -5407.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2552.5
+    SIMBA: -14099.3
+    Astrid: 1238.5
+    Swift-EAGLE: 3016.7
+  L_map: 0.96
+  L_map_per_fold:
+    IllustrisTNG: 0.388
+    SIMBA: 1.805
+    Astrid: 0.554
+    Swift-EAGLE: 1.091
+  seconds: 342
+- trial: T13
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**(1/3)/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**(1/3)/f_b))**2)
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T11 with the bump wavenumber u = k (Omega_b/Omega_m)/f_b multiplied by (sigma_8/0.8)^(1/3): the ejected-gas
+    suppression peaks at a length scale that grows like the halo radius R ~ M^(1/3), with the characteristic halo mass growing
+    in proportion to sigma_8. Low-k limit and high-k end unchanged; first sigma_8 use that keeps the good mode.'
+  predicted_logZ_cross: -2886
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 18:07:11'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -2886.172
+    threshold: -17018.5
+    best_before: -3239.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -2886.2
+  single_best_coefficient: B
+  chi2_per_suite:
+    IllustrisTNG: 0.207
+    SIMBA: 0.169
+    Astrid: 0.168
+    Swift-EAGLE: 0.211
+  chi2_mean: 0.188
+  chi2_std: 0.02
+  L_zero_shot: 20.073
+  L_zero_shot_per_fold:
+    IllustrisTNG: 18.344
+    SIMBA: 50.937
+    Astrid: 4.354
+    Swift-EAGLE: 6.657
+  fold_mu:
+    IllustrisTNG:
+      A: 1.5881
+      B: 1.6411
+      C: 0.5474
+      E: -0.3274
+      k0: 0.3252
+      k1: -0.091
+    SIMBA:
+      A: 1.4558
+      B: 3.0595
+      C: 0.4574
+      E: -0.5269
+      k0: 0.4622
+      k1: 0.0425
+    Astrid:
+      A: 1.4188
+      B: -1.921
+      C: 0.6178
+      E: -0.6405
+      k0: 0.2652
+      k1: 0.4866
+    Swift-EAGLE:
+      A: 1.8427
+      B: 3.4409
+      C: 0.0519
+      E: -0.4177
+      k0: 0.5914
+      k1: -0.1245
+  residuals: cfit_engine/harness/residuals/T13.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -2886.2
+  marginalized:
+  - B
+  sigma_fold: 6849.6
+  ladder:
+  - R: []
+    logZ_cross: -18877.5
+    promoted: true
+  - R:
+    - B
+    logZ_cross: -2886.2
+    promoted: true
+  - R:
+    - B
+    - k1
+    logZ_cross: -2602.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2818.1
+    SIMBA: -10984.3
+    Astrid: 2253.6
+    Swift-EAGLE: 3026.4
+  L_map: 1.885
+  L_map_per_fold:
+    IllustrisTNG: 2.066
+    SIMBA: 1.687
+    Astrid: 1.679
+    Swift-EAGLE: 2.107
+  seconds: 409
+- trial: T14
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) +
+    (E*f_b - C*D*k1**0.5)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T11 with the inner deficit amplitude tied to the inner transition scale, -C D sqrt(k1) y^2/(1+y^2): the deficit-driven
+    plateau grows as sqrt(k1) and its k^2 coefficient falls as k1^(-3/2), so the Stage-2 population predicts SIMBA at its
+    suite-level ceiling with no held-out data and one freed B recovers TNG/Swift.'
+  predicted_logZ_cross: -2670
+  predicted_chi2_mean: 0.181
+  submitted: '2026-12-04 18:14:00'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -2669.944
+    threshold: -16665.0
+    best_before: -2886.2
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -2669.9
+  single_best_coefficient: B
+  chi2_per_suite:
+    IllustrisTNG: 0.255
+    SIMBA: 0.145
+    Astrid: 0.115
+    Swift-EAGLE: 0.209
+  chi2_mean: 0.181
+  chi2_std: 0.055
+  L_zero_shot: 15.489
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.584
+    SIMBA: 38.454
+    Astrid: 4.396
+    Swift-EAGLE: 6.523
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4831
+      B: 3.6587
+      C: 0.2555
+      E: -0.3205
+      k0: 0.3757
+      k1: -0.1231
+    SIMBA:
+      A: 1.3828
+      B: 4.7966
+      C: 0.1603
+      E: -0.5216
+      k0: 0.5107
+      k1: 0.0236
+    Astrid:
+      A: 1.3999
+      B: -1.3874
+      C: 0.3167
+      E: -0.6456
+      k0: 0.3074
+      k1: 0.4833
+    Swift-EAGLE:
+      A: 1.7536
+      B: 5.3776
+      C: 0.0006
+      E: -0.4265
+      k0: 0.6167
+      k1: -0.1453
+  residuals: cfit_engine/harness/residuals/T14.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -2669.9
+  marginalized:
+  - B
+  sigma_fold: 6810.1
+  ladder:
+  - R: []
+    logZ_cross: -10388.2
+    promoted: true
+  - R:
+    - B
+    logZ_cross: -2669.9
+    promoted: true
+  - R:
+    - B
+    - C
+    logZ_cross: -2285.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2818.8
+    SIMBA: -10871.1
+    Astrid: 2299.7
+    Swift-EAGLE: 3082.6
+  L_map: 1.812
+  L_map_per_fold:
+    IllustrisTNG: 2.555
+    SIMBA: 1.451
+    Astrid: 1.148
+    Swift-EAGLE: 2.092
+  seconds: 445
+- trial: T15
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) +
+    (E*f_b - C*D)*((k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2/(1 + (k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T11 with the inner (halo-gas) wavenumber y = k (D/0.05)^0.75/k1 multiplied by sigma_8/0.8: at higher sigma_8
+    the gas-holding haloes are more massive and larger, so the bound-gas suppression saturates at larger lengths. Smooth scan
+    p = 0.25-1.0 in the scratch engine (-3385 to -2223).'
+  predicted_logZ_cross: -2223
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 18:21:27'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -2223.064
+    threshold: -16448.7
+    best_before: -2669.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -2223.1
+  single_best_coefficient: k1
+  chi2_per_suite:
+    IllustrisTNG: 0.204
+    SIMBA: 0.168
+    Astrid: 0.194
+    Swift-EAGLE: 0.223
+  chi2_mean: 0.197
+  chi2_std: 0.02
+  L_zero_shot: 24.185
+  L_zero_shot_per_fold:
+    IllustrisTNG: 19.167
+    SIMBA: 62.648
+    Astrid: 3.438
+    Swift-EAGLE: 11.488
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4954
+      B: 3.6392
+      C: 0.515
+      E: -0.3414
+      k0: 0.3804
+      k1: -0.1106
+    SIMBA:
+      A: 1.4578
+      B: 2.5581
+      C: 0.439
+      E: -0.5499
+      k0: 0.4172
+      k1: 0.0028
+    Astrid:
+      A: 1.4707
+      B: -3.3554
+      C: 0.589
+      E: -0.67
+      k0: 0.2241
+      k1: 0.4812
+    Swift-EAGLE:
+      A: 1.6824
+      B: 3.4163
+      C: 0.1774
+      E: -0.4447
+      k0: 0.5182
+      k1: -0.1437
+  residuals: cfit_engine/harness/residuals/T15.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -2223.1
+  marginalized:
+  - k1
+  sigma_fold: 6368.9
+  ladder:
+  - R: []
+    logZ_cross: -26481.6
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -2223.1
+    promoted: true
+  - R:
+    - k1
+    - k0
+    logZ_cross: -1746.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2646.8
+    SIMBA: -10091.6
+    Astrid: 2140.0
+    Swift-EAGLE: 3081.8
+  L_map: 1.972
+  L_map_per_fold:
+    IllustrisTNG: 2.045
+    SIMBA: 1.681
+    Astrid: 1.935
+    Swift-EAGLE: 2.229
+  seconds: 667
+- trial: T16
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) +
+    (E*f_b - C*D*k1**0.5)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T15 (inner halo-gas wavenumber y = k (D/0.05)^0.75 (sigma_8/0.8)/k1) with T14''s tie of the inner deficit amplitude
+    to the inner scale, -C D sqrt(k1): the two changes act on different pieces (where the bound-gas suppression saturates
+    vs how its plateau scales with that radius) and stack: scratch engine -1949 with {k1}.'
+  predicted_logZ_cross: -1949
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 18:37:31'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1949.44
+    threshold: -16001.9
+    best_before: -2223.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1949.4
+  single_best_coefficient: k1
+  chi2_per_suite:
+    IllustrisTNG: 0.246
+    SIMBA: 0.186
+    Astrid: 0.201
+    Swift-EAGLE: 0.227
+  chi2_mean: 0.215
+  chi2_std: 0.023
+  L_zero_shot: 16.008
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.635
+    SIMBA: 38.749
+    Astrid: 3.464
+    Swift-EAGLE: 9.183
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4992
+      B: 3.6262
+      C: 0.2379
+      E: -0.3422
+      k0: 0.3806
+      k1: -0.1137
+    SIMBA:
+      A: 1.4577
+      B: 2.5562
+      C: 0.1629
+      E: -0.5503
+      k0: 0.4172
+      k1: 0.0008
+    Astrid:
+      A: 1.4709
+      B: -3.3588
+      C: 0.3242
+      E: -0.6695
+      k0: 0.224
+      k1: 0.4809
+    Swift-EAGLE:
+      A: 1.6809
+      B: 3.4082
+      C: 0.0774
+      E: -0.4472
+      k0: 0.5177
+      k1: -0.1413
+  residuals: cfit_engine/harness/residuals/T16.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1949.4
+  marginalized:
+  - k1
+  sigma_fold: 6349.5
+  ladder:
+  - R: []
+    logZ_cross: -11362.9
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -1949.4
+    promoted: true
+  - R:
+    - k1
+    - A
+    logZ_cross: -1519.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2752.1
+    SIMBA: -9991.1
+    Astrid: 2138.6
+    Swift-EAGLE: 3150.9
+  L_map: 2.151
+  L_map_per_fold:
+    IllustrisTNG: 2.459
+    SIMBA: 1.865
+    Astrid: 2.014
+    Swift-EAGLE: 2.267
+  seconds: 651
+- trial: T17
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2)
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2/(1 + (k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T15 (bump + inner wavenumber y = k (D/0.05)^0.75 (sigma_8/0.8)/k1) with the large-scale outer amplitude tied
+    to the feedback reach, A sqrt(k0): the low-k limit of the displaced-gas term then scales as A k0^(-3/2) instead of k0^(-2),
+    so a suite with a far reach (small k0, SIMBA) is not over-predicted for the others and TNG/Swift get their low-k relief;
+    one freed A covers the held-out suite. Scratch engine -1924.5 with {A}.'
+  predicted_logZ_cross: -1924.5
+  predicted_chi2_mean: 0.2
+  submitted: '2026-12-04 18:48:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1924.458
+    threshold: -15728.2
+    best_before: -1949.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1924.5
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.204
+    SIMBA: 0.161
+    Astrid: 0.192
+    Swift-EAGLE: 0.213
+  chi2_mean: 0.192
+  chi2_std: 0.02
+  L_zero_shot: 24.309
+  L_zero_shot_per_fold:
+    IllustrisTNG: 19.584
+    SIMBA: 62.305
+    Astrid: 3.445
+    Swift-EAGLE: 11.9
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9935
+      B: 3.6519
+      C: 0.5115
+      E: -0.3417
+      k0: 0.3772
+      k1: -0.115
+    SIMBA:
+      A: 0.9094
+      B: 2.5553
+      C: 0.4385
+      E: -0.5489
+      k0: 0.4222
+      k1: 0.0021
+    Astrid:
+      A: 1.1332
+      B: -3.3657
+      C: 0.5916
+      E: -0.6679
+      k0: 0.216
+      k1: 0.4817
+    Swift-EAGLE:
+      A: 0.9642
+      B: 3.3977
+      C: 0.1743
+      E: -0.4497
+      k0: 0.513
+      k1: -0.1498
+  residuals: cfit_engine/harness/residuals/T17.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1924.5
+  marginalized:
+  - A
+  sigma_fold: 6473.4
+  ladder:
+  - R: []
+    logZ_cross: -26717.4
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1924.5
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1839.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2936.1
+    SIMBA: -10168.8
+    Astrid: 2141.8
+    Swift-EAGLE: 3166.4
+  L_map: 1.922
+  L_map_per_fold:
+    IllustrisTNG: 2.036
+    SIMBA: 1.606
+    Astrid: 1.921
+    Swift-EAGLE: 2.126
+  seconds: 540
+- trial: T18
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2)
+    + (E*f_b - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T17 (outer amplitude A sqrt(k0)) with the inner deficit amplitude tied weakly to the inner scale, -C D k1^(1/4):
+    the two ties act on different (linear, nonlinear) pairs and, with the weak inner tie, stack with A still the freed coefficient;
+    the inner tie lifts SIMBA at R = {} and A covers TNG/Swift.'
+  predicted_logZ_cross: -1586
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 19:10:55'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1586.384
+    threshold: -15703.3
+    best_before: -1924.5
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1586.4
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.229
+    SIMBA: 0.167
+    Astrid: 0.195
+    Swift-EAGLE: 0.215
+  chi2_mean: 0.202
+  chi2_std: 0.023
+  L_zero_shot: 18.664
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.591
+    SIMBA: 44.993
+    Astrid: 3.462
+    Swift-EAGLE: 10.611
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9951
+      B: 3.6468
+      C: 0.3611
+      E: -0.3417
+      k0: 0.3767
+      k1: -0.1173
+    SIMBA:
+      A: 0.9095
+      B: 2.5538
+      C: 0.2866
+      E: -0.5488
+      k0: 0.4222
+      k1: 0.0008
+    Astrid:
+      A: 1.1336
+      B: -3.3683
+      C: 0.4376
+      E: -0.6676
+      k0: 0.2155
+      k1: 0.4817
+    Swift-EAGLE:
+      A: 0.9643
+      B: 3.3949
+      C: 0.1274
+      E: -0.4501
+      k0: 0.5132
+      k1: -0.1501
+  residuals: cfit_engine/harness/residuals/T18.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1586.4
+  marginalized:
+  - A
+  sigma_fold: 6317.2
+  ladder:
+  - R: []
+    logZ_cross: -16291.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1586.4
+    promoted: true
+  - R:
+    - A
+    - B
+    logZ_cross: -1532.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2945.2
+    SIMBA: -9848.3
+    Astrid: 2132.9
+    Swift-EAGLE: 3183.8
+  L_map: 2.019
+  L_map_per_fold:
+    IllustrisTNG: 2.295
+    SIMBA: 1.672
+    Astrid: 1.955
+    Swift-EAGLE: 2.154
+  seconds: 521
+- trial: T19
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1
+    + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) +
+    (E*f_b*k0**(-1.0) - C*D)*((k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2/(1 + (k*(D/0.05)**0.75/k1*(sigma_8/0.8)**1.0)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T15 with the retained-gas inner amplitude tied to the feedback reach, E f_b -> E f_b/k0: a suite whose feedback
+    pushes gas far (small k0) keeps less gas bound in the inner halo, so its high-k plateau is more suppressed in proportion
+    to the reach. Third single (linear, nonlinear) tie on T15 after T16 (C D sqrt(k1)) and T17 (A sqrt(k0)).'
+  predicted_logZ_cross: -2088
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 19:19:41'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -2087.977
+    threshold: -15365.2
+    best_before: -1586.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -2088.0
+  single_best_coefficient: B
+  chi2_per_suite:
+    IllustrisTNG: 0.217
+    SIMBA: 0.169
+    Astrid: 0.191
+    Swift-EAGLE: 0.214
+  chi2_mean: 0.198
+  chi2_std: 0.019
+  L_zero_shot: 20.115
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.022
+    SIMBA: 52.913
+    Astrid: 3.454
+    Swift-EAGLE: 9.072
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4905
+      B: 3.6375
+      C: 0.5214
+      E: -0.4734
+      k0: 0.3826
+      k1: -0.1074
+    SIMBA:
+      A: 1.4575
+      B: 2.4527
+      C: 0.4435
+      E: -0.9793
+      k0: 0.4066
+      k1: 0.0029
+    Astrid:
+      A: 1.4673
+      B: -3.416
+      C: 0.5939
+      E: -1.1943
+      k0: 0.2165
+      k1: 0.4817
+    Swift-EAGLE:
+      A: 1.6791
+      B: 3.328
+      C: 0.1836
+      E: -0.9895
+      k0: 0.5045
+      k1: -0.1436
+  residuals: cfit_engine/harness/residuals/T19.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -2088.0
+  marginalized:
+  - B
+  sigma_fold: 6347.2
+  ladder:
+  - R: []
+    logZ_cross: -18933.5
+    promoted: true
+  - R:
+    - B
+    logZ_cross: -2088.0
+    promoted: true
+  - R:
+    - B
+    - k1
+    logZ_cross: -1754.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2833.2
+    SIMBA: -10029.4
+    Astrid: 2175.0
+    Swift-EAGLE: 2933.1
+  L_map: 1.975
+  L_map_per_fold:
+    IllustrisTNG: 2.168
+    SIMBA: 1.689
+    Astrid: 1.905
+    Swift-EAGLE: 2.138
+  seconds: 490
+- trial: T20
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1
+    - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T18 with the cosmic-baryon wavenumber k sqrt(D)/0.68 multiplied by (sigma_8/0.8)^(1/4): the scale over which
+    the cosmic share of the missing baryons is redistributed grows weakly with sigma_8 (more massive haloes push it farther),
+    the same direction as T15''s sigma_8 in the inner wavenumber. Small single-change test; SIMBA sits within ~60 nats of
+    its suite-level ceiling.'
+  predicted_logZ_cross: -1560.2
+  predicted_chi2_mean: 0.2
+  submitted: '2026-12-04 20:05:32'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1560.186
+    threshold: -15365.2
+    best_before: -1586.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1560.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.23
+    SIMBA: 0.168
+    Astrid: 0.193
+    Swift-EAGLE: 0.217
+  chi2_mean: 0.202
+  chi2_std: 0.024
+  L_zero_shot: 18.089
+  L_zero_shot_per_fold:
+    IllustrisTNG: 15.58
+    SIMBA: 43.15
+    Astrid: 3.467
+    Swift-EAGLE: 10.158
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9983
+      B: 3.6526
+      C: 0.3559
+      E: -0.3434
+      k0: 0.3761
+      k1: -0.1165
+    SIMBA:
+      A: 0.9019
+      B: 2.6399
+      C: 0.2772
+      E: -0.5492
+      k0: 0.4318
+      k1: 0.0032
+    Astrid:
+      A: 1.1273
+      B: -3.3176
+      C: 0.4267
+      E: -0.6685
+      k0: 0.2268
+      k1: 0.48
+    Swift-EAGLE:
+      A: 0.959
+      B: 3.4664
+      C: 0.1152
+      E: -0.4506
+      k0: 0.5233
+      k1: -0.1507
+  residuals: cfit_engine/harness/residuals/T20.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1560.2
+  marginalized:
+  - A
+  sigma_fold: 6303.2
+  ladder:
+  - R: []
+    logZ_cross: -15230.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1560.2
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1489.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2944.5
+    SIMBA: -9821.1
+    Astrid: 2135.7
+    Swift-EAGLE: 3180.7
+  L_map: 2.018
+  L_map_per_fold:
+    IllustrisTNG: 2.296
+    SIMBA: 1.678
+    Astrid: 1.931
+    Swift-EAGLE: 2.168
+  seconds: 340
+- trial: T21
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1
+    - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T20 with the retained-gas inner amplitude E f_b replaced by E f_b sqrt((Omega_b/Omega_m)/0.16): at fixed halo
+    baryon fraction the bound gas is a larger share of the total matter when the cosmic baryon fraction is larger (low Omega_m),
+    so redistributing it suppresses the matter power more at high k. Raises SIMBA''s own suite-level ceiling (its low-Omega_m
+    tail) while keeping the good-mode placement with A freed.'
+  predicted_logZ_cross: -1109.5
+  predicted_chi2_mean: 0.2
+  submitted: '2026-12-04 20:26:57'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1109.5
+    threshold: -15339.0
+    best_before: -1560.2
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1109.5
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.163
+    Astrid: 0.19
+    Swift-EAGLE: 0.197
+  chi2_mean: 0.194
+  chi2_std: 0.021
+  L_zero_shot: 17.285
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.717
+    SIMBA: 41.421
+    Astrid: 3.437
+    Swift-EAGLE: 9.564
+  fold_mu:
+    IllustrisTNG:
+      A: 1.043
+      B: 3.4173
+      C: 0.3311
+      E: -0.2574
+      k0: 0.3816
+      k1: -0.1165
+    SIMBA:
+      A: 1.0228
+      B: 2.0803
+      C: 0.2392
+      E: -0.3814
+      k0: 0.4187
+      k1: 0.0014
+    Astrid:
+      A: 1.2503
+      B: -3.818
+      C: 0.3806
+      E: -0.4782
+      k0: 0.2167
+      k1: 0.4817
+    Swift-EAGLE:
+      A: 1.0418
+      B: 3.0516
+      C: 0.0914
+      E: -0.3212
+      k0: 0.512
+      k1: -0.1536
+  residuals: cfit_engine/harness/residuals/T21.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1109.5
+  marginalized:
+  - A
+  sigma_fold: 6164.4
+  ladder:
+  - R: []
+    logZ_cross: -13737.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1109.5
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1049.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2981.8
+    SIMBA: -9500.9
+    Astrid: 2197.0
+    Swift-EAGLE: 3212.6
+  L_map: 1.936
+  L_map_per_fold:
+    IllustrisTNG: 2.236
+    SIMBA: 1.633
+    Astrid: 1.901
+    Swift-EAGLE: 1.972
+  seconds: 361
+- trial: T22
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1
+    - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5*(sigma_8/0.8)**0.25
+    - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T21 with the retained-gas inner amplitude also weighted by (sigma_8/0.8)^(1/4): at higher sigma_8 the bound
+    gas sits in more massive haloes, so redistributing it inside haloes suppresses the matter power slightly more at high
+    k. Only an amplitude changes (low-k limit k^2, bounded). Suite-ceiling scans of ~40 feature factors on T21 found no ceiling
+    raiser that keeps the good-mode placement; this is the best placement-safe one-change variant (+12 nats, below grid noise).'
+  predicted_logZ_cross: -1097.9
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 20:57:58'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1097.856
+    threshold: -14888.3
+    best_before: -1109.5
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1097.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.225
+    SIMBA: 0.164
+    Astrid: 0.19
+    Swift-EAGLE: 0.198
+  chi2_mean: 0.194
+  chi2_std: 0.022
+  L_zero_shot: 16.891
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.546
+    SIMBA: 40.278
+    Astrid: 3.454
+    Swift-EAGLE: 9.287
+  fold_mu:
+    IllustrisTNG:
+      A: 1.047
+      B: 3.401
+      C: 0.3276
+      E: -0.2535
+      k0: 0.3832
+      k1: -0.1165
+    SIMBA:
+      A: 1.0287
+      B: 2.065
+      C: 0.2266
+      E: -0.3785
+      k0: 0.4231
+      k1: 0.0024
+    Astrid:
+      A: 1.2548
+      B: -3.8208
+      C: 0.3652
+      E: -0.4741
+      k0: 0.2237
+      k1: 0.4799
+    Swift-EAGLE:
+      A: 1.0499
+      B: 3.0285
+      C: 0.0764
+      E: -0.321
+      k0: 0.5152
+      k1: -0.1557
+  residuals: cfit_engine/harness/residuals/T22.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1097.9
+  marginalized:
+  - A
+  sigma_fold: 6148.7
+  ladder:
+  - R: []
+    logZ_cross: -13010.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1097.9
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1047.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2977.1
+    SIMBA: -9474.7
+    Astrid: 2195.0
+    Swift-EAGLE: 3204.7
+  L_map: 1.943
+  L_map_per_fold:
+    IllustrisTNG: 2.254
+    SIMBA: 1.641
+    Astrid: 1.896
+    Swift-EAGLE: 1.981
+  seconds: 560
+- trial: T23
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1
+    - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 -
+    C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 1 lane A on parent T21: raise the cosmic-baryon-fraction power of the retained-gas inner amplitude from
+    1/2 to 9/16, E f_b ((Ob/Om)/0.16)^0.5625. At fixed halo baryon fraction the bound gas is a larger share of the matter
+    when Ob/Om is larger. Amplitude-only change: k^2 onset and bounded high-k end unchanged. Scratch scan shows a narrow high-Astrid
+    placement window (0.55-0.57), flagged as fragile.'
+  predicted_logZ_cross: -860.8
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 21:18:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -860.827
+    threshold: -14876.7
+    best_before: -1097.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -860.8
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.163
+    Astrid: 0.102
+    Swift-EAGLE: 0.196
+  chi2_mean: 0.171
+  chi2_std: 0.045
+  L_zero_shot: 17.213
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.57
+    SIMBA: 41.294
+    Astrid: 3.507
+    Swift-EAGLE: 9.482
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0463
+      B: 3.4012
+      C: 0.3314
+      E: -0.2448
+      k0: 0.3822
+      k1: -0.1155
+    SIMBA:
+      A: 1.0337
+      B: 2.0298
+      C: 0.2401
+      E: -0.3598
+      k0: 0.4178
+      k1: 0.0018
+    Astrid:
+      A: 1.2638
+      B: -3.8118
+      C: 0.3703
+      E: -0.4522
+      k0: 0.2177
+      k1: 0.4771
+    Swift-EAGLE:
+      A: 1.0477
+      B: 3.0207
+      C: 0.0942
+      E: -0.3041
+      k0: 0.5112
+      k1: -0.1521
+  residuals: cfit_engine/harness/residuals/T23.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -860.8
+  marginalized:
+  - A
+  sigma_fold: 6194.9
+  ladder:
+  - R: []
+    logZ_cross: -13604.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -860.8
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -822.4
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2983.7
+    SIMBA: -9494.6
+    Astrid: 2434.6
+    Swift-EAGLE: 3215.5
+  L_map: 1.713
+  L_map_per_fold:
+    IllustrisTNG: 2.237
+    SIMBA: 1.629
+    Astrid: 1.025
+    Swift-EAGLE: 1.959
+  seconds: 449
+- trial: T24
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.5/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.5/0.68)**2)) + (1
+    - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 1 lane C on parent T21: raise the sigma_8 power of the cosmic-baryon wavenumber k sqrt(D) (sigma_8/0.8)^q/0.68
+    from q = 1/4 to 1/2. The scale over which the cosmic share of the missing baryons is redistributed grows with sigma_8
+    (more massive haloes push gas further). Pass-2 rung-1 scan is a smooth, broad maximum at q = 1/2 (Astrid stays in its
+    low placement state).'
+  predicted_logZ_cross: -1098.9
+  predicted_chi2_mean: 0.194
+  submitted: '2026-12-04 21:25:57'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -1098.878
+    threshold: -14639.6
+    best_before: -860.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -1098.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.189
+    Swift-EAGLE: 0.199
+  chi2_mean: 0.194
+  chi2_std: 0.021
+  L_zero_shot: 16.769
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.696
+    SIMBA: 39.797
+    Astrid: 3.445
+    Swift-EAGLE: 9.14
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0475
+      B: 3.3831
+      C: 0.3264
+      E: -0.2584
+      k0: 0.3811
+      k1: -0.1168
+    SIMBA:
+      A: 1.0147
+      B: 2.1381
+      C: 0.2284
+      E: -0.3819
+      k0: 0.4288
+      k1: 0.0027
+    Astrid:
+      A: 1.2428
+      B: -3.7654
+      C: 0.3681
+      E: -0.479
+      k0: 0.2277
+      k1: 0.4802
+    Swift-EAGLE:
+      A: 1.0363
+      B: 3.093
+      C: 0.0792
+      E: -0.3213
+      k0: 0.5218
+      k1: -0.1552
+  residuals: cfit_engine/harness/residuals/T24.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -1098.9
+  marginalized:
+  - A
+  sigma_fold: 6159.9
+  ladder:
+  - R: []
+    logZ_cross: -12786.7
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -1098.9
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1043.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.9
+    SIMBA: -9491.9
+    Astrid: 2202.1
+    Swift-EAGLE: 3209.9
+  L_map: 1.939
+  L_map_per_fold:
+    IllustrisTNG: 2.241
+    SIMBA: 1.645
+    Astrid: 1.886
+    Swift-EAGLE: 1.985
+  seconds: 362
+- trial: T25
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T21 with the outer (expelled-gas) prefactor -D multiplied by (d/0.3)^(1/16), d = D/(Omega_b/Omega_m) the fractional
+    baryon depletion: the outer suppression grows weakly faster than linearly in the depletion. Amplitude-only change (k^2
+    onset and bounded high-k end unchanged). Scratch rung 1: -816 with A freed, the gain being Astrid''s fold switching to
+    its high placement state (+2464) and SIMBA -9481; fragile (1/32 and 5/64 fall back to T21 level).'
+  predicted_logZ_cross: -816.1
+  predicted_chi2_mean: 0.19
+  submitted: '2026-12-04 21:32:04'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -816.093
+    threshold: -14639.6
+    best_before: -860.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -816.1
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.161
+    Astrid: 0.106
+    Swift-EAGLE: 0.195
+  chi2_mean: 0.171
+  chi2_std: 0.044
+  L_zero_shot: 17.338
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.502
+    SIMBA: 41.794
+    Astrid: 3.533
+    Swift-EAGLE: 9.521
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9864
+      B: 3.3596
+      C: 0.3228
+      E: -0.2706
+      k0: 0.3817
+      k1: -0.0974
+    SIMBA:
+      A: 0.9866
+      B: 1.9942
+      C: 0.2271
+      E: -0.3923
+      k0: 0.4143
+      k1: 0.0182
+    Astrid:
+      A: 1.2033
+      B: -3.6143
+      C: 0.354
+      E: -0.4949
+      k0: 0.2197
+      k1: 0.4774
+    Swift-EAGLE:
+      A: 0.9916
+      B: 2.9572
+      C: 0.0844
+      E: -0.3344
+      k0: 0.5097
+      k1: -0.1315
+  residuals: cfit_engine/harness/residuals/T25.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -816.1
+  marginalized:
+  - A
+  sigma_fold: 6192.9
+  ladder:
+  - R: []
+    logZ_cross: -13831.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -816.1
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1004.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2985.7
+    SIMBA: -9481.3
+    Astrid: 2463.6
+    Swift-EAGLE: 3215.9
+  L_map: 1.71
+  L_map_per_fold:
+    IllustrisTNG: 2.221
+    SIMBA: 1.612
+    Astrid: 1.055
+    Swift-EAGLE: 1.952
+  seconds: 355
+- trial: T26
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 -
+    C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Combine rule, round 2: T25 (outer prefactor -D (d/0.3)^(1/16)) plus T23''s retained-gas amplitude E f_b ((Ob/Om)/0.16)^(9/16)
+    plus T24''s larger sigma_8 power in the cosmic-baryon wavenumber, taken as q = 3/8 (on T24''s plateau; +7 nats over q
+    = 1/2 in the combination). Scratch: pairs fall to Astrid''s low state, the triple keeps it high; full ladder -810.8 with
+    A marginalized. Amplitude and wavenumber changes only.'
+  predicted_logZ_cross: -810.8
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 22:05:32'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -810.8
+    threshold: -14594.9
+    best_before: -816.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -810.8
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.162
+    Astrid: 0.101
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 17.009
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.346
+    SIMBA: 40.903
+    Astrid: 3.532
+    Swift-EAGLE: 9.254
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9916
+      B: 3.3304
+      C: 0.3211
+      E: -0.2577
+      k0: 0.382
+      k1: -0.0964
+    SIMBA:
+      A: 0.9938
+      B: 1.9693
+      C: 0.2232
+      E: -0.3704
+      k0: 0.4178
+      k1: 0.0193
+    Astrid:
+      A: 1.2094
+      B: -3.622
+      C: 0.3487
+      E: -0.4688
+      k0: 0.225
+      k1: 0.4772
+    Swift-EAGLE:
+      A: 0.9947
+      B: 2.946
+      C: 0.082
+      E: -0.3167
+      k0: 0.5132
+      k1: -0.1302
+  residuals: cfit_engine/harness/residuals/T26.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -810.8
+  marginalized:
+  - A
+  sigma_fold: 6193.5
+  ladder:
+  - R: []
+    logZ_cross: -13223.1
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -810.8
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -1004.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2987.0
+    SIMBA: -9480.9
+    Astrid: 2465.6
+    Swift-EAGLE: 3217.5
+  L_map: 1.697
+  L_map_per_fold:
+    IllustrisTNG: 2.227
+    SIMBA: 1.615
+    Astrid: 1.013
+    Swift-EAGLE: 1.932
+  seconds: 351
+- trial: T27
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*(sigma_8/0.8)**0.125*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T25 with the inner deficit amplitude -C D k1^(1/4) -> -C D (sigma_8/0.8)^(1/8) k1^(1/4): gas removed from halo
+    interiors suppresses high-k power slightly more at higher sigma_8 (more massive, more concentrated haloes). Amplitude-only
+    change; SIMBA rises smoothly with the power, Astrid stays in its high state only at 1/8.'
+  predicted_logZ_cross: -795.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 22:11:24'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -795.886
+    threshold: -14589.6
+    best_before: -810.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -795.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.162
+    Astrid: 0.105
+    Swift-EAGLE: 0.196
+  chi2_mean: 0.171
+  chi2_std: 0.044
+  L_zero_shot: 17.236
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.46
+    SIMBA: 41.377
+    Astrid: 3.53
+    Swift-EAGLE: 9.578
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9947
+      B: 3.2794
+      C: 0.3111
+      E: -0.2759
+      k0: 0.3843
+      k1: -0.1027
+    SIMBA:
+      A: 0.991
+      B: 1.9261
+      C: 0.2223
+      E: -0.3953
+      k0: 0.4162
+      k1: 0.014
+    Astrid:
+      A: 1.2102
+      B: -3.6564
+      C: 0.3427
+      E: -0.499
+      k0: 0.2221
+      k1: 0.4751
+    Swift-EAGLE:
+      A: 0.9996
+      B: 2.8818
+      C: 0.0812
+      E: -0.3343
+      k0: 0.5088
+      k1: -0.1403
+  residuals: cfit_engine/harness/residuals/T27.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -795.9
+  marginalized:
+  - A
+  sigma_fold: 6184.2
+  ladder:
+  - R: []
+    logZ_cross: -13645.9
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -795.9
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -984.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2982.8
+    SIMBA: -9463.6
+    Astrid: 2471.1
+    Swift-EAGLE: 3213.8
+  L_map: 1.714
+  L_map_per_fold:
+    IllustrisTNG: 2.218
+    SIMBA: 1.624
+    Astrid: 1.05
+    Swift-EAGLE: 1.964
+  seconds: 343
+- trial: T28
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 2 lane C on parent T25: the outer B-bump wavenumber u = k (Ob/Om)/f_b -> k (Ob/Om) (sigma_8/0.8)^(1/16)/f_b.
+    At higher sigma_8 the haloes holding the expelled gas are more massive, so the scale-dependent part of the outer suppression
+    shifts slightly. Rung-1 scan in p rises smoothly (Astrid stays in its high state) up to a cliff at 3/32; 1/16 is two notches
+    below it.'
+  predicted_logZ_cross: -786.1
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 22:17:12'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -786.091
+    threshold: -14574.7
+    best_before: -795.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -786.1
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.162
+    Astrid: 0.105
+    Swift-EAGLE: 0.196
+  chi2_mean: 0.171
+  chi2_std: 0.044
+  L_zero_shot: 17.144
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.37
+    SIMBA: 41.129
+    Astrid: 3.523
+    Swift-EAGLE: 9.552
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9837
+      B: 3.336
+      C: 0.321
+      E: -0.2716
+      k0: 0.3851
+      k1: -0.0988
+    SIMBA:
+      A: 0.9851
+      B: 1.9636
+      C: 0.2242
+      E: -0.3938
+      k0: 0.4173
+      k1: 0.0168
+    Astrid:
+      A: 1.2022
+      B: -3.6186
+      C: 0.3507
+      E: -0.4965
+      k0: 0.2216
+      k1: 0.4774
+    Swift-EAGLE:
+      A: 0.995
+      B: 2.9202
+      C: 0.0835
+      E: -0.3349
+      k0: 0.5088
+      k1: -0.1332
+  residuals: cfit_engine/harness/residuals/T28.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -786.1
+  marginalized:
+  - A
+  sigma_fold: 6191.4
+  ladder:
+  - R: []
+    logZ_cross: -13474.2
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -786.1
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -978.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2985.1
+    SIMBA: -9472.5
+    Astrid: 2486.9
+    Swift-EAGLE: 3214.4
+  L_map: 1.713
+  L_map_per_fold:
+    IllustrisTNG: 2.219
+    SIMBA: 1.624
+    Astrid: 1.048
+    Swift-EAGLE: 1.959
+  seconds: 344
+- trial: T29
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(sigma_8/0.8)**0.125*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Combine rule, round 3: T28 (bump wavenumber k (Ob/Om) (s8/0.8)^(1/16)/f_b) plus T26''s retained-gas amplitude
+    E f_b ((Ob/Om)/0.16)^(9/16) with cosmic wavenumber sigma_8 power 3/8, plus T27''s deficit amplitude -C D (s8/0.8)^(1/8)
+    k1^(1/4). Scratch: T26''s change alone drops Astrid low on T28, but with T27''s factor in place the triple stays high
+    on a plateau; full ladder -766.6 with A marginalized. Amplitude and wavenumber changes only.'
+  predicted_logZ_cross: -766.6
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 22:49:36'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -766.566
+    threshold: -14564.9
+    best_before: -786.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -766.6
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.22
+    SIMBA: 0.164
+    Astrid: 0.103
+    Swift-EAGLE: 0.194
+  chi2_mean: 0.171
+  chi2_std: 0.044
+  L_zero_shot: 16.728
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.157
+    SIMBA: 39.905
+    Astrid: 3.514
+    Swift-EAGLE: 9.336
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9967
+      B: 3.236
+      C: 0.307
+      E: -0.2639
+      k0: 0.3883
+      k1: -0.1025
+    SIMBA:
+      A: 0.996
+      B: 1.879
+      C: 0.215
+      E: -0.3748
+      k0: 0.423
+      k1: 0.0142
+    Astrid:
+      A: 1.215
+      B: -3.6714
+      C: 0.3337
+      E: -0.4743
+      k0: 0.2296
+      k1: 0.4747
+    Swift-EAGLE:
+      A: 1.0063
+      B: 2.8396
+      C: 0.0776
+      E: -0.3173
+      k0: 0.5112
+      k1: -0.1404
+  residuals: cfit_engine/harness/residuals/T29.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -766.6
+  marginalized:
+  - A
+  sigma_fold: 6186.0
+  ladder:
+  - R: []
+    logZ_cross: -12706.4
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -766.6
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -962.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2983.6
+    SIMBA: -9459.8
+    Astrid: 2495.6
+    Swift-EAGLE: 3214.0
+  L_map: 1.707
+  L_map_per_fold:
+    IllustrisTNG: 2.204
+    SIMBA: 1.642
+    Astrid: 1.035
+    Swift-EAGLE: 1.944
+  seconds: 345
+- trial: T30
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 3 lane C on parent T28: raise the sigma_8 power in the outer B-bump wavenumber from 1/16 to 5/64, u =
+    k (Ob/Om) (sigma_8/0.8)^(5/64)/f_b in both places. At higher sigma_8 the haloes holding the expelled gas are more massive,
+    so the scale-dependent outer suppression peaks at slightly lower k. Rung-1 scan rises smoothly in Astrid''s high state
+    up to a cliff at 3/32.'
+  predicted_logZ_cross: -779.2
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 22:55:23'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -779.21
+    threshold: -14545.4
+    best_before: -766.6
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -779.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.221
+    SIMBA: 0.163
+    Astrid: 0.105
+    Swift-EAGLE: 0.196
+  chi2_mean: 0.171
+  chi2_std: 0.043
+  L_zero_shot: 17.086
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.332
+    SIMBA: 40.933
+    Astrid: 3.52
+    Swift-EAGLE: 9.559
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9828
+      B: 3.3301
+      C: 0.3205
+      E: -0.2719
+      k0: 0.3861
+      k1: -0.0991
+    SIMBA:
+      A: 0.9844
+      B: 1.9563
+      C: 0.2235
+      E: -0.3941
+      k0: 0.4182
+      k1: 0.0164
+    Astrid:
+      A: 1.2016
+      B: -3.6185
+      C: 0.3498
+      E: -0.4968
+      k0: 0.2223
+      k1: 0.4774
+    Swift-EAGLE:
+      A: 0.9958
+      B: 2.9106
+      C: 0.0833
+      E: -0.335
+      k0: 0.5086
+      k1: -0.1337
+  residuals: cfit_engine/harness/residuals/T30.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -779.2
+  marginalized:
+  - A
+  sigma_fold: 6191.6
+  ladder:
+  - R: []
+    logZ_cross: -13367.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -779.2
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -972.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2984.9
+    SIMBA: -9471.2
+    Astrid: 2493.0
+    Swift-EAGLE: 3214.0
+  L_map: 1.711
+  L_map_per_fold:
+    IllustrisTNG: 2.211
+    SIMBA: 1.629
+    Astrid: 1.048
+    Swift-EAGLE: 1.956
+  seconds: 342
+- trial: T31
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(sigma_8/0.8)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1
+    + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 3 lane B on parent T28: the outer prefactor -D (d/0.3)^(1/16) -> -D (d/0.3)^(1/16) (sigma_8/0.8)^(1/16),
+    d = D/(Ob/Om). At higher sigma_8 the same baryon deficit sits around more massive haloes, so it removes slightly more
+    large-scale power. Rung-1 scan: SIMBA gains ~12 nats at every p, Astrid stays high only at 1/16, 1/8, 3/16; a tie at a
+    window. Does not stack with T27''s deficit factor.'
+  predicted_logZ_cross: -784.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 23:01:06'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -784.92
+    threshold: -14545.4
+    best_before: -766.6
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -784.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.221
+    SIMBA: 0.163
+    Astrid: 0.105
+    Swift-EAGLE: 0.195
+  chi2_mean: 0.171
+  chi2_std: 0.043
+  L_zero_shot: 16.986
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.313
+    SIMBA: 40.641
+    Astrid: 3.525
+    Swift-EAGLE: 9.464
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9812
+      B: 3.3696
+      C: 0.3183
+      E: -0.2727
+      k0: 0.3855
+      k1: -0.0958
+    SIMBA:
+      A: 0.9817
+      B: 2.0068
+      C: 0.2191
+      E: -0.3952
+      k0: 0.4191
+      k1: 0.0198
+    Astrid:
+      A: 1.2003
+      B: -3.6075
+      C: 0.3467
+      E: -0.498
+      k0: 0.2231
+      k1: 0.4779
+    Swift-EAGLE:
+      A: 0.9899
+      B: 2.973
+      C: 0.0813
+      E: -0.3355
+      k0: 0.51
+      k1: -0.1292
+  residuals: cfit_engine/harness/residuals/T31.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -784.9
+  marginalized:
+  - A
+  sigma_fold: 6183.4
+  ladder:
+  - R: []
+    logZ_cross: -13182.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -784.9
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -975.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2982.3
+    SIMBA: -9460.0
+    Astrid: 2481.5
+    Swift-EAGLE: 3211.2
+  L_map: 1.711
+  L_map_per_fold:
+    IllustrisTNG: 2.211
+    SIMBA: 1.63
+    Astrid: 1.05
+    Swift-EAGLE: 1.953
+  seconds: 357
+- trial: T32
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(sigma_8/0.8)**0.125*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Combine rule, round 4: T29 plus T30''s change to T28 (B-bump wavenumber u = k (Ob/Om) (s8/0.8)^(5/64)/f_b in
+    both places, was 1/16). T31''s outer-prefactor s8^(1/16) is dropped because on T29 it sends Astrid to its low state (-1197.6;
+    -1203.7 with T30''s change). Scratch full ladder -761.7 with A marginalized. Wavenumber change inside a bounded bump only.'
+  predicted_logZ_cross: -761.7
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 23:41:18'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -761.656
+    threshold: -14545.4
+    best_before: -766.6
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -761.7
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.22
+    SIMBA: 0.165
+    Astrid: 0.104
+    Swift-EAGLE: 0.194
+  chi2_mean: 0.171
+  chi2_std: 0.043
+  L_zero_shot: 16.67
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.115
+    SIMBA: 39.714
+    Astrid: 3.51
+    Swift-EAGLE: 9.342
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9956
+      B: 3.231
+      C: 0.3065
+      E: -0.2642
+      k0: 0.3894
+      k1: -0.1028
+    SIMBA:
+      A: 0.995
+      B: 1.873
+      C: 0.2143
+      E: -0.3752
+      k0: 0.4242
+      k1: 0.0139
+    Astrid:
+      A: 1.2142
+      B: -3.6708
+      C: 0.3328
+      E: -0.4747
+      k0: 0.2304
+      k1: 0.4747
+    Swift-EAGLE:
+      A: 1.0071
+      B: 2.8307
+      C: 0.0774
+      E: -0.3174
+      k0: 0.511
+      k1: -0.1409
+  residuals: cfit_engine/harness/residuals/T32.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -761.7
+  marginalized:
+  - A
+  sigma_fold: 6186.8
+  ladder:
+  - R: []
+    logZ_cross: -12600.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -761.7
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -958.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2983.5
+    SIMBA: -9459.9
+    Astrid: 2501.1
+    Swift-EAGLE: 3213.6
+  L_map: 1.705
+  L_map_per_fold:
+    IllustrisTNG: 2.198
+    SIMBA: 1.645
+    Astrid: 1.036
+    Swift-EAGLE: 1.943
+  seconds: 346
+- trial: T33
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 4 lane B on parent T29: the retained-gas (E) amplitude E f_b ((Ob/Om)/0.16)^(9/16) -> E f_b (f_b/0.1)^(1/16)
+    ((Ob/Om)/0.16)^(9/16), i.e. E f_b^(17/16). Haloes that keep more of their baryons also keep them more concentrated, so
+    the retained gas adds slightly more than linearly to the inner power. Rung-1 scan in the f_b power: 1/32 and -1/16 Astrid
+    low, 1/16 -756.7, 3/32 -807.5; a narrow window.'
+  predicted_logZ_cross: -756.7
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 23:47:10'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -756.75
+    threshold: -14540.5
+    best_before: -761.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -756.7
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.1
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.169
+  chi2_std: 0.045
+  L_zero_shot: 16.622
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.982
+    SIMBA: 39.804
+    Astrid: 3.503
+    Swift-EAGLE: 9.197
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9982
+      B: 3.2268
+      C: 0.3165
+      E: -0.2464
+      k0: 0.3884
+      k1: -0.1013
+    SIMBA:
+      A: 1.0024
+      B: 1.8484
+      C: 0.2295
+      E: -0.3472
+      k0: 0.4221
+      k1: 0.0152
+    Astrid:
+      A: 1.2192
+      B: -3.6838
+      C: 0.3506
+      E: -0.4409
+      k0: 0.2302
+      k1: 0.4748
+    Swift-EAGLE:
+      A: 1.0087
+      B: 2.8244
+      C: 0.0915
+      E: -0.2953
+      k0: 0.5108
+      k1: -0.1381
+  residuals: cfit_engine/harness/residuals/T33.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -756.7
+  marginalized:
+  - A
+  sigma_fold: 6187.9
+  ladder:
+  - R: []
+    logZ_cross: -12507.2
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -756.7
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1129.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2984.8
+    SIMBA: -9460.3
+    Astrid: 2503.1
+    Swift-EAGLE: 3215.7
+  L_map: 1.694
+  L_map_per_fold:
+    IllustrisTNG: 2.223
+    SIMBA: 1.636
+    Astrid: 1.001
+    Swift-EAGLE: 1.914
+  seconds: 346
+- trial: T34
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 4 lane C on parent T29: raise the k1 tie power in the inner deficit amplitude from 1/4 to 17/64, -C D
+    (sigma_8/0.8)^(1/8) k1^(17/64). A suite whose missing gas is redistributed on smaller scales (larger k1) loses slightly
+    more inner power per unit deficit. Rung-1 scan lifts SIMBA smoothly; Astrid stays in its high state at 1/4 and 17/64 only.'
+  predicted_logZ_cross: -755.3
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-04 23:53:01'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -755.292
+    threshold: -14535.5
+    best_before: -756.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -755.3
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.104
+    Swift-EAGLE: 0.194
+  chi2_mean: 0.171
+  chi2_std: 0.044
+  L_zero_shot: 16.586
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.003
+    SIMBA: 39.539
+    Astrid: 3.515
+    Swift-EAGLE: 9.288
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9969
+      B: 3.2352
+      C: 0.2997
+      E: -0.264
+      k0: 0.3882
+      k1: -0.1028
+    SIMBA:
+      A: 0.996
+      B: 1.879
+      C: 0.2085
+      E: -0.3748
+      k0: 0.423
+      k1: 0.0141
+    Astrid:
+      A: 1.2151
+      B: -3.6714
+      C: 0.3275
+      E: -0.4743
+      k0: 0.2296
+      k1: 0.4747
+    Swift-EAGLE:
+      A: 1.0062
+      B: 2.8403
+      C: 0.0754
+      E: -0.3173
+      k0: 0.5113
+      k1: -0.1404
+  residuals: cfit_engine/harness/residuals/T34.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -755.3
+  marginalized:
+  - A
+  sigma_fold: 6180.6
+  ladder:
+  - R: []
+    logZ_cross: -12444.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -755.3
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -948.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2983.7
+    SIMBA: -9448.8
+    Astrid: 2495.8
+    Swift-EAGLE: 3214.0
+  L_map: 1.711
+  L_map_per_fold:
+    IllustrisTNG: 2.222
+    SIMBA: 1.642
+    Astrid: 1.037
+    Swift-EAGLE: 1.942
+  seconds: 351
+- trial: T35
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m*(D/Omega_b_over_Omega_m/0.3)**0.015625/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m*(D/Omega_b_over_Omega_m/0.3)**0.015625/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T34 with a weak halo-depletion dependence in the depleted (outer) step wavenumber, x = k (Ob/Om)/(f_b k0) ->
+    k (Ob/Om) (d/0.3)^(1/64)/(f_b k0), d = D/(Ob/Om): haloes that lost a larger share of their baryons pushed the gas further
+    out. Targets SIMBA (scratch -9431 vs T34 -9449) at a small Astrid cost.'
+  predicted_logZ_cross: -767.0
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 00:27:37'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -766.993
+    threshold: -14534.1
+    best_before: -755.3
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -767.0
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.104
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.171
+  chi2_std: 0.043
+  L_zero_shot: 16.414
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.824
+    SIMBA: 39.108
+    Astrid: 3.538
+    Swift-EAGLE: 9.186
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9978
+      B: 3.0748
+      C: 0.302
+      E: -0.2649
+      k0: 0.3872
+      k1: -0.0921
+    SIMBA:
+      A: 0.9982
+      B: 1.733
+      C: 0.2074
+      E: -0.3762
+      k0: 0.4224
+      k1: 0.0233
+    Astrid:
+      A: 1.2045
+      B: -3.6411
+      C: 0.3285
+      E: -0.4751
+      k0: 0.2345
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 0.9998
+      B: 2.695
+      C: 0.0817
+      E: -0.3184
+      k0: 0.5122
+      k1: -0.1252
+  residuals: cfit_engine/harness/residuals/T35.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -767.0
+  marginalized:
+  - A
+  sigma_fold: 6167.5
+  ladder:
+  - R: []
+    logZ_cross: -12124.2
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -767.0
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -962.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2982.9
+    SIMBA: -9431.0
+    Astrid: 2465.2
+    Swift-EAGLE: 3215.9
+  L_map: 1.706
+  L_map_per_fold:
+    IllustrisTNG: 2.215
+    SIMBA: 1.637
+    Astrid: 1.042
+    Swift-EAGLE: 1.928
+  seconds: 364
+- trial: T36
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 5 lane A on parent T34, the combination rule: T34 plus the round-4 improving siblings'' changes to T29.
+    (i) T32: the B-bump wavenumber''s sigma_8 power 1/16 -> 5/64, u = k (Ob/Om) (s8/0.8)^(5/64)/f_b in both places; (ii) T33:
+    the retained-gas amplitude gains (f_b/0.1)^(1/16), E f_b (f_b/0.1)^(1/16) ((Ob/Om)/0.16)^(9/16). Scratch probes show the
+    gains add on T34 (-750.8 and -745.3 alone, -740.7 together) with Astrid in its high state.'
+  predicted_logZ_cross: -740.7
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 00:33:42'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -740.697
+    threshold: -14534.1
+    best_before: -755.3
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -740.7
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.164
+    Astrid: 0.1
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 16.422
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.786
+    SIMBA: 39.251
+    Astrid: 3.5
+    Swift-EAGLE: 9.151
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9973
+      B: 3.221
+      C: 0.3087
+      E: -0.2466
+      k0: 0.3895
+      k1: -0.1018
+    SIMBA:
+      A: 1.0014
+      B: 1.8422
+      C: 0.2219
+      E: -0.3476
+      k0: 0.4232
+      k1: 0.0147
+    Astrid:
+      A: 1.2184
+      B: -3.6833
+      C: 0.3433
+      E: -0.4412
+      k0: 0.231
+      k1: 0.4748
+    Swift-EAGLE:
+      A: 1.0093
+      B: 2.8162
+      C: 0.089
+      E: -0.2954
+      k0: 0.5107
+      k1: -0.1385
+  residuals: cfit_engine/harness/residuals/T36.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -740.7
+  marginalized:
+  - A
+  sigma_fold: 6182.5
+  ladder:
+  - R: []
+    logZ_cross: -12138.3
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -740.7
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -935.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2984.8
+    SIMBA: -9448.4
+    Astrid: 2507.6
+    Swift-EAGLE: 3215.2
+  L_map: 1.701
+  L_map_per_fold:
+    IllustrisTNG: 2.229
+    SIMBA: 1.644
+    Astrid: 1.003
+    Swift-EAGLE: 1.928
+  seconds: 346
+- trial: T37
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) +
+    (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(Omega_b_over_Omega_m/0.16)**-0.0625*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 5 lane C on parent T34: add an Omega_b/Omega_m power to the inner deficit amplitude, -C D ((Ob/Om)/0.16)^(-1/16)
+    (sigma_8/0.8)^(1/8) k1^(17/64), i.e. C D Omega_m^(1/16) at fixed Omega_b: in a deeper-potential box the same halo baryon
+    deficit removes slightly more inner power. Targets SIMBA''s low-Omega_m tail (scratch SIMBA +17); Astrid stays high only
+    at p = -1/16.'
+  predicted_logZ_cross: -756.7
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 00:39:34'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -756.742
+    threshold: -14519.5
+    best_before: -740.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -756.7
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.102
+    Swift-EAGLE: 0.195
+  chi2_mean: 0.171
+  chi2_std: 0.045
+  L_zero_shot: 16.752
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.242
+    SIMBA: 39.889
+    Astrid: 3.536
+    Swift-EAGLE: 9.342
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9913
+      B: 3.2439
+      C: 0.3115
+      E: -0.2679
+      k0: 0.3872
+      k1: -0.1047
+    SIMBA:
+      A: 0.987
+      B: 1.8999
+      C: 0.2235
+      E: -0.376
+      k0: 0.4223
+      k1: 0.0136
+    Astrid:
+      A: 1.2109
+      B: -3.6475
+      C: 0.3416
+      E: -0.4774
+      k0: 0.2266
+      k1: 0.4728
+    Swift-EAGLE:
+      A: 1.0097
+      B: 2.8049
+      C: 0.0761
+      E: -0.3184
+      k0: 0.5104
+      k1: -0.1445
+  residuals: cfit_engine/harness/residuals/T37.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -756.7
+  marginalized:
+  - A
+  sigma_fold: 6169.5
+  ladder:
+  - R: []
+    logZ_cross: -12752.3
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -756.7
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1122.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2982.2
+    SIMBA: -9432.2
+    Astrid: 2481.4
+    Swift-EAGLE: 3211.9
+  L_map: 1.712
+  L_map_per_fold:
+    IllustrisTNG: 2.24
+    SIMBA: 1.64
+    Astrid: 1.02
+    Swift-EAGLE: 1.95
+  seconds: 355
+- trial: T38
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 6 lane A on parent T36 (no improving sibling, so no combination): give the B-bump wavenumber a weak halo-depletion
+    factor, u = k (Ob/Om) (s8/0.8)^(5/64) (d/0.3)^(1/32)/f_b with d = D/(Ob/Om), in both places u appears. Haloes that expelled
+    a larger share of their baryons place the ejected-gas/depleted-halo transition slightly further in. Scratch rung-1 scan:
+    p 1/64 -724.9, 3/128 -719.6, 1/32 -716.4, 5/128 -1092.7; SIMBA rises with p while Astrid stays in its high state up to
+    1/32.'
+  predicted_logZ_cross: -716.4
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 01:05:12'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -716.418
+    threshold: -14519.5
+    best_before: -740.7
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -716.4
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.163
+    Astrid: 0.1
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 16.989
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.262
+    SIMBA: 40.84
+    Astrid: 3.536
+    Swift-EAGLE: 9.318
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0079
+      B: 3.2489
+      C: 0.3057
+      E: -0.2491
+      k0: 0.3809
+      k1: -0.1049
+    SIMBA:
+      A: 1.011
+      B: 1.8773
+      C: 0.2197
+      E: -0.3509
+      k0: 0.4124
+      k1: 0.0125
+    Astrid:
+      A: 1.2344
+      B: -3.7682
+      C: 0.344
+      E: -0.4457
+      k0: 0.2145
+      k1: 0.4761
+    Swift-EAGLE:
+      A: 1.0149
+      B: 2.8434
+      C: 0.0865
+      E: -0.2971
+      k0: 0.5073
+      k1: -0.1413
+  residuals: cfit_engine/harness/residuals/T38.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -716.4
+  marginalized:
+  - A
+  sigma_fold: 6168.5
+  ladder:
+  - R: []
+    logZ_cross: -13186.9
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -716.4
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1109.0
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2987.6
+    SIMBA: -9421.1
+    Astrid: 2503.1
+    Swift-EAGLE: 3214.0
+  L_map: 1.697
+  L_map_per_fold:
+    IllustrisTNG: 2.235
+    SIMBA: 1.625
+    Astrid: 1.004
+    Swift-EAGLE: 1.924
+  seconds: 385
+- trial: T39
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*(D/Omega_b_over_Omega_m/0.3)**-0.0625*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1
+    + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T36 with the cosmic-baryon step weight Ob/Om multiplied by (d/0.3)^(-1/16), d = D/(Ob/Om): in haloes that lost
+    a larger share of their baryons, less of the deficit stays in the large-scale cosmic channel and more goes into the depleted
+    step. Amplitude-like weight only, so k^2 onset and bounded high-k end unchanged.'
+  predicted_logZ_cross: -774.3
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 05:24:34'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -774.346
+    threshold: -14495.2
+    best_before: -716.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -774.3
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.094
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.168
+  chi2_std: 0.047
+  L_zero_shot: 16.584
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.998
+    SIMBA: 39.678
+    Astrid: 3.498
+    Swift-EAGLE: 9.164
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0096
+      B: 3.2497
+      C: 0.3093
+      E: -0.2463
+      k0: 0.3878
+      k1: -0.1055
+    SIMBA:
+      A: 1.0048
+      B: 1.9187
+      C: 0.224
+      E: -0.3464
+      k0: 0.4249
+      k1: 0.0115
+    Astrid:
+      A: 1.2302
+      B: -3.7449
+      C: 0.3471
+      E: -0.4407
+      k0: 0.2285
+      k1: 0.4761
+    Swift-EAGLE:
+      A: 1.0153
+      B: 2.8776
+      C: 0.089
+      E: -0.2946
+      k0: 0.5131
+      k1: -0.1421
+  residuals: cfit_engine/harness/residuals/T39.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -774.3
+  marginalized:
+  - A
+  sigma_fold: 6173.1
+  ladder:
+  - R: []
+    logZ_cross: -12438.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -774.3
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1123.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2985.1
+    SIMBA: -9441.4
+    Astrid: 2468.5
+    Swift-EAGLE: 3213.5
+  L_map: 1.683
+  L_map_per_fold:
+    IllustrisTNG: 2.222
+    SIMBA: 1.645
+    Astrid: 0.942
+    Swift-EAGLE: 1.925
+  seconds: 370
+- trial: T40
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*(D/Omega_b_over_Omega_m/0.3)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 6 lane C on parent T36: the retained-gas (E) amplitude gains a weak depletion factor (d/0.3)^(1/16),
+    d = D/(Omega_b/Omega_m): haloes that expelled a larger share of their baryons keep their gas in a more compact core, adding
+    slightly more inner power per unit retained baryons. Amplitude-only change; the rest of T36 is unchanged.'
+  predicted_logZ_cross: -734.3
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 05:30:46'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -734.292
+    threshold: -14495.2
+    best_before: -716.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -734.3
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.102
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.17
+  chi2_std: 0.044
+  L_zero_shot: 16.579
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.02
+    SIMBA: 39.469
+    Astrid: 3.492
+    Swift-EAGLE: 9.337
+  fold_mu:
+    IllustrisTNG:
+      A: 1.001
+      B: 3.2063
+      C: 0.2965
+      E: -0.2505
+      k0: 0.3898
+      k1: -0.1099
+    SIMBA:
+      A: 1.0084
+      B: 1.8132
+      C: 0.2035
+      E: -0.3522
+      k0: 0.4228
+      k1: 0.0065
+    Astrid:
+      A: 1.226
+      B: -3.7176
+      C: 0.3214
+      E: -0.4475
+      k0: 0.2308
+      k1: 0.4749
+    Swift-EAGLE:
+      A: 1.0135
+      B: 2.8013
+      C: 0.0739
+      E: -0.2998
+      k0: 0.5102
+      k1: -0.1466
+  residuals: cfit_engine/harness/residuals/T40.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -734.3
+  marginalized:
+  - A
+  sigma_fold: 6176.8
+  ladder:
+  - R: []
+    logZ_cross: -12431.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -734.3
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -929.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2984.4
+    SIMBA: -9438.1
+    Astrid: 2502.9
+    Swift-EAGLE: 3216.5
+  L_map: 1.697
+  L_map_per_fold:
+    IllustrisTNG: 2.218
+    SIMBA: 1.643
+    Astrid: 1.016
+    Swift-EAGLE: 1.911
+  seconds: 373
+- trial: T41
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.0234375)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.0234375))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*(D/Omega_b_over_Omega_m/0.3)**0.046875 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 7 lane A on parent T38, combine rule with improving sibling T40: T38 plus T40''s retained-gas depletion
+    factor, both depletion powers retuned so they stack. B-bump wavenumber u = k (Ob/Om) (s8/0.8)^(5/64) (d/0.3)^(3/128)/f_b
+    (T38: 1/32) and E amplitude x (d/0.3)^(3/64) (T40: 1/16), d = D/(Ob/Om). Full strength does not stack (-1101.4, Astrid
+    low); scratch full ladder at reduced powers -708.0, Astrid high, SIMBA -9418.'
+  predicted_logZ_cross: -708.0
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 05:56:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -708.039
+    threshold: -14495.2
+    best_before: -716.4
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -708.0
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.163
+    Astrid: 0.101
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.169
+  chi2_std: 0.045
+  L_zero_shot: 16.964
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.317
+    SIMBA: 40.605
+    Astrid: 3.521
+    Swift-EAGLE: 9.414
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0081
+      B: 3.2313
+      C: 0.2973
+      E: -0.2514
+      k0: 0.3833
+      k1: -0.1101
+    SIMBA:
+      A: 1.0142
+      B: 1.8458
+      C: 0.2064
+      E: -0.3536
+      k0: 0.4147
+      k1: 0.007
+    Astrid:
+      A: 1.2366
+      B: -3.7754
+      C: 0.3273
+      E: -0.4495
+      k0: 0.2183
+      k1: 0.4759
+    Swift-EAGLE:
+      A: 1.0168
+      B: 2.8247
+      C: 0.0756
+      E: -0.3
+      k0: 0.5078
+      k1: -0.1467
+  residuals: cfit_engine/harness/residuals/T41.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -708.0
+  marginalized:
+  - A
+  sigma_fold: 6167.5
+  ladder:
+  - R: []
+    logZ_cross: -13143.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -708.0
+    promoted: true
+  - R:
+    - A
+    - C
+    logZ_cross: -894.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2986.6
+    SIMBA: -9417.7
+    Astrid: 2507.8
+    Swift-EAGLE: 3215.3
+  L_map: 1.695
+  L_map_per_fold:
+    IllustrisTNG: 2.231
+    SIMBA: 1.628
+    Astrid: 1.006
+    Swift-EAGLE: 1.914
+  seconds: 389
+- trial: T42
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 7 lane B on parent T38: tie the B-bump amplitude to the fitted outer displacement scale, B -> B k0^(1/16),
+    the same kind of tie T17/T18 gave the A term (A k0^0.5) and T14/T18 gave the C deficit (C k1^(17/64)). A box whose depleted-step
+    wavenumber k0 is larger (expelled gas kept closer in) gets a slightly larger ejected-gas/depleted-halo bump. Scratch rung-1
+    scan (B_R07): p 1/32 -1137 (Astrid low), 3/64 -1136 (low), 1/16 -690.1 (Astrid high), 5/64 -1151 (low), 3/32 -707.6 (high);
+    SIMBA rises for every p in 1/32..3/32 and L_zero falls with p. Amplitude-only change: k^2 onset and bounded high-k end
+    as in T38.'
+  predicted_logZ_cross: -690.1
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 06:02:57'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -690.139
+    threshold: -14486.8
+    best_before: -708.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -690.1
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.221
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.169
+  chi2_std: 0.044
+  L_zero_shot: 16.152
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.757
+    SIMBA: 38.246
+    Astrid: 3.53
+    Swift-EAGLE: 9.075
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0078
+      B: 2.6732
+      C: 0.3056
+      E: -0.2491
+      k0: 0.381
+      k1: -0.1048
+    SIMBA:
+      A: 1.0106
+      B: 1.3811
+      C: 0.2195
+      E: -0.3509
+      k0: 0.4127
+      k1: 0.0126
+    Astrid:
+      A: 1.2347
+      B: -3.66
+      C: 0.3439
+      E: -0.4458
+      k0: 0.2144
+      k1: 0.4761
+    Swift-EAGLE:
+      A: 1.0149
+      B: 2.3636
+      C: 0.0862
+      E: -0.2972
+      k0: 0.5074
+      k1: -0.1413
+  residuals: cfit_engine/harness/residuals/T42.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -690.1
+  marginalized:
+  - A
+  sigma_fold: 6149.8
+  ladder:
+  - R: []
+    logZ_cross: -11641.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -690.1
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -665.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2978.9
+    SIMBA: -9386.6
+    Astrid: 2504.1
+    Swift-EAGLE: 3213.4
+  L_map: 1.692
+  L_map_per_fold:
+    IllustrisTNG: 2.206
+    SIMBA: 1.637
+    Astrid: 1.008
+    Swift-EAGLE: 1.917
+  seconds: 369
+- trial: T43
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.484375
+    + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 7 lane C on parent T38: change only the outer tie of the A term, A k0^(1/2) -> A k0^(31/64). The outer
+    (long-range ejection) amplitude grows slightly more slowly with the depleted-step reach k0, so a suite whose expelled
+    gas sits further out (smaller k0) loses a little less power per unit A. Constant-in-k factor: k^2 onset and bounded high-k
+    end as in T38. Scratch rung-1 scan on T38: 15/32 -1085.0, 61/128 -1175.2, 31/64 -705.0, 63/128 -1174.9, 1/2 -716.4; SIMBA
+    rises steadily as the power drops, Astrid high only at 31/64 and 1/2.'
+  predicted_logZ_cross: -705.0
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 06:09:10'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -705.049
+    threshold: -14468.9
+    best_before: -690.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -705.0
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.163
+    Astrid: 0.101
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 16.942
+  L_zero_shot_per_fold:
+    IllustrisTNG: 14.251
+    SIMBA: 40.664
+    Astrid: 3.545
+    Swift-EAGLE: 9.309
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0179
+      B: 3.2514
+      C: 0.306
+      E: -0.2491
+      k0: 0.3808
+      k1: -0.1048
+    SIMBA:
+      A: 1.0227
+      B: 1.8789
+      C: 0.2197
+      E: -0.3509
+      k0: 0.4124
+      k1: 0.0125
+    Astrid:
+      A: 1.2446
+      B: -3.7636
+      C: 0.344
+      E: -0.4457
+      k0: 0.214
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0309
+      B: 2.8434
+      C: 0.0865
+      E: -0.2971
+      k0: 0.5073
+      k1: -0.1413
+  residuals: cfit_engine/harness/residuals/T43.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -705.0
+  marginalized:
+  - A
+  sigma_fold: 6164.9
+  ladder:
+  - R: []
+    logZ_cross: -13100.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -705.0
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1118.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2987.7
+    SIMBA: -9413.1
+    Astrid: 2506.3
+    Swift-EAGLE: 3214.0
+  L_map: 1.702
+  L_map_per_fold:
+    IllustrisTNG: 2.236
+    SIMBA: 1.632
+    Astrid: 1.008
+    Swift-EAGLE: 1.932
+  seconds: 358
+- trial: T44
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 8 lane B on parent T42: tie the inner deficit amplitude to the outer displacement scale as well, -C D
+    (s8/0.8)^(1/8) k1^(17/64) -> -C D (s8/0.8)^(1/8) k1^(17/64) k0^(-3/64). A box whose expelled gas reaches further out (smaller
+    k0) has an inner baryon deficit that suppresses a little more at high k. Scratch rung-1 scan (B_R08): SIMBA rises steadily
+    as the power goes negative (+1/16 -9408 ... 0 -9387 ... -3/64 -9375 ... -1/16 -9372) and L_zero falls; Astrid high at
+    -1/64, -3/64, -7/128. Constant-in-k factor: k^2 onset and bounded high-k end as in T42.'
+  predicted_logZ_cross: -679.0
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 06:37:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -679.035
+    threshold: -14468.9
+    best_before: -690.1
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -679.0
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.991
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.552
+    SIMBA: 37.857
+    Astrid: 3.536
+    Swift-EAGLE: 9.018
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0085
+      B: 2.6721
+      C: 0.3061
+      E: -0.2491
+      k0: 0.3807
+      k1: -0.105
+    SIMBA:
+      A: 1.0115
+      B: 1.3799
+      C: 0.2187
+      E: -0.3508
+      k0: 0.412
+      k1: 0.0127
+    Astrid:
+      A: 1.2347
+      B: -3.6595
+      C: 0.3478
+      E: -0.4457
+      k0: 0.2144
+      k1: 0.4761
+    Swift-EAGLE:
+      A: 1.0149
+      B: 2.362
+      C: 0.0879
+      E: -0.2972
+      k0: 0.5073
+      k1: -0.141
+  residuals: cfit_engine/harness/residuals/T44.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -679.0
+  marginalized:
+  - A
+  sigma_fold: 6144.1
+  ladder:
+  - R: []
+    logZ_cross: -11342.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -679.0
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -654.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.0
+    SIMBA: -9375.3
+    Astrid: 2503.8
+    Swift-EAGLE: 3213.4
+  L_map: 1.699
+  L_map_per_fold:
+    IllustrisTNG: 2.223
+    SIMBA: 1.643
+    Astrid: 1.01
+    Swift-EAGLE: 1.922
+  seconds: 431
+- trial: T45
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.484375
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 8 lane A on parent T42 (combine rule, reduced to the part that stacks): T42 plus T43''s change to T38,
+    the outer tie A k0^(1/2) -> A k0^(31/64). T41''s change (bump depletion 3/128, E x (d/0.3)^(3/64)) is dropped: on T42
+    it costs SIMBA 4-9 nats and does not stack. The outer ejection amplitude grows slightly more slowly with the depleted-step
+    reach k0. Scratch rung-1 scan of the A-tie power on T42: 15/32 -1077.6, 61/128 -1084.4 (Astrid low), 31/64 -686.9, 63/128
+    -686.3, 1/2 -690.1. Constant-in-k factor: k^2 onset and bounded high-k end as in T42.'
+  predicted_logZ_cross: -686.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 06:44:41'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -686.914
+    threshold: -14457.8
+    best_before: -679.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -686.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.22
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.169
+  chi2_std: 0.044
+  L_zero_shot: 16.121
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.747
+    SIMBA: 38.132
+    Astrid: 3.539
+    Swift-EAGLE: 9.067
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0178
+      B: 2.6755
+      C: 0.3059
+      E: -0.2491
+      k0: 0.3809
+      k1: -0.1046
+    SIMBA:
+      A: 1.0223
+      B: 1.3825
+      C: 0.2196
+      E: -0.3509
+      k0: 0.4127
+      k1: 0.0126
+    Astrid:
+      A: 1.2449
+      B: -3.6561
+      C: 0.344
+      E: -0.4457
+      k0: 0.2139
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0308
+      B: 2.3636
+      C: 0.0862
+      E: -0.2972
+      k0: 0.5074
+      k1: -0.1412
+  residuals: cfit_engine/harness/residuals/T45.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -686.9
+  marginalized:
+  - A
+  sigma_fold: 6149.8
+  ladder:
+  - R: []
+    logZ_cross: -11584.4
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -686.9
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -668.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2978.9
+    SIMBA: -9385.9
+    Astrid: 2506.7
+    Swift-EAGLE: 3213.4
+  L_map: 1.692
+  L_map_per_fold:
+    IllustrisTNG: 2.195
+    SIMBA: 1.644
+    Astrid: 1.009
+    Swift-EAGLE: 1.919
+  seconds: 490
+- trial: T46
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.34375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.34375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T42 with the cosmic-baryon step wavenumber''s sigma_8 power 3/8 -> 11/32 (both places): in high-sigma_8 boxes
+    the haloes that set the large-scale baryon deficit form earlier and the deficit spreads slightly less far. Wavenumber
+    factor (s8/0.8)^(-1/32) inside a bounded k^2 step.'
+  predicted_logZ_cross: -687.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 06:52:57'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -687.916
+    threshold: -14457.8
+    best_before: -679.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -687.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.221
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.169
+  chi2_std: 0.044
+  L_zero_shot: 16.197
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.763
+    SIMBA: 38.372
+    Astrid: 3.528
+    Swift-EAGLE: 9.123
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0074
+      B: 2.6736
+      C: 0.3062
+      E: -0.249
+      k0: 0.3811
+      k1: -0.1051
+    SIMBA:
+      A: 1.0116
+      B: 1.3726
+      C: 0.2208
+      E: -0.3508
+      k0: 0.4116
+      k1: 0.0122
+    Astrid:
+      A: 1.2355
+      B: -3.6668
+      C: 0.3453
+      E: -0.4457
+      k0: 0.2132
+      k1: 0.4763
+    Swift-EAGLE:
+      A: 1.0156
+      B: 2.3565
+      C: 0.0877
+      E: -0.2971
+      k0: 0.5063
+      k1: -0.1413
+  residuals: cfit_engine/harness/residuals/T46.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -687.9
+  marginalized:
+  - A
+  sigma_fold: 6150.1
+  ladder:
+  - R: []
+    logZ_cross: -11723.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -687.9
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -662.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.0
+    SIMBA: -9386.6
+    Astrid: 2505.9
+    Swift-EAGLE: 3213.8
+  L_map: 1.693
+  L_map_per_fold:
+    IllustrisTNG: 2.207
+    SIMBA: 1.636
+    Astrid: 1.011
+    Swift-EAGLE: 1.917
+  seconds: 442
+- trial: T47
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 9 lane B on parent T44: strengthen the depletion power of the outer prefactor, -D (d/0.3)^(1/16) -> -D
+    (d/0.3)^(9/128), d = D/(Omega_b/Omega_m). Haloes that lost a larger share of their baryons suppress slightly more per
+    unit deficit over the whole ejected-gas envelope. Scratch rung-1 scan (B_R09): 1/32 -762.4, 1/16 -679.0 (T44), 9/128 -675.9,
+    5/64 -681.1, 3/32 -956.3 (Astrid low); SIMBA rises steadily with the power. Constant-in-k factor: k^2 onset and bounded
+    high-k end as in T44.'
+  predicted_logZ_cross: -675.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 07:39:28'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -675.894
+    threshold: -14457.8
+    best_before: -679.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -675.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.983
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.516
+    SIMBA: 37.868
+    Astrid: 3.538
+    Swift-EAGLE: 9.01
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0012
+      B: 2.6687
+      C: 0.3053
+      E: -0.2505
+      k0: 0.3807
+      k1: -0.1021
+    SIMBA:
+      A: 1.007
+      B: 1.3712
+      C: 0.2173
+      E: -0.3519
+      k0: 0.4114
+      k1: 0.0152
+    Astrid:
+      A: 1.2281
+      B: -3.6387
+      C: 0.3461
+      E: -0.4475
+      k0: 0.2147
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0085
+      B: 2.3531
+      C: 0.0874
+      E: -0.2986
+      k0: 0.507
+      k1: -0.1376
+  residuals: cfit_engine/harness/residuals/T47.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -675.9
+  marginalized:
+  - A
+  sigma_fold: 6142.4
+  ladder:
+  - R: []
+    logZ_cross: -11327.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -675.9
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -641.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.4
+    SIMBA: -9371.9
+    Astrid: 2502.9
+    Swift-EAGLE: 3213.7
+  L_map: 1.696
+  L_map_per_fold:
+    IllustrisTNG: 2.221
+    SIMBA: 1.637
+    Astrid: 1.009
+    Swift-EAGLE: 1.915
+  seconds: 941
+- trial: T48
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125*k0**0.0234375)/(1
+    + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125*k0**0.0234375))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625
+    - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T44 with the B-bump wavenumber tied to the outer displacement scale, u -> u k0^(3/128) in both places: a box
+    whose depleted step sits at larger k0 places its ejected-gas bump slightly further in. Lifts SIMBA (+14, the largest single-change
+    SIMBA move on T44) but Astrid sags (+2483 vs +2504); expected a 5-nat loss, recorded as the best SIMBA lever for a later
+    stack.'
+  predicted_logZ_cross: -684.4
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 07:55:13'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -684.408
+    threshold: -14454.7
+    best_before: -675.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -684.4
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.163
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 16.372
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.82
+    SIMBA: 38.971
+    Astrid: 3.538
+    Swift-EAGLE: 9.157
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0201
+      B: 2.7411
+      C: 0.3031
+      E: -0.2494
+      k0: 0.3759
+      k1: -0.1058
+    SIMBA:
+      A: 1.0208
+      B: 1.468
+      C: 0.2166
+      E: -0.3512
+      k0: 0.4052
+      k1: 0.0125
+    Astrid:
+      A: 1.2451
+      B: -3.7234
+      C: 0.3494
+      E: -0.4468
+      k0: 0.2053
+      k1: 0.4768
+    Swift-EAGLE:
+      A: 1.0186
+      B: 2.4536
+      C: 0.0858
+      E: -0.2977
+      k0: 0.5044
+      k1: -0.1409
+  residuals: cfit_engine/harness/residuals/T48.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -684.4
+  marginalized:
+  - A
+  sigma_fold: 6134.2
+  ladder:
+  - R: []
+    logZ_cross: -12046.0
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -684.4
+    promoted: true
+  - R:
+    - A
+    - k0
+    logZ_cross: -1097.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2981.6
+    SIMBA: -9361.0
+    Astrid: 2482.7
+    Swift-EAGLE: 3212.3
+  L_map: 1.699
+  L_map_per_fold:
+    IllustrisTNG: 2.232
+    SIMBA: 1.629
+    Astrid: 1.011
+    Swift-EAGLE: 1.925
+  seconds: 662
+- trial: T49
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.4921875
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 9 lane A on parent T44 (combine rule, part that stacks): T44 with the outer tie A k0^(1/2) -> A k0^(63/128),
+    T45''s change to T42 retuned to the middle of the high run (1/2, 63/128, 31/64) on T44. The outer ejection amplitude grows
+    slightly more slowly with the depleted-step reach k0. T46''s cosmic-step sigma_8 power 11/32 is dropped: on T44 it sends
+    Astrid to the low state (-1095.5). Scratch full ladder (A_R09): -676.2, SIMBA -9375, Astrid +2507. Constant-in-k factor:
+    k^2 onset and bounded high-k end as in T44.'
+  predicted_logZ_cross: -676.2
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 08:06:21'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -676.169
+    threshold: -14454.7
+    best_before: -675.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -676.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.165
+    Astrid: 0.101
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.976
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.547
+    SIMBA: 37.804
+    Astrid: 3.54
+    Swift-EAGLE: 9.015
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0134
+      B: 2.6732
+      C: 0.3062
+      E: -0.2491
+      k0: 0.3806
+      k1: -0.105
+    SIMBA:
+      A: 1.0173
+      B: 1.3806
+      C: 0.2187
+      E: -0.3508
+      k0: 0.412
+      k1: 0.0126
+    Astrid:
+      A: 1.2397
+      B: -3.6576
+      C: 0.3478
+      E: -0.4457
+      k0: 0.2142
+      k1: 0.4761
+    Swift-EAGLE:
+      A: 1.0228
+      B: 2.362
+      C: 0.0879
+      E: -0.2972
+      k0: 0.5073
+      k1: -0.141
+  residuals: cfit_engine/harness/residuals/T49.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -676.2
+  marginalized:
+  - A
+  sigma_fold: 6144.6
+  ladder:
+  - R: []
+    logZ_cross: -11315.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -676.2
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -654.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.0
+    SIMBA: -9375.5
+    Astrid: 2506.9
+    Swift-EAGLE: 3213.4
+  L_map: 1.7
+  L_map_per_fold:
+    IllustrisTNG: 2.218
+    SIMBA: 1.646
+    Astrid: 1.011
+    Swift-EAGLE: 1.926
+  seconds: 607
+- trial: T50
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.06640625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.4921875
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 10 lane A on parent T47 (combine rule): T47 plus T49''s change to T44, A k0^(1/2) -> A k0^(63/128). The
+    exact combination sends Astrid low in scratch (-1047.7), so T47''s own change is taken halfway: outer prefactor (d/0.3)^(9/128)
+    -> (d/0.3)^(17/256), the balance point where SIMBA''s lift and Astrid''s high state coexist. Scratch full ladder (A_R10):
+    -674.5, SIMBA -9373, Astrid +2506. Constant-in-k factors: k^2 onset and bounded high-k end as in T47.'
+  predicted_logZ_cross: -674.5
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 08:48:45'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -674.535
+    threshold: -14454.7
+    best_before: -675.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -674.5
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.973
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.53
+    SIMBA: 37.809
+    Astrid: 3.541
+    Swift-EAGLE: 9.011
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0097
+      B: 2.6716
+      C: 0.3058
+      E: -0.2498
+      k0: 0.3806
+      k1: -0.1035
+    SIMBA:
+      A: 1.015
+      B: 1.3763
+      C: 0.218
+      E: -0.3514
+      k0: 0.4117
+      k1: 0.0139
+    Astrid:
+      A: 1.2364
+      B: -3.6472
+      C: 0.347
+      E: -0.4466
+      k0: 0.2143
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0196
+      B: 2.3576
+      C: 0.0876
+      E: -0.2979
+      k0: 0.5072
+      k1: -0.1394
+  residuals: cfit_engine/harness/residuals/T50.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -674.5
+  marginalized:
+  - A
+  sigma_fold: 6143.6
+  ladder:
+  - R: []
+    logZ_cross: -11308.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -674.5
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -647.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.2
+    SIMBA: -9373.5
+    Astrid: 2506.2
+    Swift-EAGLE: 3213.5
+  L_map: 1.701
+  L_map_per_fold:
+    IllustrisTNG: 2.229
+    SIMBA: 1.642
+    Astrid: 1.011
+    Swift-EAGLE: 1.922
+  seconds: 697
+- trial: T51
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.0078125 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T47 with the retained-gas inner amplitude tied weakly to the outer displacement scale: E f_b (Ob/Om/0.16)^(9/16)
+    (f_b/0.1)^(1/16) -> ... k0^(1/128). Completes the k0 ties on the inner amplitudes (C already carries k0^(-3/64)); a constant-in-k
+    factor (0.98-1.03 over the k0 range), so the k^2 onset and bounded high-k end are as in T47. Rung 1 in scratch: -674.9
+    (T47 -675.9), Astrid +2504 high.'
+  predicted_logZ_cross: -674.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 09:00:27'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -674.936
+    threshold: -14453.3
+    best_before: -674.5
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -674.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.164
+    Astrid: 0.102
+    Swift-EAGLE: 0.19
+  chi2_mean: 0.169
+  chi2_std: 0.044
+  L_zero_shot: 16.011
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.558
+    SIMBA: 37.914
+    Astrid: 3.538
+    Swift-EAGLE: 9.033
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0011
+      B: 2.6688
+      C: 0.3053
+      E: -0.25
+      k0: 0.3808
+      k1: -0.1021
+    SIMBA:
+      A: 1.007
+      B: 1.3716
+      C: 0.2173
+      E: -0.3506
+      k0: 0.4114
+      k1: 0.0152
+    Astrid:
+      A: 1.2281
+      B: -3.6389
+      C: 0.3461
+      E: -0.4458
+      k0: 0.2147
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0084
+      B: 2.3537
+      C: 0.0873
+      E: -0.2967
+      k0: 0.5071
+      k1: -0.1376
+  residuals: cfit_engine/harness/residuals/T51.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -674.9
+  marginalized:
+  - A
+  sigma_fold: 6142.7
+  ladder:
+  - R: []
+    logZ_cross: -11379.1
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -674.9
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -642.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.3
+    SIMBA: -9372.1
+    Astrid: 2504.0
+    Swift-EAGLE: 3213.8
+  L_map: 1.695
+  L_map_per_fold:
+    IllustrisTNG: 2.216
+    SIMBA: 1.637
+    Astrid: 1.022
+    Swift-EAGLE: 1.904
+  seconds: 526
+- trial: T52
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 10 lane B on parent T47: retune the inner deficit amplitude''s tie to the inner reach scale, -C D (s8/0.8)^(1/8)
+    k1^(17/64) k0^(-3/64) -> -C D (s8/0.8)^(1/8) k1^(9/32) k0^(-3/64). A box whose inner baryon deficit sits at a larger reach
+    wavenumber k1 suppresses slightly more per unit deficit at high k. Scratch rung-1 scan (B_R10): 17/64 -675.9 (T47), 35/128
+    -674.2, 9/32 -672.9, 37/128 -1042.5 (Astrid low). Constant-in-k factor: k^2 onset and bounded high-k end as in T47.'
+  predicted_logZ_cross: -672.9
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 09:09:19'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -672.858
+    threshold: -14453.3
+    best_before: -674.5
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -672.9
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.871
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.37
+    SIMBA: 37.615
+    Astrid: 3.539
+    Swift-EAGLE: 8.959
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0013
+      B: 2.668
+      C: 0.2979
+      E: -0.2505
+      k0: 0.3807
+      k1: -0.1024
+    SIMBA:
+      A: 1.007
+      B: 1.3712
+      C: 0.2105
+      E: -0.3519
+      k0: 0.4114
+      k1: 0.0151
+    Astrid:
+      A: 1.2281
+      B: -3.6387
+      C: 0.3398
+      E: -0.4475
+      k0: 0.2147
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0084
+      B: 2.3535
+      C: 0.0849
+      E: -0.2986
+      k0: 0.507
+      k1: -0.1375
+  residuals: cfit_engine/harness/residuals/T52.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -672.9
+  marginalized:
+  - A
+  sigma_fold: 6140.7
+  ladder:
+  - R: []
+    logZ_cross: -11119.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -672.9
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -637.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.5
+    SIMBA: -9368.5
+    Astrid: 2502.7
+    Swift-EAGLE: 3213.5
+  L_map: 1.701
+  L_map_per_fold:
+    IllustrisTNG: 2.24
+    SIMBA: 1.643
+    Astrid: 1.012
+    Swift-EAGLE: 1.909
+  seconds: 390
+- trial: T53
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T52 with the ejected-gas bump amplitude''s tie to the outer displacement scale retuned, B k0^(1/16) -> B k0^(7/128):
+    the bump grows slightly more slowly with the depleted-step reach k0. Scratch rung 1 gains about 2 nats from TNG and Swift
+    with Astrid held high; SIMBA unchanged.'
+  predicted_logZ_cross: -670.8
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 09:40:09'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -670.841
+    threshold: -14451.7
+    best_before: -672.9
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -670.8
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.102
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.951
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.43
+    SIMBA: 37.844
+    Astrid: 3.54
+    Swift-EAGLE: 8.989
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0013
+      B: 2.736
+      C: 0.2979
+      E: -0.2505
+      k0: 0.3807
+      k1: -0.1024
+    SIMBA:
+      A: 1.007
+      B: 1.4295
+      C: 0.2105
+      E: -0.3519
+      k0: 0.4113
+      k1: 0.0151
+    Astrid:
+      A: 1.228
+      B: -3.6518
+      C: 0.3398
+      E: -0.4475
+      k0: 0.2147
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0084
+      B: 2.4097
+      C: 0.0849
+      E: -0.2986
+      k0: 0.507
+      k1: -0.1376
+  residuals: cfit_engine/harness/residuals/T53.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -670.8
+  marginalized:
+  - A
+  sigma_fold: 6140.5
+  ladder:
+  - R: []
+    logZ_cross: -11266.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -670.8
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -634.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.7
+    SIMBA: -9367.7
+    Astrid: 2502.6
+    Swift-EAGLE: 3213.6
+  L_map: 1.705
+  L_map_per_fold:
+    IllustrisTNG: 2.244
+    SIMBA: 1.639
+    Astrid: 1.025
+    Swift-EAGLE: 1.91
+  seconds: 601
+- trial: T54
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T52 with the inner reach wavenumber tied weakly to the outer displacement scale, y = k (D/0.05)^(3/4) (s8/0.8)/k1
+    -> y k0^(-1/256) in both places: a box whose expelled gas reaches further out (smaller k0) starts its inner deficit step
+    at slightly lower k. Constant-in-k factor (0.99-1.01 over the k0 range): k^2 onset and bounded high-k end as in T52.'
+  predicted_logZ_cross: -672.2
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 09:50:14'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -672.228
+    threshold: -14449.6
+    best_before: -670.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -672.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.859
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.358
+    SIMBA: 37.574
+    Astrid: 3.54
+    Swift-EAGLE: 8.966
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0025
+      B: 2.6598
+      C: 0.2973
+      E: -0.2506
+      k0: 0.3806
+      k1: -0.1038
+    SIMBA:
+      A: 1.0048
+      B: 1.3811
+      C: 0.2112
+      E: -0.3526
+      k0: 0.4119
+      k1: 0.0145
+    Astrid:
+      A: 1.2276
+      B: -3.6372
+      C: 0.3401
+      E: -0.4483
+      k0: 0.2146
+      k1: 0.4753
+    Swift-EAGLE:
+      A: 1.0089
+      B: 2.3541
+      C: 0.0834
+      E: -0.2994
+      k0: 0.5072
+      k1: -0.1404
+  residuals: cfit_engine/harness/residuals/T54.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -672.2
+  marginalized:
+  - A
+  sigma_fold: 6141.9
+  ladder:
+  - R: []
+    logZ_cross: -11098.1
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -672.2
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -645.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.0
+    SIMBA: -9370.3
+    Astrid: 2504.8
+    Swift-EAGLE: 3213.2
+  L_map: 1.703
+  L_map_per_fold:
+    IllustrisTNG: 2.234
+    SIMBA: 1.644
+    Astrid: 1.012
+    Swift-EAGLE: 1.921
+  seconds: 499
+- trial: T55
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.49609375
+    + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.0078125 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 11 lane A (combine rule) on parent T52: add T51''s retained-gas tie to the outer scale, E f_b (Ob/Om/0.16)^(9/16)
+    (f_b/0.1)^(1/16) -> ... k0^(1/128), and T50''s A-k0 tie at half strength, A k0^(1/2) -> A k0^(127/256). T50''s outer prefactor
+    change (9/128 -> 17/256) is dropped: with T52 and T51 it sends Astrid to the low state. Scratch (A_R11): exact three-way
+    combination -1075.6 (Astrid low); T52+T51 -671.8; T52+T51+A k0^(127/256) -671.3 (full ladder, Astrid high). Both factors
+    are constant in k: k^2 onset and bounded high-k end as in T52.'
+  predicted_logZ_cross: -671.3
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 09:58:35'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -671.275
+    threshold: -14449.6
+    best_before: -670.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -671.3
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.19
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.891
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.409
+    SIMBA: 37.632
+    Astrid: 3.541
+    Swift-EAGLE: 8.981
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0037
+      B: 2.6686
+      C: 0.298
+      E: -0.25
+      k0: 0.3807
+      k1: -0.1023
+    SIMBA:
+      A: 1.0098
+      B: 1.372
+      C: 0.2104
+      E: -0.3506
+      k0: 0.4114
+      k1: 0.0151
+    Astrid:
+      A: 1.2307
+      B: -3.638
+      C: 0.3398
+      E: -0.4457
+      k0: 0.2146
+      k1: 0.4762
+    Swift-EAGLE:
+      A: 1.0122
+      B: 2.354
+      C: 0.0849
+      E: -0.2967
+      k0: 0.5071
+      k1: -0.1375
+  residuals: cfit_engine/harness/residuals/T55.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -671.3
+  marginalized:
+  - A
+  sigma_fold: 6141.0
+  ladder:
+  - R: []
+    logZ_cross: -11156.4
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -671.3
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -638.4
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2979.4
+    SIMBA: -9368.7
+    Astrid: 2504.3
+    Swift-EAGLE: 3213.6
+  L_map: 1.699
+  L_map_per_fold:
+    IllustrisTNG: 2.24
+    SIMBA: 1.641
+    Astrid: 1.011
+    Swift-EAGLE: 1.905
+  seconds: 490
+- trial: T56
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.4921875
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.00390625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 12 lane A (combine rule) on parent T53: add T54''s inner reach-wavenumber tie y -> y k0^(-1/256) (both
+    places) and T55''s A-k0 and E-k0 ties retuned so they stack: A k0^(1/2) -> A k0^(63/128) and E ... -> E ... k0^(1/256)
+    (half of T55''s 1/128, which sends Astrid low). Scratch (A_R12): exact three-way combination -1107.1 (Astrid low); T53+T54
+    -670.1; + A k0^(63/128) -666.3; + E k0^(1/256) -666.0 (full ladder, Astrid high). All factors are constant in k: k^2 onset
+    and bounded high-k end as in T53.'
+  predicted_logZ_cross: -666.0
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 10:34:33'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -665.98
+    threshold: -14449.6
+    best_before: -670.8
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -666.0
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.17
+  chi2_std: 0.045
+  L_zero_shot: 15.937
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.434
+    SIMBA: 37.766
+    Astrid: 3.545
+    Swift-EAGLE: 9.003
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0075
+      B: 2.7288
+      C: 0.2974
+      E: -0.2503
+      k0: 0.3805
+      k1: -0.1038
+    SIMBA:
+      A: 1.0105
+      B: 1.4403
+      C: 0.2112
+      E: -0.3519
+      k0: 0.4118
+      k1: 0.0145
+    Astrid:
+      A: 1.2326
+      B: -3.6486
+      C: 0.3401
+      E: -0.4474
+      k0: 0.2143
+      k1: 0.4754
+    Swift-EAGLE:
+      A: 1.0167
+      B: 2.4106
+      C: 0.0835
+      E: -0.2985
+      k0: 0.5073
+      k1: -0.1404
+  residuals: cfit_engine/harness/residuals/T56.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -666.0
+  marginalized:
+  - A
+  sigma_fold: 6142.1
+  ladder:
+  - R: []
+    logZ_cross: -11241.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -666.0
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -641.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2981.2
+    SIMBA: -9369.1
+    Astrid: 2508.5
+    Swift-EAGLE: 3213.4
+  L_map: 1.704
+  L_map_per_fold:
+    IllustrisTNG: 2.236
+    SIMBA: 1.644
+    Astrid: 1.012
+    Swift-EAGLE: 1.922
+  seconds: 569
+- trial: T57
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.015625/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.015625/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T53 with the depleted-step wavenumber x = k (Ob/Om)/(f_b k0) -> x (sigma_8/0.8)^(1/64) in both places: in high-sigma_8
+    boxes the haloes holding the depleted gas form earlier and are more compact, so the depleted step starts at slightly higher
+    k. Constant-in-k factor: k^2 onset and bounded high-k end as in T53.'
+  predicted_logZ_cross: -668.2
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 10:44:04'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -668.216
+    threshold: -14444.8
+    best_before: -666.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -668.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.225
+    SIMBA: 0.164
+    Astrid: 0.102
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.171
+  chi2_std: 0.045
+  L_zero_shot: 15.922
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.42
+    SIMBA: 37.79
+    Astrid: 3.555
+    Swift-EAGLE: 8.925
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0026
+      B: 2.7394
+      C: 0.2964
+      E: -0.2506
+      k0: 0.3803
+      k1: -0.1015
+    SIMBA:
+      A: 1.008
+      B: 1.4334
+      C: 0.2086
+      E: -0.3523
+      k0: 0.4113
+      k1: 0.0161
+    Astrid:
+      A: 1.2286
+      B: -3.6436
+      C: 0.3365
+      E: -0.4478
+      k0: 0.2159
+      k1: 0.4755
+    Swift-EAGLE:
+      A: 1.0096
+      B: 2.4124
+      C: 0.0813
+      E: -0.299
+      k0: 0.5078
+      k1: -0.1374
+  residuals: cfit_engine/harness/residuals/T57.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -668.2
+  marginalized:
+  - A
+  sigma_fold: 6138.4
+  ladder:
+  - R: []
+    logZ_cross: -11213.8
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -668.2
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -630.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.6
+    SIMBA: -9364.0
+    Astrid: 2502.0
+    Swift-EAGLE: 3213.2
+  L_map: 1.708
+  L_map_per_fold:
+    IllustrisTNG: 2.247
+    SIMBA: 1.638
+    Astrid: 1.024
+    Swift-EAGLE: 1.923
+  seconds: 608
+- trial: T58
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.140625*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T53 with the sigma_8 power of the inner baryon-deficit amplitude retuned, -C D (s8/0.8)^(1/8) -> -C D (s8/0.8)^(9/64):
+    at higher sigma_8 the gas removed from the inner halo sits in more massive haloes, so the inner deficit suppresses slightly
+    more per unit D. Scratch rung 1 gains about 1.3 nats with Astrid held high; SIMBA nearly unchanged.'
+  predicted_logZ_cross: -669.5
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 10:54:18'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -669.47
+    threshold: -14444.8
+    best_before: -666.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -669.5
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.223
+    SIMBA: 0.164
+    Astrid: 0.103
+    Swift-EAGLE: 0.191
+  chi2_mean: 0.17
+  chi2_std: 0.044
+  L_zero_shot: 15.941
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.423
+    SIMBA: 37.808
+    Astrid: 3.54
+    Swift-EAGLE: 8.992
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0023
+      B: 2.7268
+      C: 0.2964
+      E: -0.2511
+      k0: 0.3812
+      k1: -0.1031
+    SIMBA:
+      A: 1.0075
+      B: 1.4221
+      C: 0.2099
+      E: -0.3523
+      k0: 0.4117
+      k1: 0.0146
+    Astrid:
+      A: 1.2287
+      B: -3.6556
+      C: 0.3383
+      E: -0.448
+      k0: 0.2153
+      k1: 0.4758
+    Swift-EAGLE:
+      A: 1.0093
+      B: 2.402
+      C: 0.0844
+      E: -0.2986
+      k0: 0.507
+      k1: -0.1387
+  residuals: cfit_engine/harness/residuals/T58.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -669.5
+  marginalized:
+  - A
+  sigma_fold: 6140.5
+  ladder:
+  - R: []
+    logZ_cross: -11248.5
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -669.5
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -635.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.4
+    SIMBA: -9367.4
+    Astrid: 2504.2
+    Swift-EAGLE: 3213.4
+  L_map: 1.703
+  L_map_per_fold:
+    IllustrisTNG: 2.232
+    SIMBA: 1.641
+    Astrid: 1.026
+    Swift-EAGLE: 1.914
+  seconds: 581
+- trial: T59
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.03125/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.03125/(f_b*k0))**2)))*(A*k0**0.484375
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2)
+    + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.00390625 - C*D*(sigma_8/0.8)**0.140625*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Round 13 lane A combination on T56: T57''s sigma_8 factor on the depleted-step wavenumber at (s8/0.8)^(1/32)
+    in both places, T58''s C deficit sigma_8 power 9/64, and the A-k0 tie retuned 63/128 -> 31/64 so they stack with Astrid
+    high. Constant-in-k factors only.'
+  predicted_logZ_cross: -656.2
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 11:20:59'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -656.213
+    threshold: -14444.8
+    best_before: -666.0
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -656.2
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.224
+    SIMBA: 0.165
+    Astrid: 0.101
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.171
+  chi2_std: 0.045
+  L_zero_shot: 15.863
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.404
+    SIMBA: 37.584
+    Astrid: 3.579
+    Swift-EAGLE: 8.883
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0164
+      B: 2.7258
+      C: 0.2928
+      E: -0.2513
+      k0: 0.38
+      k1: -0.1028
+    SIMBA:
+      A: 1.0189
+      B: 1.4407
+      C: 0.2068
+      E: -0.353
+      k0: 0.412
+      k1: 0.0161
+    Astrid:
+      A: 1.2401
+      B: -3.6369
+      C: 0.3317
+      E: -0.4486
+      k0: 0.2166
+      k1: 0.4736
+    Swift-EAGLE:
+      A: 1.0282
+      B: 2.4062
+      C: 0.0759
+      E: -0.2994
+      k0: 0.5087
+      k1: -0.141
+  residuals: cfit_engine/harness/residuals/T59.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -656.2
+  marginalized:
+  - A
+  sigma_fold: 6138.5
+  ladder:
+  - R: []
+    logZ_cross: -11103.6
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -656.2
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -635.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2980.7
+    SIMBA: -9361.4
+    Astrid: 2512.3
+    Swift-EAGLE: 3212.2
+  L_map: 1.708
+  L_map_per_fold:
+    IllustrisTNG: 2.238
+    SIMBA: 1.65
+    Astrid: 1.011
+    Swift-EAGLE: 1.933
+  seconds: 381
+- trial: T60
+  expr: -D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2))
+    + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.4921875
+    + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125*k0**0.0078125)/(1
+    + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125*k0**0.0078125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.00390625
+    - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1
+    + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.1
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T56 with the B-bump wavenumber u = k (Ob/Om)(s8/0.8)^(5/64)(d/0.3)^(1/32)/f_b -> u k0^(1/128) in both places:
+    a box whose depleted step sits at larger k0 (expelled gas kept closer in) places its ejected-gas bump slightly further
+    in. T48''s SIMBA lever at one third of its strength. Constant-in-k factor inside a bounded bump: k^2 onset and bounded
+    high-k end as in T56.'
+  predicted_logZ_cross: -663.7
+  predicted_chi2_mean: 0.17
+  submitted: '2026-12-05 11:27:22'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  cheap_gate:
+    quantity: logZ_single_best
+    value: -663.726
+    threshold: -14435.0
+    best_before: -656.2
+    passed: true
+    gate_margin: 13778.8
+  logZ_single_best: -663.7
+  single_best_coefficient: A
+  chi2_per_suite:
+    IllustrisTNG: 0.225
+    SIMBA: 0.164
+    Astrid: 0.101
+    Swift-EAGLE: 0.193
+  chi2_mean: 0.171
+  chi2_std: 0.046
+  L_zero_shot: 16.06
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.525
+    SIMBA: 38.123
+    Astrid: 3.547
+    Swift-EAGLE: 9.045
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0114
+      B: 2.7526
+      C: 0.2964
+      E: -0.2504
+      k0: 0.3789
+      k1: -0.1041
+    SIMBA:
+      A: 1.014
+      B: 1.4687
+      C: 0.2105
+      E: -0.3521
+      k0: 0.4093
+      k1: 0.0144
+    Astrid:
+      A: 1.2362
+      B: -3.6698
+      C: 0.3406
+      E: -0.4477
+      k0: 0.2112
+      k1: 0.4756
+    Swift-EAGLE:
+      A: 1.0178
+      B: 2.4423
+      C: 0.0826
+      E: -0.2987
+      k0: 0.5064
+      k1: -0.1404
+  residuals: cfit_engine/harness/residuals/T60.md
+  n_coeff: 6
+  nl_nodes: 41
+  status: presentable
+  logZ_cross: -663.7
+  marginalized:
+  - A
+  sigma_fold: 6137.9
+  ladder:
+  - R: []
+    logZ_cross: -11469.4
+    promoted: true
+  - R:
+    - A
+    logZ_cross: -663.7
+    promoted: true
+  - R:
+    - A
+    - k1
+    logZ_cross: -636.1
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2982.0
+    SIMBA: -9362.1
+    Astrid: 2503.3
+    Swift-EAGLE: 3213.0
+  L_map: 1.706
+  L_map_per_fold:
+    IllustrisTNG: 2.248
+    SIMBA: 1.639
+    Astrid: 1.011
+    Swift-EAGLE: 1.926
+  seconds: 364

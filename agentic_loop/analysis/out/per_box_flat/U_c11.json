@@ -1,0 +1,114 @@
+{
+ "key": "U_c11",
+ "prior": "flat",
+ "coefficients": [
+  "A0"
+ ],
+ "n_coeff": 1,
+ "n_boxes": 3726,
+ "selected_R": [],
+ "score": 98725.04333646776,
+ "score_per_box": 26.49625425025973,
+ "path": [
+  [],
+  [
+   "A0"
+  ]
+ ],
+ "ladder": [
+  {
+   "R": [],
+   "total": 98725.04333646776,
+   "sigma_fold": 30699.728067512606,
+   "promoted": true
+  },
+  {
+   "R": [
+    "A0"
+   ],
+   "total": 122067.86990624477,
+   "sigma_fold": 19682.530902868602,
+   "gain": 23342.82656977701,
+   "threshold": 30699.728067512606,
+   "promoted": false,
+   "candidates": {
+    "A0": 122067.86990624477
+   }
+  }
+ ],
+ "sets": {
+  "": {
+   "total": 98725.04333646776,
+   "per_fold": {
+    "IllustrisTNG": 40877.87006575012,
+    "SIMBA": -21341.3471529082,
+    "Astrid": 38542.068962626996,
+    "Swift-EAGLE": 40646.45146099884
+   },
+   "sigma_fold": 30699.728067512606,
+   "conv_max": 0.0,
+   "tail_max": 0.0,
+   "not_pd": 0,
+   "n_dense_grid": 0,
+   "n_undefined": 0,
+   "n_unresolved": 0,
+   "outside_fraction_max": 0.0,
+   "resolution_max": 0.0
+  },
+  "A0": {
+   "total": 122067.86990624477,
+   "per_fold": {
+    "IllustrisTNG": 41390.016939473135,
+    "SIMBA": 1036.5091841425929,
+    "Astrid": 38880.5626426181,
+    "Swift-EAGLE": 40760.78114001096
+   },
+   "sigma_fold": 19682.530902868602,
+   "conv_max": 0.0007315115271566697,
+   "tail_max": 0.17274426973414447,
+   "not_pd": 0,
+   "n_dense_grid": 2703,
+   "bounds": {
+    "IllustrisTNG": {
+     "lower": [
+      -0.6562589485979549
+     ],
+     "upper": [
+      0.9117586156661313
+     ]
+    },
+    "SIMBA": {
+     "lower": [
+      -0.6562589485979549
+     ],
+     "upper": [
+      0.9446823267903698
+     ]
+    },
+    "Astrid": {
+     "lower": [
+      -0.6562589485979549
+     ],
+     "upper": [
+      0.9092694525887586
+     ]
+    },
+    "Swift-EAGLE": {
+     "lower": [
+      -0.6562589485979549
+     ],
+     "upper": [
+      0.9452845022526791
+     ]
+    }
+   },
+   "n_undefined": 0,
+   "n_unresolved": 0,
+   "outside_fraction_max": 4.966460910571473e-13,
+   "resolution_max": 0.003952480603231834
+  }
+ },
+ "gaussian_empty": 98725.04333646776,
+ "flat_equals_gaussian_empty": true,
+ "seconds": 9
+}

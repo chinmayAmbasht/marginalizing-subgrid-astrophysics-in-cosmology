@@ -1,0 +1,30 @@
+{
+ "expr": "-D*(A1*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*f_b*((k/(k1*D**beta))**2/(1 + (k/(k1*D**beta))**2)))",
+ "lin": [
+  "A1",
+  "A2"
+ ],
+ "nl": {
+  "k1": {
+   "lo": 0.05,
+   "hi": 50.0,
+   "spacing": "log"
+  },
+  "beta": {
+   "lo": -1.5,
+   "hi": 1.5,
+   "spacing": "lin"
+  }
+ },
+ "roles": {
+  "A1": "amplitude",
+  "A2": "amplitude",
+  "k1": "scale",
+  "beta": "exponent"
+ },
+ "features": [
+  "D",
+  "f_b"
+ ],
+ "hypothesis": "[ablation A3 G056] C_fit prescreen rank 6: [ablation A3 grammar G056] M2 kernels=[('1', 'none', 'k1'), ('fb', 'Dbeta', 'k1')] shared_amp=False"
+}

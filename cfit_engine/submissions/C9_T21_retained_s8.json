@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5*(sigma_8/0.8)**0.25 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "T21 with the retained-gas inner amplitude also weighted by (sigma_8/0.8)^(1/4): at higher sigma_8 the bound gas sits in more massive haloes, so redistributing it inside haloes suppresses the matter power slightly more at high k. Only an amplitude changes (low-k limit k^2, bounded). Suite-ceiling scans of ~40 feature factors on T21 found no ceiling raiser that keeps the good-mode placement; this is the best placement-safe one-change variant (+12 nats, below grid noise).",
+ "predicted_logZ_cross": -1097.9,
+ "predicted_chi2_mean": 0.19
+}

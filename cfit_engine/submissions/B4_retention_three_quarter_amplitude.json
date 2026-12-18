@@ -1,0 +1,8 @@
+{"expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*(Omega_b_over_Omega_m/f_b)**0.75)/(1 + (k*(Omega_b_over_Omega_m/f_b)**0.75))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T07 with the coefficient-free amplitude wavenumber u = k (Omega_b/Omega_m)/f_b replaced by u = k ((Omega_b/Omega_m)/f_b)^(3/4): the extra suppression of the ejected gas grows on a retention-scaled wavenumber whose length follows the inverse retained fraction less than linearly, so low-retention SIMBA boxes are not pushed as far; the reach k0 keeps T02's linear law. Scratch engine: log Z -4312 with E marginalized, L_zero 18.97; stable for a fixed scale 0.8-1.25 (-4515 to -4312).",
+ "predicted_logZ_cross": -4312,
+ "predicted_chi2_mean": 0.13}

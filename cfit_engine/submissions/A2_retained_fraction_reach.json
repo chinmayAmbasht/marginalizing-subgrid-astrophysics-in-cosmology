@@ -1,0 +1,10 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/(f_b*k0))/(1 + k*Omega_b_over_Omega_m/(f_b*k0))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "Best seed S2 with the feedback reach set by the inverse retained baryon fraction: x = k (Omega_b/Omega_m)/(f_b k0) instead of k sqrt(D)/k0. Per-box reach fits show k_r follows f_b/(Omega_b/Omega_m) within every suite and barely follows sqrt(D); this shrinks SIMBA's k0 offset from the training suites.",
+ "predicted_logZ_cross": -7000,
+ "predicted_chi2_mean": 0.13
+}

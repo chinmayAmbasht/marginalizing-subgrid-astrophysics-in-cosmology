@@ -1,0 +1,40 @@
+{
+ "suite": "SIMBA",
+ "box_row": 835,
+ "box_choice": "median S(k=9.92) of all held-out boxes",
+ "models": [
+  {
+   "key": "T64",
+   "label": "Rank 1",
+   "marginalized": [
+    "k1",
+    "E"
+   ],
+   "adapted": true
+  },
+  {
+   "key": "VD",
+   "label": "van Daalen+20 (fit)",
+   "marginalized": [
+    "b"
+   ],
+   "adapted": true
+  },
+  {
+   "key": "C_c10",
+   "label": "PySR (constrained)",
+   "marginalized": [
+    "b2"
+   ],
+   "adapted": true
+  },
+  {
+   "key": "U_c18",
+   "label": "PySR (unconstrained)",
+   "marginalized": [
+    "b1"
+   ],
+   "adapted": true
+  }
+ ]
+}

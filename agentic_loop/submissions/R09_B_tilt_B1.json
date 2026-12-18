@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)",
+ "lin": ["A", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T24 with the ejection-term tilt amplitude fixed at B = 1 (fold means 0.86-1.30): one fewer prior dimension, A absorbs per-fold depth; cheap pass chi2 0.86 (T24 1.32), logZ({}) +11k; retained-gas term carrying the per-box {k1,E} pair is unchanged.",
+ "predicted_logZ_box": 159500, "predicted_chi2_mean": 0.86}

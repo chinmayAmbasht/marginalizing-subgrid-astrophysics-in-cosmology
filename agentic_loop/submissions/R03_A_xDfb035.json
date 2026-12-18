@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.35/k0)**3/(1 + (k*(D/f_b)**0.35/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.35/k0)/(1 + (k*(D/f_b)**0.35/k0))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b"],
+ "hypothesis": "T03 with the ejection-term wavenumber scaled by (D/f_b)**0.35 instead of (D/f_b)**0.5: the suppression scale depends less steeply on the ejected-to-retained ratio, so gas-poor SIMBA boxes are not over-shifted at the fold mean.",
+ "predicted_logZ_box": 156000, "predicted_chi2_mean": 0.88}

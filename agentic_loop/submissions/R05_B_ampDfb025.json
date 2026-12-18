@@ -1,0 +1,7 @@
+{"expr": "-D*(D/f_b)**0.25*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b"],
+ "hypothesis": "T03 with the ejection-term prefactor -D -> -D*(D/f_b)**0.25 (half of T10's exponent): deeper fold mean for gas-poor ejecting boxes (SIMBA) while keeping the {B} fold totals even enough for A to promote at |R|=2.",
+ "predicted_logZ_box": 154000, "predicted_chi2_mean": 0.94}

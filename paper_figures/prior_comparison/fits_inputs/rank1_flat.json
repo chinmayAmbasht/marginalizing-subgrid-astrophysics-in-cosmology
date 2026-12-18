@@ -1,0 +1,29 @@
+{
+ "key": "T64",
+ "rank": null,
+ "name": "Rank 1, flat prior",
+ "n_coeff": 5,
+ "marginalized": [
+  "k1",
+  "k0"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 9.34069824091755,
+   "L_map": 2.277439457437316
+  },
+  "SIMBA": {
+   "L_zero": 192.11217503311303,
+   "L_map": 21.198253143880038
+  },
+  "Astrid": {
+   "L_zero": 7.4166185346166,
+   "L_map": 3.0159608313029604
+  },
+  "Swift-EAGLE": {
+   "L_zero": 12.520200193990469,
+   "L_map": 2.683260268192058
+  }
+ },
+ "map_search": "multistart (run/multistart_map.py), 2026-12-14"
+}

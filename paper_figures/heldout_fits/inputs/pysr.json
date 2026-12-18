@@ -1,0 +1,28 @@
+{
+ "key": "C_c10",
+ "rank": null,
+ "name": "Halo model + SR",
+ "n_coeff": 3,
+ "marginalized": [
+  "b2"
+ ],
+ "suites": {
+  "IllustrisTNG": {
+   "L_zero": 5.132015071649112,
+   "L_map": 4.150948298375454
+  },
+  "SIMBA": {
+   "L_zero": 244.1248023763922,
+   "L_map": 51.59061944899198
+  },
+  "Astrid": {
+   "L_zero": 7.095408692477243,
+   "L_map": 5.075866895886801
+  },
+  "Swift-EAGLE": {
+   "L_zero": 5.128595870699923,
+   "L_map": 4.521422842802544
+  }
+ },
+ "map_search": "multistart (run/multistart_map.py), 2026-12-14"
+}

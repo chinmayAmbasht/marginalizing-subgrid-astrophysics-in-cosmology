@@ -1,0 +1,37 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2)))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.5/k1)**2/(1 + k*(D/0.05)**0.5/k1)**2)",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.01,
+   "hi": 10,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m"
+ ],
+ "hypothesis": "Seed S2 with the inner (high-k) term's sharp transition y^2/(1+y^2) replaced by the broad y^2/(1+y)^2 and its scale y = k sqrt(D/0.05)/k1: the inner gas profile spreads over a decade in k, which steadies the k0-conditioned transfer of the training population to SIMBA.",
+ "predicted_logZ_cross": -7900,
+ "predicted_chi2_mean": 0.13
+}

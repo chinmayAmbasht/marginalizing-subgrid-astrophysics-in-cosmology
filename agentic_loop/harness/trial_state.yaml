@@ -1,0 +1,7822 @@
+budget: 65
+n_used: 65
+n_records: 65
+counted_statuses:
+- presentable
+- scored
+- screened
+score: logZ_box (per-box evidence, higher is better)
+trials:
+- trial: T01
+  expr: -D*((k*D**0.5/k0)**3/(1 + (k*D**0.5/k0)**2)**1.5)*(A + B*(k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1
+    + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'Parent S3 with the ejection-term tilt x/(1+x) replaced by x^2/(1+x^2): the extra deepening B switches on later
+    and more sharply, so it no longer leaks into k~0.4-2 where A alone sets the suppression.'
+  predicted_logZ_box: 152500
+  predicted_chi2_mean: 0
+  submission: agentic_loop/submissions/R01_A_tilt_quadratic.json
+  submitted: '2026-12-09 07:49:59'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 124243.1
+  single_best_coefficient: k0
+  logZ_box_empty: 65811.4
+  chi2_per_suite:
+    IllustrisTNG: 0.245
+    SIMBA: 4.347
+    Astrid: 0.391
+    Swift-EAGLE: 0.253
+  chi2_mean: 1.309
+  chi2_std: 1.755
+  L_zero_shot: 63.25
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.57
+    SIMBA: 233.981
+    Astrid: 10.051
+    Swift-EAGLE: 4.398
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9573
+      B: -1.7765
+      C: 3.0406
+      E: -0.7901
+      k0: -0.4478
+      k1: 0.7362
+    SIMBA:
+      A: 0.8887
+      B: -1.8694
+      C: 3.1905
+      E: -0.9337
+      k0: -0.3353
+      k1: 0.7589
+    Astrid:
+      A: 0.8265
+      B: -0.5747
+      C: 1.9102
+      E: -0.9922
+      k0: -0.4929
+      k1: 0.8029
+    Swift-EAGLE:
+      A: 1.2192
+      B: -1.2272
+      C: 2.2646
+      E: -0.7389
+      k0: -0.53
+      k1: 0.7587
+  residuals: agentic_loop/harness/residuals/T01.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 124243.1
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: false
+  status: screened
+  seconds: 114
+- trial: T02
+  expr: -D*((k*D**0.5/k0)**3/(1 + (k*D**0.5/k0)**2)**1.5)*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**3/(1
+    + (k*(D/0.05)**0.75/k1)**2)**1.5)
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: S3 with the second (retained-gas, k1) term given the same sharp k^3 onset y^3/(1+y^2)^1.5 as the ejection term,
+    so it no longer leaks suppression into k<1.
+  predicted_logZ_box: 152500
+  predicted_chi2_mean: 0.7
+  submission: agentic_loop/submissions/C_R1_k1term_k3onset.json
+  submitted: '2026-12-09 07:51:56'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 112237.7
+  single_best_coefficient: k0
+  logZ_box_empty: 58431.9
+  chi2_per_suite:
+    IllustrisTNG: 0.193
+    SIMBA: 6.475
+    Astrid: 0.321
+    Swift-EAGLE: 0.218
+  chi2_mean: 1.802
+  chi2_std: 2.699
+  L_zero_shot: 67.204
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.014
+    SIMBA: 239.448
+    Astrid: 8.945
+    Swift-EAGLE: 11.409
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5112
+      B: 0.8263
+      C: 0.5965
+      E: -0.5486
+      k0: -0.7011
+      k1: 0.3422
+    SIMBA:
+      A: 2.5322
+      B: -3.0463
+      C: 2.1873
+      E: -0.9683
+      k0: -0.4517
+      k1: 0.6429
+    Astrid:
+      A: -0.0491
+      B: 2.1425
+      C: 0.1501
+      E: -0.6479
+      k0: -0.6761
+      k1: 0.4118
+    Swift-EAGLE:
+      A: 0.6909
+      B: 0.7015
+      C: 0.623
+      E: -0.4525
+      k0: -0.6996
+      k1: 0.3429
+  residuals: agentic_loop/harness/residuals/T02.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 112237.7
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: false
+  status: screened
+  seconds: 156
+- trial: T03
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + k*(D/f_b)**0.5/k0))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'S3 with the ejection-term wavenumber scaled by (D/f_b)**0.5 instead of D**0.5: the suppression scale tracks
+    the ejected-to-retained baryon ratio.'
+  predicted_logZ_box: 156000
+  predicted_chi2_mean: 2.2
+  submission: agentic_loop/submissions/R01_B_xDfb.json
+  submitted: '2026-12-09 07:54:37'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 135617.3
+  single_best_coefficient: B
+  logZ_box_empty: 91575.9
+  chi2_per_suite:
+    IllustrisTNG: 0.288
+    SIMBA: 2.461
+    Astrid: 0.477
+    Swift-EAGLE: 0.336
+  chi2_mean: 0.891
+  chi2_std: 0.909
+  L_zero_shot: 49.22
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.077
+    SIMBA: 179.265
+    Astrid: 8.086
+    Swift-EAGLE: 5.451
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4988
+      B: -0.3307
+      C: 1.1978
+      E: -0.8022
+      k0: 0.0008
+      k1: 0.8982
+    SIMBA:
+      A: 0.9472
+      B: -0.144
+      C: 1.4174
+      E: -1.0915
+      k0: -0.0522
+      k1: 0.8751
+    Astrid:
+      A: 0.62
+      B: 0.1395
+      C: 1.4867
+      E: -0.7263
+      k0: -0.1528
+      k1: 0.7594
+    Swift-EAGLE:
+      A: 1.0254
+      B: 0.269
+      C: 1.0691
+      E: -0.7495
+      k0: -0.1501
+      k1: 0.8752
+  residuals: agentic_loop/harness/residuals/T03.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 135617.3
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: true
+  status: presentable
+  logZ_box: 152753.1
+  logZ_box_per_box: 40.9965
+  marginalized:
+  - B
+  - A
+  sigma_fold: 6505.2
+  ladder:
+  - R: []
+    logZ_box: 91575.9
+    promoted: true
+  - R:
+    - B
+    logZ_box: 135617.3
+    promoted: true
+    gain: 44041.3
+    threshold: 36438.0
+  - R:
+    - B
+    - A
+    logZ_box: 152753.1
+    promoted: true
+    gain: 17135.8
+    threshold: 14644.4
+  logZ_box_per_fold:
+    IllustrisTNG: 42578.2
+    SIMBA: 28572.0
+    Astrid: 39920.2
+    Swift-EAGLE: 41682.6
+  quadrature:
+    conv_max: 0.0003
+    tail_max: 0.0786
+    not_pd: 0
+    n_dense_grid: 59
+  seconds: 182
+- trial: T04
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75*(Omega_m/0.3)**(1/3)/k1)**2/(1 + (k*(D/0.05)**0.75*(Omega_m/0.3)**(1/3)/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_m
+  hypothesis: 'T03 with the retained-gas (k1) term wavenumber scaled by (Omega_m/0.3)**(1/3): the k1 scale shifts like 1/R_halo
+    at fixed halo mass.'
+  predicted_logZ_box: 155500
+  predicted_chi2_mean: 0.83
+  submission: agentic_loop/submissions/R02_A_k1_Om13.json
+  submitted: '2026-12-09 08:16:30'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 142820.8
+  single_best_coefficient: C
+  logZ_box_empty: 95900.0
+  chi2_per_suite:
+    IllustrisTNG: 0.278
+    SIMBA: 2.293
+    Astrid: 0.444
+    Swift-EAGLE: 0.319
+  chi2_mean: 0.834
+  chi2_std: 0.845
+  L_zero_shot: 46.859
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.127
+    SIMBA: 168.192
+    Astrid: 9.195
+    Swift-EAGLE: 5.922
+  fold_mu:
+    IllustrisTNG:
+      A: 2.7314
+      B: -2.4003
+      C: 2.0228
+      E: -0.6343
+      k0: 0.0843
+      k1: 0.826
+    SIMBA:
+      A: 1.6917
+      B: -1.5582
+      C: 2.0905
+      E: -0.9275
+      k0: -0.0042
+      k1: 0.7826
+    Astrid:
+      A: 1.0326
+      B: -0.6964
+      C: 1.9159
+      E: -0.6494
+      k0: -0.1151
+      k1: 0.7087
+    Swift-EAGLE:
+      A: 1.9979
+      B: -1.1511
+      C: 1.5534
+      E: -0.6102
+      k0: -0.0967
+      k1: 0.803
+  residuals: agentic_loop/harness/residuals/T04.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 142820.8
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: true
+  status: presentable
+  logZ_box: 142820.8
+  logZ_box_per_box: 38.3309
+  marginalized:
+  - C
+  sigma_fold: 10621.7
+  ladder:
+  - R: []
+    logZ_box: 95900.0
+    promoted: true
+  - R:
+    - C
+    logZ_box: 142820.8
+    promoted: true
+    gain: 46920.9
+    threshold: 33780.2
+  - R:
+    - C
+    - A
+    logZ_box: 152856.1
+    promoted: false
+    gain: 10035.3
+    threshold: 10621.7
+  logZ_box_per_fold:
+    IllustrisTNG: 42502.3
+    SIMBA: 19908.5
+    Astrid: 39149.8
+    Swift-EAGLE: 41260.3
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.0017
+    not_pd: 0
+    n_dense_grid: 12
+  seconds: 212
+- trial: T05
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)**0.5/(1 + (k*(D/f_b)**0.5/k0)**0.5))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the B tilt softened from x/(1+x) to x^0.5/(1+x^0.5): per-box B shifts the whole mid-to-high-k suppression
+    level, absorbing per-box scatter.'
+  predicted_logZ_box: 154500
+  predicted_chi2_mean: 0.85
+  submission: agentic_loop/submissions/C_R2_tilt_sqrt.json
+  submitted: '2026-12-09 08:20:03'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 126087.4
+  single_best_coefficient: B
+  logZ_box_empty: 92102.6
+  chi2_per_suite:
+    IllustrisTNG: 0.211
+    SIMBA: 2.453
+    Astrid: 0.435
+    Swift-EAGLE: 0.28
+  chi2_mean: 0.845
+  chi2_std: 0.932
+  L_zero_shot: 48.91
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.753
+    SIMBA: 174.07
+    Astrid: 8.481
+    Swift-EAGLE: 7.337
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4506
+      B: 1.2462
+      C: 0.8239
+      E: -0.8888
+      k0: -0.0749
+      k1: 0.5996
+    SIMBA:
+      A: 0.8005
+      B: 0.1201
+      C: 1.3394
+      E: -1.0905
+      k0: -0.075
+      k1: 0.8752
+    Astrid:
+      A: -0.6089
+      B: 2.1114
+      C: 1.0334
+      E: -0.8199
+      k0: -0.225
+      k1: 0.4615
+    Swift-EAGLE:
+      A: -0.0566
+      B: 1.9747
+      C: 0.6917
+      E: -0.8413
+      k0: -0.2
+      k1: 0.5768
+  residuals: agentic_loop/harness/residuals/T05.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 126087.4
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: false
+  status: screened
+  seconds: 151
+- trial: T06
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(f_b/Omega_b_over_Omega_m)*(k*(D/f_b)**0.5/k0)/(1
+    + k*(D/f_b)**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T03 with the high-k tilt amplitude B weighted by the retained baryon fraction f_b/(Omega_b/Omega_m): gas-poor
+    boxes get less extra high-k deepening at the fold mean, reducing the per-box B scatter.'
+  predicted_logZ_box: 155000
+  predicted_chi2_mean: 0.85
+  submission: agentic_loop/submissions/R02_B_tilt_fbret.json
+  submitted: '2026-12-09 08:22:35'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 106524.7
+  single_best_coefficient: k0
+  logZ_box_empty: 93016.9
+  chi2_per_suite:
+    IllustrisTNG: 0.326
+    SIMBA: 2.539
+    Astrid: 0.46
+    Swift-EAGLE: 0.315
+  chi2_mean: 0.91
+  chi2_std: 0.942
+  L_zero_shot: 48.436
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.963
+    SIMBA: 176.195
+    Astrid: 8.352
+    Swift-EAGLE: 5.235
+  fold_mu:
+    IllustrisTNG:
+      A: 1.5896
+      B: -1.7928
+      C: 1.1245
+      E: -1.0429
+      k0: 0.0
+      k1: 0.8394
+    SIMBA:
+      A: 1.0387
+      B: -1.4963
+      C: 1.3948
+      E: -1.3117
+      k0: -0.05
+      k1: 0.8162
+    Astrid:
+      A: 0.7134
+      B: -0.1949
+      C: 1.5626
+      E: -0.7544
+      k0: -0.15
+      k1: 0.7593
+    Swift-EAGLE:
+      A: 1.1116
+      B: -0.3123
+      C: 1.1458
+      E: -0.7726
+      k0: -0.15
+      k1: 0.8176
+  residuals: agentic_loop/harness/residuals/T06.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 106524.7
+    threshold: 127800.3
+    best_before: 145255.2
+    gate_margin: 17454.9
+    passed: false
+  status: screened
+  seconds: 134
+- trial: T07
+  expr: -D*((k*(D/f_b)**0.35/k0)**3/(1 + (k*(D/f_b)**0.35/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.35/k0)/(1 + (k*(D/f_b)**0.35/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the ejection-term wavenumber scaled by (D/f_b)**0.35 instead of (D/f_b)**0.5: the suppression scale
+    depends less steeply on the ejected-to-retained ratio, so gas-poor SIMBA boxes are not over-shifted at the fold mean.'
+  predicted_logZ_box: 156000
+  predicted_chi2_mean: 0.88
+  submission: agentic_loop/submissions/R03_A_xDfb035.json
+  submitted: '2026-12-09 08:59:01'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 148464.8
+  single_best_coefficient: k1
+  logZ_box_empty: 71486.3
+  chi2_per_suite:
+    IllustrisTNG: 0.316
+    SIMBA: 2.268
+    Astrid: 0.459
+    Swift-EAGLE: 0.46
+  chi2_mean: 0.876
+  chi2_std: 0.806
+  L_zero_shot: 59.977
+  L_zero_shot_per_fold:
+    IllustrisTNG: 18.505
+    SIMBA: 192.303
+    Astrid: 7.454
+    Swift-EAGLE: 21.645
+  fold_mu:
+    IllustrisTNG:
+      A: 1.0617
+      B: 0.2591
+      C: 0.9804
+      E: -0.4789
+      k0: -0.0747
+      k1: 0.1221
+    SIMBA:
+      A: 0.6586
+      B: 0.3406
+      C: 1.1905
+      E: -0.7185
+      k0: -0.0577
+      k1: 0.112
+    Astrid:
+      A: 0.6692
+      B: 0.133
+      C: 1.4262
+      E: -0.8145
+      k0: -0.1326
+      k1: 0.776
+    Swift-EAGLE:
+      A: 0.5496
+      B: 1.0599
+      C: 0.7349
+      E: -0.4194
+      k0: -0.1949
+      k1: 0.1058
+  residuals: agentic_loop/harness/residuals/T07.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148464.8
+    threshold: -999999854744.8
+    best_before: 145255.2
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 148464.8
+  logZ_box_per_box: 39.8456
+  marginalized:
+  - k1
+  sigma_fold: 6575.4
+  ladder:
+  - R: []
+    logZ_box: 71486.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148464.8
+    promoted: true
+    gain: 76978.5
+    threshold: 37138.5
+  - R:
+    - k1
+    - k0
+    logZ_box: 154817.2
+    promoted: false
+    gain: 6352.4
+    threshold: 6575.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41331.8
+    SIMBA: 27307.5
+    Astrid: 39707.5
+    Swift-EAGLE: 40118.0
+  quadrature:
+    conv_max: 0.0038
+    tail_max: 0.1829
+    not_pd: 0
+    n_dense_grid: 2130
+  seconds: 316
+- trial: T08
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + k*(D/f_b)**0.5/k0))
+    + (E*f_b - C*D*(Omega_m/0.3))*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_m
+  hypothesis: 'T03 with the retained-gas displaced-mass amplitude C*D weighted by Omega_m/0.3: at fixed deficit, denser-matter
+    boxes redistribute more mass in the retained gas profile, so C scatters less across boxes and B stays the first per-box
+    coefficient.'
+  predicted_logZ_box: 153500
+  predicted_chi2_mean: 0.89
+  submission: agentic_loop/submissions/C_R3_CD_Om.json
+  submitted: '2026-12-09 09:04:17'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 98674.8
+  single_best_coefficient: k0
+  logZ_box_empty: 91495.9
+  chi2_per_suite:
+    IllustrisTNG: 0.248
+    SIMBA: 2.974
+    Astrid: 0.511
+    Swift-EAGLE: 0.313
+  chi2_mean: 1.011
+  chi2_std: 1.137
+  L_zero_shot: 49.265
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.17
+    SIMBA: 180.264
+    Astrid: 7.31
+    Swift-EAGLE: 5.318
+  fold_mu:
+    IllustrisTNG:
+      A: 1.5822
+      B: -0.495
+      C: 1.5586
+      E: -0.8616
+      k0: -0.024
+      k1: 0.8752
+    SIMBA:
+      A: 1.4453
+      B: -0.699
+      C: 1.7225
+      E: -1.1927
+      k0: 0.0
+      k1: 0.852
+    Astrid:
+      A: 0.2639
+      B: 0.854
+      C: 1.2291
+      E: -1.0371
+      k0: -0.1502
+      k1: 0.8057
+    Swift-EAGLE:
+      A: 1.3286
+      B: -0.1505
+      C: 1.3969
+      E: -0.8171
+      k0: -0.0992
+      k1: 0.8752
+  residuals: agentic_loop/harness/residuals/T08.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 98674.8
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 91495.9
+  logZ_box_per_box: 24.5561
+  marginalized: []
+  sigma_fold: 36724.6
+  ladder:
+  - R: []
+    logZ_box: 91495.9
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 98674.8
+    promoted: false
+    gain: 7178.9
+    threshold: 36724.6
+  logZ_box_per_fold:
+    IllustrisTNG: 42446.1
+    SIMBA: -32187.9
+    Astrid: 39770.9
+    Swift-EAGLE: 41466.8
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.0
+    not_pd: 0
+    n_dense_grid: 0
+  seconds: 195
+- trial: T09
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + k*(D/f_b)**0.5/k0))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.5/k1)**2/(1 + (k*(D/0.05)**0.5/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the retained-gas (k1) term wavenumber scaled by (D/0.05)**0.5 instead of **0.75: the gas-profile scale
+    tracks sqrt of the displaced fraction, tightening the fold-mean prediction while B stays the first per-box coefficient.'
+  predicted_logZ_box: 155000
+  predicted_chi2_mean: 0.86
+  submission: agentic_loop/submissions/R03_B_k1_Dhalf.json
+  submitted: '2026-12-09 09:07:36'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 140709.2
+  single_best_coefficient: C
+  logZ_box_empty: 95296.3
+  chi2_per_suite:
+    IllustrisTNG: 0.279
+    SIMBA: 2.348
+    Astrid: 0.472
+    Swift-EAGLE: 0.336
+  chi2_mean: 0.859
+  chi2_std: 0.863
+  L_zero_shot: 47.188
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.257
+    SIMBA: 169.51
+    Astrid: 9.24
+    Swift-EAGLE: 5.743
+  fold_mu:
+    IllustrisTNG:
+      A: 2.3104
+      B: -1.6624
+      C: 1.8743
+      E: -0.3913
+      k0: 0.0501
+      k1: 0.7826
+    SIMBA:
+      A: 1.7945
+      B: -1.4923
+      C: 2.1487
+      E: -0.6331
+      k0: 0.0106
+      k1: 0.7594
+    Astrid:
+      A: 0.9489
+      B: -0.3708
+      C: 1.8203
+      E: -0.56
+      k0: -0.1101
+      k1: 0.6899
+    Swift-EAGLE:
+      A: 1.563
+      B: -0.5146
+      C: 1.5261
+      E: -0.3668
+      k0: -0.1091
+      k1: 0.7594
+  residuals: agentic_loop/harness/residuals/T09.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 140709.2
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 140709.2
+  logZ_box_per_box: 37.7641
+  marginalized:
+  - C
+  sigma_fold: 11682.5
+  ladder:
+  - R: []
+    logZ_box: 95296.3
+    promoted: true
+  - R:
+    - C
+    logZ_box: 140709.2
+    promoted: true
+    gain: 45412.8
+    threshold: 34082.5
+  - R:
+    - C
+    - A
+    logZ_box: 150753.8
+    promoted: false
+    gain: 10044.6
+    threshold: 11682.5
+  logZ_box_per_fold:
+    IllustrisTNG: 42440.4
+    SIMBA: 17775.8
+    Astrid: 39131.7
+    Swift-EAGLE: 41361.2
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.6466
+    not_pd: 0
+    n_dense_grid: 24
+  seconds: 168
+- trial: T10
+  expr: -D*(D/f_b)**0.5*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the ejection-term prefactor -D -> -D*(D/f_b)**0.5: ejection suppression grows faster than linearly
+    with the deficit (ejected-to-retained ratio), deepening gas-poor SIMBA-like boxes at the fold mean.'
+  predicted_logZ_box: 157500
+  predicted_chi2_mean: 1.0
+  submission: agentic_loop/submissions/R04_B_ampDfb05.json
+  submitted: '2026-12-09 09:39:44'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 142257.7
+  single_best_coefficient: B
+  logZ_box_empty: 96430.6
+  chi2_per_suite:
+    IllustrisTNG: 0.358
+    SIMBA: 2.847
+    Astrid: 0.448
+    Swift-EAGLE: 0.355
+  chi2_mean: 1.002
+  chi2_std: 1.066
+  L_zero_shot: 46.572
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.249
+    SIMBA: 167.165
+    Astrid: 9.666
+    Swift-EAGLE: 5.207
+  fold_mu:
+    IllustrisTNG:
+      A: 1.301
+      B: -1.0289
+      C: 1.5229
+      E: -0.6819
+      k0: 0.05
+      k1: 0.69
+    SIMBA:
+      A: 0.7438
+      B: -0.5281
+      C: 1.6402
+      E: -0.8977
+      k0: -0.0458
+      k1: 0.7131
+    Astrid:
+      A: 0.6156
+      B: -0.2525
+      C: 1.578
+      E: -0.8835
+      k0: -0.1439
+      k1: 0.7131
+    Swift-EAGLE:
+      A: 0.8975
+      B: -0.5257
+      C: 1.4115
+      E: -0.6418
+      k0: -0.1165
+      k1: 0.6668
+  residuals: agentic_loop/harness/residuals/T10.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 142257.7
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 142257.7
+  logZ_box_per_box: 38.1797
+  marginalized:
+  - B
+  sigma_fold: 11031.6
+  ladder:
+  - R: []
+    logZ_box: 96430.6
+    promoted: true
+  - R:
+    - B
+    logZ_box: 142257.7
+    promoted: true
+    gain: 45827.0
+    threshold: 33560.0
+  - R:
+    - B
+    - A
+    logZ_box: 149936.7
+    promoted: false
+    gain: 7679.0
+    threshold: 11031.6
+  logZ_box_per_fold:
+    IllustrisTNG: 42411.8
+    SIMBA: 19143.9
+    Astrid: 39180.2
+    Swift-EAGLE: 41521.8
+  quadrature:
+    conv_max: 0.018
+    tail_max: 0.2603
+    not_pd: 0
+    n_dense_grid: 58
+  seconds: 184
+- trial: T11
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**3))*(A + B*(k*(D/f_b)**0.5/k0)/(1 + k*(D/f_b)**0.5/k0)) + (E*f_b
+    - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'Parent T03 with the ejection-term onset saturation x^3/(1+x^2)^1.5 replaced by x^3/(1+x^3): same k^3 rise,
+    sharper knee into the A + B x/(1+x) plateau, so per-box B is less collinear with the onset.'
+  predicted_logZ_box: 150000
+  predicted_chi2_mean: 0.87
+  submission: agentic_loop/submissions/R04_C_onset_x3sat.json
+  submitted: '2026-12-09 09:42:49'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 133944.4
+  single_best_coefficient: B
+  logZ_box_empty: 79717.8
+  chi2_per_suite:
+    IllustrisTNG: 0.339
+    SIMBA: 2.271
+    Astrid: 0.48
+    Swift-EAGLE: 0.402
+  chi2_mean: 0.873
+  chi2_std: 0.808
+  L_zero_shot: 55.666
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.044
+    SIMBA: 203.107
+    Astrid: 8.064
+    Swift-EAGLE: 6.45
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6555
+      B: 0.0937
+      C: 1.5123
+      E: -0.3635
+      k0: 0.0
+      k1: 0.6436
+    SIMBA:
+      A: 0.4188
+      B: 0.0047
+      C: 1.7143
+      E: -0.6407
+      k0: -0.025
+      k1: 0.6668
+    Astrid:
+      A: 0.2762
+      B: 0.3633
+      C: 1.6105
+      E: -0.7399
+      k0: -0.1249
+      k1: 0.7244
+    Swift-EAGLE:
+      A: 0.3695
+      B: 0.5099
+      C: 1.3634
+      E: -0.3093
+      k0: -0.1249
+      k1: 0.6193
+  residuals: agentic_loop/harness/residuals/T11.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 133944.4
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 133944.4
+  logZ_box_per_box: 35.9486
+  marginalized:
+  - B
+  sigma_fold: 14811.7
+  ladder:
+  - R: []
+    logZ_box: 79717.8
+    promoted: true
+  - R:
+    - B
+    logZ_box: 133944.4
+    promoted: true
+    gain: 54226.7
+    threshold: 41748.8
+  - R:
+    - B
+    - A
+    logZ_box: 146576.9
+    promoted: false
+    gain: 12632.4
+    threshold: 14811.7
+  logZ_box_per_fold:
+    IllustrisTNG: 42113.2
+    SIMBA: 11323.2
+    Astrid: 39574.2
+    Swift-EAGLE: 40933.9
+  quadrature:
+    conv_max: 0.0005
+    tail_max: 0.0166
+    not_pd: 0
+    n_dense_grid: 44
+  seconds: 222
+- trial: T12
+  expr: -D*((k*(D/f_b)**0.35/k0)**3/(1 + (k*(D/f_b)**0.35/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + k*(D/f_b)**0.5/k0))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the onset wavenumber''s deficit dependence softened to (D/f_b)**0.35 while the B tilt keeps (D/f_b)**0.5:
+    keeps T07''s per-box k1 gain without its fold-mean collapse.'
+  predicted_logZ_box: 155500
+  predicted_chi2_mean: 0.88
+  submission: agentic_loop/submissions/R04_A_onset035_tilt05.json
+  submitted: '2026-12-09 09:59:18'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 145908.8
+  single_best_coefficient: k1
+  logZ_box_empty: 87983.7
+  chi2_per_suite:
+    IllustrisTNG: 0.27
+    SIMBA: 2.383
+    Astrid: 0.479
+    Swift-EAGLE: 0.374
+  chi2_mean: 0.877
+  chi2_std: 0.873
+  L_zero_shot: 51.066
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.572
+    SIMBA: 169.171
+    Astrid: 7.106
+    Swift-EAGLE: 15.416
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4149
+      B: 1.0727
+      C: 0.8966
+      E: -0.4652
+      k0: -0.1251
+      k1: 0.23
+    SIMBA:
+      A: 0.069
+      B: 1.1459
+      C: 1.0732
+      E: -0.7135
+      k0: -0.0875
+      k1: 0.2317
+    Astrid:
+      A: 0.5359
+      B: 0.4188
+      C: 1.3277
+      E: -0.8053
+      k0: -0.1525
+      k1: 0.7787
+    Swift-EAGLE:
+      A: 0.0993
+      B: 1.5257
+      C: 0.7593
+      E: -0.413
+      k0: -0.2145
+      k1: 0.2189
+  residuals: agentic_loop/harness/residuals/T12.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 145908.8
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 145908.8
+  logZ_box_per_box: 39.1596
+  marginalized:
+  - k1
+  sigma_fold: 8264.9
+  ladder:
+  - R: []
+    logZ_box: 87983.7
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 145908.8
+    promoted: true
+    gain: 57925.1
+    threshold: 32753.4
+  - R:
+    - k1
+    - k0
+    logZ_box: 154015.9
+    promoted: false
+    gain: 8107.1
+    threshold: 8264.9
+  logZ_box_per_fold:
+    IllustrisTNG: 41508.0
+    SIMBA: 24122.1
+    Astrid: 39867.8
+    Swift-EAGLE: 40410.9
+  quadrature:
+    conv_max: 0.0002
+    tail_max: 0.1707
+    not_pd: 0
+    n_dense_grid: 1622
+  seconds: 301
+- trial: T13
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.003
+      hi: 30
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 unchanged except the ejection-scale prior k0 widened from [0.01,10] to [0.003,30] (log): Stage-1 boxes
+    pinned near a k0 bound can move, which changes the training population''s A/B/C covariance, lifts the fold-mean fit and
+    makes the per-box C step more even across folds (dry run: {} +6.4k, {C} +7.1k over parent best single).'
+  predicted_logZ_box: 154000
+  predicted_chi2_mean: 0.84
+  submission: agentic_loop/submissions/R05_A_k0wide.json
+  submitted: '2026-12-09 10:53:51'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 138282.3
+  single_best_coefficient: C
+  logZ_box_empty: 96975.6
+  chi2_per_suite:
+    IllustrisTNG: 0.262
+    SIMBA: 2.298
+    Astrid: 0.492
+    Swift-EAGLE: 0.319
+  chi2_mean: 0.843
+  chi2_std: 0.844
+  L_zero_shot: 46.278
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.117
+    SIMBA: 167.614
+    Astrid: 7.837
+    Swift-EAGLE: 5.546
+  fold_mu:
+    IllustrisTNG:
+      A: 1.8868
+      B: -0.9649
+      C: 1.4128
+      E: -0.7394
+      k0: 0.0105
+      k1: 0.8755
+    SIMBA:
+      A: 1.4686
+      B: -0.9299
+      C: 1.652
+      E: -1.0305
+      k0: -0.0229
+      k1: 0.852
+    Astrid:
+      A: 0.5075
+      B: 0.3176
+      C: 1.4285
+      E: -0.7312
+      k0: -0.1562
+      k1: 0.7592
+    Swift-EAGLE:
+      A: 1.4779
+      B: -0.4506
+      C: 1.2944
+      E: -0.6869
+      k0: -0.1229
+      k1: 0.8523
+  residuals: agentic_loop/harness/residuals/T13.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 138282.3
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 138282.3
+  logZ_box_per_box: 37.1128
+  marginalized:
+  - C
+  sigma_fold: 13387.0
+  ladder:
+  - R: []
+    logZ_box: 96975.6
+    promoted: true
+  - R:
+    - C
+    logZ_box: 138282.3
+    promoted: true
+    gain: 41306.7
+    threshold: 33772.2
+  - R:
+    - C
+    - B
+    logZ_box: 147959.7
+    promoted: false
+    gain: 9677.4
+    threshold: 13387.0
+  logZ_box_per_fold:
+    IllustrisTNG: 42509.3
+    SIMBA: 14562.3
+    Astrid: 39757.0
+    Swift-EAGLE: 41453.8
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.0
+    not_pd: 0
+    n_dense_grid: 48
+  seconds: 177
+- trial: T14
+  expr: -D*((k*(D/f_b)**0.5*(sigma_8/0.8)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5*(sigma_8/0.8)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1
+    + k*(D/f_b)**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - sigma_8
+  hypothesis: 'T03 with the ejection onset wavenumber scaled by (sigma_8/0.8)**0.5 (onset factor only): high-sigma_8 boxes
+    eject gas farther, so the k^3 onset moves to smaller k; the tilt and the k1 term are unchanged.'
+  predicted_logZ_box: 151500
+  predicted_chi2_mean: 0.88
+  submission: agentic_loop/submissions/R05_C_onset_s8.json
+  submitted: '2026-12-09 10:56:51'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 141250.8
+  single_best_coefficient: B
+  logZ_box_empty: 91796.5
+  chi2_per_suite:
+    IllustrisTNG: 0.291
+    SIMBA: 2.477
+    Astrid: 0.475
+    Swift-EAGLE: 0.334
+  chi2_mean: 0.894
+  chi2_std: 0.917
+  L_zero_shot: 49.1
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.026
+    SIMBA: 178.956
+    Astrid: 8.043
+    Swift-EAGLE: 5.375
+  fold_mu:
+    IllustrisTNG:
+      A: 1.4047
+      B: -0.1739
+      C: 1.1467
+      E: -0.7935
+      k0: 0.0
+      k1: 0.8989
+    SIMBA:
+      A: 0.8935
+      B: -0.044
+      C: 1.3795
+      E: -1.0829
+      k0: -0.0496
+      k1: 0.8752
+    Astrid:
+      A: 0.6238
+      B: 0.1552
+      C: 1.465
+      E: -0.7267
+      k0: -0.1494
+      k1: 0.7591
+    Swift-EAGLE:
+      A: 0.9494
+      B: 0.3884
+      C: 1.0391
+      E: -0.7386
+      k0: -0.1494
+      k1: 0.876
+  residuals: agentic_loop/harness/residuals/T14.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 141250.8
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 141250.8
+  logZ_box_per_box: 37.9095
+  marginalized:
+  - B
+  sigma_fold: 11887.8
+  ladder:
+  - R: []
+    logZ_box: 91796.5
+    promoted: true
+  - R:
+    - B
+    logZ_box: 141250.8
+    promoted: true
+    gain: 49454.3
+    threshold: 36380.4
+  - R:
+    - B
+    - A
+    logZ_box: 152581.4
+    promoted: false
+    gain: 11330.5
+    threshold: 11887.8
+  logZ_box_per_fold:
+    IllustrisTNG: 42601.1
+    SIMBA: 17583.3
+    Astrid: 39532.6
+    Swift-EAGLE: 41533.8
+  quadrature:
+    conv_max: 0.0027
+    tail_max: 0.0044
+    not_pd: 0
+    n_dense_grid: 22
+  seconds: 211
+- trial: T15
+  expr: -D*(D/f_b)**0.25*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the ejection-term prefactor -D -> -D*(D/f_b)**0.25 (half of T10''s exponent): deeper fold mean for
+    gas-poor ejecting boxes (SIMBA) while keeping the {B} fold totals even enough for A to promote at |R|=2.'
+  predicted_logZ_box: 154000
+  predicted_chi2_mean: 0.94
+  submission: agentic_loop/submissions/R05_B_ampDfb025.json
+  submitted: '2026-12-09 11:00:23'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 140820.2
+  single_best_coefficient: B
+  logZ_box_empty: 91688.0
+  chi2_per_suite:
+    IllustrisTNG: 0.315
+    SIMBA: 2.661
+    Astrid: 0.454
+    Swift-EAGLE: 0.321
+  chi2_mean: 0.938
+  chi2_std: 0.996
+  L_zero_shot: 49.163
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.871
+    SIMBA: 179.536
+    Astrid: 8.459
+    Swift-EAGLE: 4.785
+  fold_mu:
+    IllustrisTNG:
+      A: 1.3692
+      B: -0.6167
+      C: 1.2058
+      E: -0.895
+      k0: 0.0195
+      k1: 0.8052
+    SIMBA:
+      A: 0.7311
+      B: -0.1351
+      C: 1.34
+      E: -1.1367
+      k0: -0.0501
+      k1: 0.8051
+    Astrid:
+      A: 0.7505
+      B: -0.2335
+      C: 1.5363
+      E: -0.8286
+      k0: -0.1296
+      k1: 0.7363
+    Swift-EAGLE:
+      A: 0.8641
+      B: 0.0408
+      C: 1.0347
+      E: -0.865
+      k0: -0.1371
+      k1: 0.7821
+  residuals: agentic_loop/harness/residuals/T15.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 140820.2
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 140820.2
+  logZ_box_per_box: 37.7939
+  marginalized:
+  - B
+  sigma_fold: 12142.7
+  ladder:
+  - R: []
+    logZ_box: 91688.0
+    promoted: true
+  - R:
+    - B
+    logZ_box: 140820.2
+    promoted: true
+    gain: 49132.2
+    threshold: 36544.8
+  - R:
+    - B
+    - A
+    logZ_box: 150584.8
+    promoted: false
+    gain: 9764.6
+    threshold: 12142.7
+  logZ_box_per_fold:
+    IllustrisTNG: 42590.3
+    SIMBA: 17103.2
+    Astrid: 39402.8
+    Swift-EAGLE: 41723.9
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.0153
+    not_pd: 0
+    n_dense_grid: 25
+  seconds: 178
+- trial: T16
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.6/k1)**2/(1 + (k*(D/0.05)**0.6/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'Parent T03 with the retained-gas wavenumber''s deficit exponent softened, y = k*(D/0.05)**0.6/k1 (was 0.75):
+    improves the fold mean and the per-box B step while B stays first and A second.'
+  predicted_logZ_box: 154000
+  predicted_chi2_mean: 0.89
+  submission: agentic_loop/submissions/R06_A_yexp06.json
+  submitted: '2026-12-09 11:33:00'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 139269.9
+  single_best_coefficient: B
+  logZ_box_empty: 92565.7
+  chi2_per_suite:
+    IllustrisTNG: 0.295
+    SIMBA: 2.447
+    Astrid: 0.488
+    Swift-EAGLE: 0.345
+  chi2_mean: 0.894
+  chi2_std: 0.9
+  L_zero_shot: 48.678
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.127
+    SIMBA: 176.406
+    Astrid: 8.602
+    Swift-EAGLE: 5.578
+  fold_mu:
+    IllustrisTNG:
+      A: 1.514
+      B: -0.3663
+      C: 1.368
+      E: -0.5912
+      k0: 0.0002
+      k1: 0.8327
+    SIMBA:
+      A: 0.9847
+      B: -0.2167
+      C: 1.6398
+      E: -0.8533
+      k0: -0.054
+      k1: 0.8057
+    Astrid:
+      A: 0.6719
+      B: 0.0496
+      C: 1.6364
+      E: -0.6015
+      k0: -0.1527
+      k1: 0.6896
+    Swift-EAGLE:
+      A: 1.0283
+      B: 0.2631
+      C: 1.2043
+      E: -0.5656
+      k0: -0.152
+      k1: 0.8107
+  residuals: agentic_loop/harness/residuals/T16.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 139269.9
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 153231.3
+  logZ_box_per_box: 41.1249
+  marginalized:
+  - B
+  - A
+  sigma_fold: 6139.5
+  ladder:
+  - R: []
+    logZ_box: 92565.7
+    promoted: true
+  - R:
+    - B
+    logZ_box: 139269.9
+    promoted: true
+    gain: 46704.2
+    threshold: 35731.9
+  - R:
+    - B
+    - A
+    logZ_box: 153231.3
+    promoted: true
+    gain: 13961.4
+    threshold: 12619.6
+  logZ_box_per_fold:
+    IllustrisTNG: 42553.6
+    SIMBA: 29263.5
+    Astrid: 39773.9
+    Swift-EAGLE: 41640.3
+  quadrature:
+    conv_max: 0.0006
+    tail_max: 0.1211
+    not_pd: 0
+    n_dense_grid: 72
+  seconds: 196
+- trial: T17
+  expr: -D*((k*(D/f_b)**0.5/k0)**3/(1 + (k*(D/f_b)**0.5/k0)**2)**1.5)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D*(D/f_b))*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the retained-gas displaced-mass amplitude C*D -> C*D*(D/f_b): the mass the retained-gas profile displaces
+    grows with the ejected-to-retained ratio, keeping B the first per-box coefficient.'
+  predicted_logZ_box: 143000
+  predicted_chi2_mean: 0.89
+  submission: agentic_loop/submissions/R06_C_CDfb_amp.json
+  submitted: '2026-12-09 11:51:49'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.998
+  logZ_box_single_best: 107495.9
+  single_best_coefficient: B
+  logZ_box_empty: 86254.4
+  chi2_per_suite:
+    IllustrisTNG: 0.303
+    SIMBA: 2.409
+    Astrid: 0.488
+    Swift-EAGLE: 0.365
+  chi2_mean: 0.891
+  chi2_std: 0.879
+  L_zero_shot: 52.095
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.997
+    SIMBA: 184.57
+    Astrid: 12.183
+    Swift-EAGLE: 6.631
+  fold_mu:
+    IllustrisTNG:
+      A: 0.8525
+      B: 0.504
+      C: 0.3509
+      E: -0.8023
+      k0: -0.05
+      k1: 0.6628
+    SIMBA:
+      A: 0.6703
+      B: 0.2093
+      C: 0.6064
+      E: -1.1246
+      k0: -0.075
+      k1: 0.6205
+    Astrid:
+      A: 0.1663
+      B: 0.7964
+      C: 0.622
+      E: -1.2869
+      k0: -0.2
+      k1: 0.7759
+    Swift-EAGLE:
+      A: 0.5348
+      B: 0.8379
+      C: 0.3927
+      E: -0.7076
+      k0: -0.175
+      k1: 0.6386
+  residuals: agentic_loop/harness/residuals/T17.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 107495.9
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 86254.4
+  logZ_box_per_box: 23.1493
+  marginalized: []
+  sigma_fold: 37201.9
+  ladder:
+  - R: []
+    logZ_box: 86254.4
+    promoted: true
+  - R:
+    - B
+    logZ_box: 107495.9
+    promoted: false
+    gain: 21241.5
+    threshold: 37201.9
+  logZ_box_per_fold:
+    IllustrisTNG: 42056.2
+    SIMBA: -34164.7
+    Astrid: 37511.8
+    Swift-EAGLE: 40851.0
+  quadrature:
+    conv_max: 0.0
+    tail_max: 0.0
+    not_pd: 0
+    n_dense_grid: 0
+  seconds: 137
+- trial: T18
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'T03 with the ejection onset x^3/(1+x^2)^1.5 replaced by x^4/(1+x^2)^2: steeper k^4 onset, same saturation;
+    the k^2 retained-gas term carries the largest scales, improving the SIMBA fold-mean fit and evening the 1-coef fold totals.'
+  predicted_logZ_box: 155500
+  predicted_chi2_mean: 0.77
+  submission: agentic_loop/submissions/R06_B_onset_k4.json
+  submitted: '2026-12-09 12:02:46'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 148551.6
+  single_best_coefficient: k1
+  logZ_box_empty: 96281.9
+  chi2_per_suite:
+    IllustrisTNG: 0.258
+    SIMBA: 1.965
+    Astrid: 0.461
+    Swift-EAGLE: 0.376
+  chi2_mean: 0.765
+  chi2_std: 0.696
+  L_zero_shot: 46.575
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.618
+    SIMBA: 155.117
+    Astrid: 7.928
+    Swift-EAGLE: 13.635
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6486
+      B: 0.6232
+      C: 1.0287
+      E: -0.4015
+      k0: -0.1242
+      k1: 0.3175
+    SIMBA:
+      A: 0.4083
+      B: 0.4464
+      C: 1.298
+      E: -0.6812
+      k0: -0.1499
+      k1: 0.2971
+    Astrid:
+      A: 0.329
+      B: 0.3742
+      C: 1.5468
+      E: -0.734
+      k0: -0.2498
+      k1: 0.7557
+    Swift-EAGLE:
+      A: 0.1824
+      B: 1.2606
+      C: 0.8517
+      E: -0.3509
+      k0: -0.2747
+      k1: 0.2946
+  residuals: agentic_loop/harness/residuals/T18.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148551.6
+    threshold: -999999851535.2
+    best_before: 148464.8
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 156571.0
+  logZ_box_per_box: 42.0212
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 3220.7
+  ladder:
+  - R: []
+    logZ_box: 96281.9
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148551.6
+    promoted: true
+    gain: 52269.8
+    threshold: 29827.9
+  - R:
+    - k1
+    - k0
+    logZ_box: 156571.0
+    promoted: true
+    gain: 8019.3
+    threshold: 6949.6
+  logZ_box_per_fold:
+    IllustrisTNG: 41829.4
+    SIMBA: 34498.0
+    Astrid: 39669.2
+    Swift-EAGLE: 40574.3
+  quadrature:
+    conv_max: 0.0027
+    tail_max: 0.7802
+    not_pd: 0
+    n_dense_grid: 1224
+  seconds: 260
+- trial: T19
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T18 with the retained-gas amplitude E*f_b - C*D rewritten as E*Omega_b/Omega_m - C*D (same linear span since
+    Omega_b/Omega_m = D + f_b): fold mean and chi2 unchanged, only the prior geometry of the C/E per-box sets changes, which
+    may give a better second ladder step than {k1,k0}.'
+  predicted_logZ_box: 156600
+  predicted_chi2_mean: 0.765
+  submission: agentic_loop/submissions/R07_B_E_Obm_reparam.json
+  submitted: '2026-12-09 12:47:50'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 148554.7
+  single_best_coefficient: k1
+  logZ_box_empty: 96271.0
+  chi2_per_suite:
+    IllustrisTNG: 0.256
+    SIMBA: 1.981
+    Astrid: 0.459
+    Swift-EAGLE: 0.372
+  chi2_mean: 0.767
+  chi2_std: 0.705
+  L_zero_shot: 46.58
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.623
+    SIMBA: 155.124
+    Astrid: 7.924
+    Swift-EAGLE: 13.651
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6479
+      B: 0.6244
+      C: 0.6178
+      E: -0.4063
+      k0: -0.1243
+      k1: 0.3175
+    SIMBA:
+      A: 0.4082
+      B: 0.447
+      C: 0.6093
+      E: -0.6845
+      k0: -0.1499
+      k1: 0.2971
+    Astrid:
+      A: 0.3298
+      B: 0.3741
+      C: 0.8167
+      E: -0.7319
+      k0: -0.2497
+      k1: 0.7554
+    Swift-EAGLE:
+      A: 0.1803
+      B: 1.2631
+      C: 0.4943
+      E: -0.3557
+      k0: -0.2748
+      k1: 0.2946
+  residuals: agentic_loop/harness/residuals/T19.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148554.7
+    threshold: -999999851448.4
+    best_before: 148551.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 156574.7
+  logZ_box_per_box: 42.0222
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 3219.8
+  ladder:
+  - R: []
+    logZ_box: 96271.0
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148554.7
+    promoted: true
+    gain: 52283.7
+    threshold: 29828.1
+  - R:
+    - k1
+    - k0
+    logZ_box: 156574.7
+    promoted: true
+    gain: 8020.0
+    threshold: 6958.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41830.2
+    SIMBA: 34500.7
+    Astrid: 39667.8
+    Swift-EAGLE: 40576.0
+  quadrature:
+    conv_max: 0.0025
+    tail_max: 0.7804
+    not_pd: 0
+    n_dense_grid: 1228
+  seconds: 265
+- trial: T20
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(2 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'Parent T18 with the ejection tilt knee moved from x=1 to x=2 (B*x/(1+x) -> B*x/(2+x)): the extra deepening
+    acts more at k~5-10 and less at k~1-3, matching the sign of T18''s TNG/Swift-EAGLE mean residuals.'
+  predicted_logZ_box: 154000
+  predicted_chi2_mean: 0.86
+  submission: agentic_loop/submissions/R07_C_tilt_knee2.json
+  submitted: '2026-12-09 12:52:17'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149150.7
+  single_best_coefficient: k1
+  logZ_box_empty: 103188.3
+  chi2_per_suite:
+    IllustrisTNG: 0.292
+    SIMBA: 2.214
+    Astrid: 0.54
+    Swift-EAGLE: 0.378
+  chi2_mean: 0.856
+  chi2_std: 0.789
+  L_zero_shot: 42.818
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.507
+    SIMBA: 141.232
+    Astrid: 7.639
+    Swift-EAGLE: 12.895
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5413
+      B: 1.0116
+      C: 0.8794
+      E: -0.3522
+      k0: -0.1849
+      k1: 0.2902
+    SIMBA:
+      A: 0.2139
+      B: 0.9282
+      C: 1.1568
+      E: -0.6099
+      k0: -0.2291
+      k1: 0.2608
+    Astrid:
+      A: 0.117
+      B: 0.8582
+      C: 1.3452
+      E: -0.6692
+      k0: -0.328
+      k1: 0.7297
+    Swift-EAGLE:
+      A: 0.4423
+      B: 1.1928
+      C: 0.75
+      E: -0.3621
+      k0: -0.2822
+      k1: 0.2908
+  residuals: agentic_loop/harness/residuals/T20.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149150.7
+    threshold: -999999851445.3
+    best_before: 148554.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 149150.7
+  logZ_box_per_box: 40.0297
+  marginalized:
+  - k1
+  sigma_fold: 6789.8
+  ladder:
+  - R: []
+    logZ_box: 103188.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149150.7
+    promoted: true
+    gain: 45962.5
+    threshold: 26727.8
+  - R:
+    - k1
+    - k0
+    logZ_box: 155700.9
+    promoted: false
+    gain: 6550.2
+    threshold: 6789.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41674.6
+    SIMBA: 27165.9
+    Astrid: 39869.2
+    Swift-EAGLE: 40441.1
+  quadrature:
+    conv_max: 0.0002
+    tail_max: 0.2889
+    not_pd: 0
+    n_dense_grid: 1122
+  seconds: 241
+- trial: T21
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*f_b - C*D)*((k*(D/0.05)**0.6/k1)**2/(1 + (k*(D/0.05)**0.6/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: 'Combine rule: T18 (k^4 ejection onset) plus T16''s softer retained-gas knee D exponent (y = k*(D/0.05)**0.6/k1).
+    Tests at full scale whether the two gains stack; stride-30 dry run says they do not (-0.6k at {k1,k0}).'
+  predicted_logZ_box: 155900
+  predicted_chi2_mean: 0.77
+  submission: agentic_loop/submissions/R07_A_comb_yexp06.json
+  submitted: '2026-12-09 12:56:20'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 146918.5
+  single_best_coefficient: k1
+  logZ_box_empty: 92565.3
+  chi2_per_suite:
+    IllustrisTNG: 0.277
+    SIMBA: 1.938
+    Astrid: 0.477
+    Swift-EAGLE: 0.385
+  chi2_mean: 0.769
+  chi2_std: 0.679
+  L_zero_shot: 48.606
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.285
+    SIMBA: 164.207
+    Astrid: 8.465
+    Swift-EAGLE: 12.468
+  fold_mu:
+    IllustrisTNG:
+      A: 0.8161
+      B: 0.406
+      C: 1.1556
+      E: -0.3146
+      k0: -0.1143
+      k1: 0.2958
+    SIMBA:
+      A: 0.4334
+      B: 0.4011
+      C: 1.4356
+      E: -0.5616
+      k0: -0.1498
+      k1: 0.2728
+    Astrid:
+      A: 0.4223
+      B: 0.2497
+      C: 1.6993
+      E: -0.6059
+      k0: -0.2459
+      k1: 0.69
+    Swift-EAGLE:
+      A: 0.1932
+      B: 1.2457
+      C: 0.9105
+      E: -0.2969
+      k0: -0.2748
+      k1: 0.2728
+  residuals: agentic_loop/harness/residuals/T21.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 146918.5
+    threshold: -999999850849.3
+    best_before: 149150.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 156263.4
+  logZ_box_per_box: 41.9386
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 3204.1
+  ladder:
+  - R: []
+    logZ_box: 92565.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 146918.5
+    promoted: true
+    gain: 54353.2
+    threshold: 31982.5
+  - R:
+    - k1
+    - k0
+    logZ_box: 156263.4
+    promoted: true
+    gain: 9344.8
+    threshold: 7552.7
+  logZ_box_per_fold:
+    IllustrisTNG: 41760.9
+    SIMBA: 34470.0
+    Astrid: 39465.3
+    Swift-EAGLE: 40567.3
+  quadrature:
+    conv_max: 0.0039
+    tail_max: 0.9854
+    not_pd: 0
+    n_dense_grid: 1160
+  seconds: 261
+- trial: T22
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/Omega_b_over_Omega_m/0.3)**0.75/k1)**2/(1 + (k*(D/Omega_b_over_Omega_m/0.3)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T19 with the retained-gas knee wavenumber scaled by the ejected fraction of the cosmic baryon budget, D/(Omega_b/Omega_m)/0.3,
+    instead of D/0.05: removes the cosmology dependence of the knee position. Stride-30 dry run: chi2 0.745, {k1,k0} within
+    noise of T18.'
+  predicted_logZ_box: 155500
+  predicted_chi2_mean: 0.75
+  submission: agentic_loop/submissions/R08_A_yObm.json
+  submitted: '2026-12-09 13:41:55'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 141634.4
+  single_best_coefficient: k0
+  logZ_box_empty: 75358.4
+  chi2_per_suite:
+    IllustrisTNG: 0.197
+    SIMBA: 2.059
+    Astrid: 0.343
+    Swift-EAGLE: 0.39
+  chi2_mean: 0.747
+  chi2_std: 0.761
+  L_zero_shot: 58.003
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.363
+    SIMBA: 200.793
+    Astrid: 17.426
+    Swift-EAGLE: 7.431
+  fold_mu:
+    IllustrisTNG:
+      A: 1.3885
+      B: -2.2668
+      C: 2.6132
+      E: -0.3793
+      k0: -0.0019
+      k1: 0.4573
+    SIMBA:
+      A: 1.2498
+      B: -2.4428
+      C: 2.5293
+      E: -0.6581
+      k0: 0.0488
+      k1: 0.4568
+    Astrid:
+      A: 1.6563
+      B: -3.0388
+      C: 2.6953
+      E: -0.7184
+      k0: -0.028
+      k1: 0.7357
+    Swift-EAGLE:
+      A: 0.7292
+      B: 0.7162
+      C: 0.5631
+      E: -0.3786
+      k0: -0.1559
+      k1: 0.4384
+  residuals: agentic_loop/harness/residuals/T22.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 141634.4
+    threshold: -999999850849.3
+    best_before: 149150.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 156916.3
+  logZ_box_per_box: 42.1139
+  marginalized:
+  - k0
+  - k1
+  sigma_fold: 3413.9
+  ladder:
+  - R: []
+    logZ_box: 75358.4
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 141634.4
+    promoted: true
+    gain: 66276.0
+    threshold: 40396.8
+  - R:
+    - k0
+    - k1
+    logZ_box: 156916.3
+    promoted: true
+    gain: 15281.8
+    threshold: 9595.5
+  logZ_box_per_fold:
+    IllustrisTNG: 42084.8
+    SIMBA: 34416.7
+    Astrid: 39275.8
+    Swift-EAGLE: 41138.9
+  quadrature:
+    conv_max: 0.0071
+    tail_max: 0.3275
+    not_pd: 0
+    n_dense_grid: 1042
+  seconds: 279
+- trial: T23
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 4
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T19 with the k1 prior range narrowed to [0.05, 4]: removes the high-k1 fold-mean mode (Astrid fold), improving
+    the fold mean and strengthening the per-box k0 step so the {k1,k0} pair gains more.'
+  predicted_logZ_box: 155000
+  predicted_chi2_mean: 0.75
+  submission: agentic_loop/submissions/R08_B_k1cap4.json
+  submitted: '2026-12-09 13:46:36'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 144989.0
+  single_best_coefficient: k1
+  logZ_box_empty: 92982.0
+  chi2_per_suite:
+    IllustrisTNG: 0.306
+    SIMBA: 1.852
+    Astrid: 0.432
+    Swift-EAGLE: 0.424
+  chi2_mean: 0.753
+  chi2_std: 0.636
+  L_zero_shot: 48.328
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.974
+    SIMBA: 154.156
+    Astrid: 7.163
+    Swift-EAGLE: 24.021
+  fold_mu:
+    IllustrisTNG:
+      A: 0.7745
+      B: 0.7254
+      C: 0.6686
+      E: -0.2374
+      k0: 0.0658
+      k1: 0.2045
+    SIMBA:
+      A: 0.5216
+      B: 0.4878
+      C: 0.7025
+      E: -0.4941
+      k0: -0.1047
+      k1: 0.2041
+    Astrid:
+      A: 0.4877
+      B: 0.3138
+      C: 0.9071
+      E: -0.5495
+      k0: -0.2097
+      k1: 0.6021
+    Swift-EAGLE:
+      A: 0.2414
+      B: 1.0144
+      C: 0.5294
+      E: -0.3446
+      k0: -0.4258
+      k1: 0.2045
+  residuals: agentic_loop/harness/residuals/T23.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 144989.0
+    threshold: -999999850849.3
+    best_before: 149150.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 157512.3
+  logZ_box_per_box: 42.2738
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 2731.1
+  ladder:
+  - R: []
+    logZ_box: 92982.0
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 144989.0
+    promoted: true
+    gain: 52007.0
+    threshold: 29186.4
+  - R:
+    - k1
+    - k0
+    logZ_box: 157512.3
+    promoted: true
+    gain: 12523.3
+    threshold: 7953.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41856.0
+    SIMBA: 35476.6
+    Astrid: 40124.4
+    Swift-EAGLE: 40055.3
+  quadrature:
+    conv_max: 0.0151
+    tail_max: 0.6105
+    not_pd: 0
+    n_dense_grid: 1387
+  seconds: 278
+- trial: T24
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T19 with the retained-gas knee sharpened (y^2/(1+y^2) -> y^2/sqrt(1+y^4)): same k^2 start and plateau,
+    more abrupt turnover, so per-box k1/k0 adaptation absorbs more at the cost of the fold-mean fit.'
+  predicted_logZ_box: 159000
+  predicted_chi2_mean: 1.3
+  submission: agentic_loop/submissions/R08_C_k1_knee_sharp.json
+  submitted: '2026-12-09 13:51:17'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 146041.0
+  single_best_coefficient: k1
+  logZ_box_empty: 59638.8
+  chi2_per_suite:
+    IllustrisTNG: 0.294
+    SIMBA: 4.065
+    Astrid: 0.556
+    Swift-EAGLE: 0.378
+  chi2_mean: 1.323
+  chi2_std: 1.586
+  L_zero_shot: 66.54
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.988
+    SIMBA: 236.484
+    Astrid: 7.683
+    Swift-EAGLE: 12.003
+  fold_mu:
+    IllustrisTNG:
+      A: 0.3601
+      B: 1.2366
+      C: 0.2329
+      E: -0.3227
+      k0: -0.175
+      k1: 0.4346
+    SIMBA:
+      A: 0.423
+      B: 0.8571
+      C: 0.1774
+      E: -0.528
+      k0: -0.125
+      k1: 0.4121
+    Astrid:
+      A: 0.2718
+      B: 0.9149
+      C: 0.342
+      E: -0.5548
+      k0: -0.225
+      k1: 0.8739
+    Swift-EAGLE:
+      A: 0.3561
+      B: 1.3043
+      C: 0.3731
+      E: -0.2335
+      k0: -0.2
+      k1: 0.4346
+  residuals: agentic_loop/harness/residuals/T24.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 146041.0
+    threshold: -999999850849.3
+    best_before: 149150.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158731.9
+  logZ_box_per_box: 42.6012
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2366.3
+  ladder:
+  - R: []
+    logZ_box: 59638.8
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 146041.0
+    promoted: true
+    gain: 86402.3
+    threshold: 48605.9
+  - R:
+    - k1
+    - E
+    logZ_box: 158731.9
+    promoted: true
+    gain: 12690.9
+    threshold: 8402.6
+  logZ_box_per_fold:
+    IllustrisTNG: 41704.5
+    SIMBA: 36322.2
+    Astrid: 39842.7
+    Swift-EAGLE: 40862.5
+  quadrature:
+    conv_max: 0.0024
+    tail_max: 0.3032
+    not_pd: 0
+    n_dense_grid: 1159
+  seconds: 262
+- trial: T25
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T24 with the ejection-term tilt amplitude fixed at B = 1 (fold means 0.86-1.30): one fewer prior dimension,
+    A absorbs per-fold depth; cheap pass chi2 0.86 (T24 1.32), logZ({}) +11k; retained-gas term carrying the per-box {k1,E}
+    pair is unchanged.'
+  predicted_logZ_box: 159500
+  predicted_chi2_mean: 0.86
+  submission: agentic_loop/submissions/R09_B_tilt_B1.json
+  submitted: '2026-12-09 14:32:00'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149602.1
+  single_best_coefficient: k1
+  logZ_box_empty: 70769.1
+  chi2_per_suite:
+    IllustrisTNG: 0.269
+    SIMBA: 2.284
+    Astrid: 0.568
+    Swift-EAGLE: 0.335
+  chi2_mean: 0.864
+  chi2_std: 0.827
+  L_zero_shot: 60.465
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.706
+    SIMBA: 209.961
+    Astrid: 7.999
+    Swift-EAGLE: 13.196
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5486
+      C: 0.2478
+      E: -0.3014
+      k0: -0.175
+      k1: 0.4009
+    SIMBA:
+      A: 0.2267
+      C: 0.1514
+      E: -0.5361
+      k0: -0.175
+      k1: 0.3773
+    Astrid:
+      A: 0.213
+      C: 0.3667
+      E: -0.5328
+      k0: -0.25
+      k1: 0.8752
+    Swift-EAGLE:
+      A: 0.5749
+      C: 0.3914
+      E: -0.2194
+      k0: -0.2
+      k1: 0.4007
+  residuals: agentic_loop/harness/residuals/T25.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149602.1
+    threshold: -999999850849.3
+    best_before: 149150.7
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159035.4
+  logZ_box_per_box: 42.6826
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2059.6
+  ladder:
+  - R: []
+    logZ_box: 70769.1
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149602.1
+    promoted: true
+    gain: 78833.0
+    threshold: 42347.9
+  - R:
+    - k1
+    - E
+    logZ_box: 159035.4
+    promoted: true
+    gain: 9433.3
+    threshold: 6377.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41611.9
+    SIMBA: 36881.8
+    Astrid: 39775.5
+    Swift-EAGLE: 40766.2
+  quadrature:
+    conv_max: 0.0042
+    tail_max: 0.443
+    not_pd: 0
+    n_dense_grid: 1245
+  seconds: 210
+- trial: T26
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T24 with the displaced-mass amplitude of the retained-gas term C*D -> C*D**2/Omega_b_over_Omega_m: boxes ejecting
+    a larger share of the cosmic baryon budget put more suppression into the low-knee k1 term; better fold mean (SIMBA) while
+    per-box k1+E carry the pair.'
+  predicted_logZ_box: 159000
+  predicted_chi2_mean: 1.16
+  submission: agentic_loop/submissions/R09_C_CD2_Obm.json
+  submitted: '2026-12-09 14:35:32'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 148928.9
+  single_best_coefficient: k1
+  logZ_box_empty: 61352.5
+  chi2_per_suite:
+    IllustrisTNG: 0.306
+    SIMBA: 3.4
+    Astrid: 0.563
+    Swift-EAGLE: 0.38
+  chi2_mean: 1.162
+  chi2_std: 1.296
+  L_zero_shot: 65.597
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.639
+    SIMBA: 231.155
+    Astrid: 7.723
+    Swift-EAGLE: 12.871
+  fold_mu:
+    IllustrisTNG:
+      A: 0.3412
+      B: 1.2688
+      C: 0.1866
+      E: -0.3867
+      k0: -0.175
+      k1: 0.3982
+    SIMBA:
+      A: 0.4063
+      B: 0.886
+      C: 0.1995
+      E: -0.5641
+      k0: -0.125
+      k1: 0.3754
+    Astrid:
+      A: 0.2687
+      B: 0.9198
+      C: 0.324
+      E: -0.6392
+      k0: -0.225
+      k1: 0.8738
+    Swift-EAGLE:
+      A: 0.3375
+      B: 1.336
+      C: 0.3844
+      E: -0.3173
+      k0: -0.2
+      k1: 0.3979
+  residuals: agentic_loop/harness/residuals/T26.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148928.9
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158911.6
+  logZ_box_per_box: 42.6494
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2194.3
+  ladder:
+  - R: []
+    logZ_box: 61352.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148928.9
+    promoted: true
+    gain: 87576.4
+    threshold: 47262.6
+  - R:
+    - k1
+    - E
+    logZ_box: 158911.6
+    promoted: true
+    gain: 9982.7
+    threshold: 6886.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41654.3
+    SIMBA: 36634.7
+    Astrid: 39818.7
+    Swift-EAGLE: 40804.0
+  quadrature:
+    conv_max: 0.005
+    tail_max: 0.4527
+    not_pd: 0
+    n_dense_grid: 1286
+  seconds: 276
+- trial: T27
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + B*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T24 with the retained-gas knee sharpened again, y^2/(1+y^4)^0.5 -> y^2/(1+y^6)^(1/3): per-box k1 (knee)
+    and E (plateau) become less redundant, so the {k1,E} pair gains more than the {k1} step loses.'
+  predicted_logZ_box: 159800
+  predicted_chi2_mean: 1.21
+  submission: agentic_loop/submissions/R09_A_k1_knee_y6.json
+  submitted: '2026-12-09 14:41:11'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 138225.3
+  single_best_coefficient: k1
+  logZ_box_empty: 44565.6
+  chi2_per_suite:
+    IllustrisTNG: 0.309
+    SIMBA: 3.608
+    Astrid: 0.514
+    Swift-EAGLE: 0.396
+  chi2_mean: 1.207
+  chi2_std: 1.388
+  L_zero_shot: 74.755
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.598
+    SIMBA: 270.398
+    Astrid: 7.481
+    Swift-EAGLE: 11.544
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4325
+      B: 1.2573
+      C: 0.0954
+      E: -0.3128
+      k0: -0.15
+      k1: 0.4816
+    SIMBA:
+      A: 0.4489
+      B: 0.9679
+      C: 0.0079
+      E: -0.5026
+      k0: -0.1
+      k1: 0.4815
+    Astrid:
+      A: 0.278
+      B: 1.0573
+      C: 0.144
+      E: -0.5296
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.2801
+      B: 1.4451
+      C: 0.291
+      E: -0.2149
+      k0: -0.2
+      k1: 0.4815
+  residuals: agentic_loop/harness/residuals/T27.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 138225.3
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158880.9
+  logZ_box_per_box: 42.6411
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2291.5
+  ladder:
+  - R: []
+    logZ_box: 44565.6
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 138225.3
+    promoted: true
+    gain: 93659.7
+    threshold: 56470.4
+  - R:
+    - k1
+    - E
+    logZ_box: 158880.9
+    promoted: true
+    gain: 20655.6
+    threshold: 12227.0
+  logZ_box_per_fold:
+    IllustrisTNG: 41674.7
+    SIMBA: 36454.9
+    Astrid: 39922.3
+    Swift-EAGLE: 40829.0
+  quadrature:
+    conv_max: 0.0031
+    tail_max: 0.3137
+    not_pd: 0
+    n_dense_grid: 1291
+  seconds: 307
+- trial: T28
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Combination on T25 (B=1): T27''s sharper retained-gas knee y^2/(1+y^6)^(1/3) plus T26''s displaced-mass amplitude
+    C*D**2/Obm; per-box k1 and E less redundant, fold mean partly recovered by the D**2/Obm amplitude.'
+  predicted_logZ_box: 159600
+  predicted_chi2_mean: 1.08
+  submission: agentic_loop/submissions/R10_A_combo_y6_CD2.json
+  submitted: '2026-12-09 15:13:02'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 145062.7
+  single_best_coefficient: k1
+  logZ_box_empty: 51983.4
+  chi2_per_suite:
+    IllustrisTNG: 0.305
+    SIMBA: 3.124
+    Astrid: 0.525
+    Swift-EAGLE: 0.364
+  chi2_mean: 1.08
+  chi2_std: 1.183
+  L_zero_shot: 70.696
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.876
+    SIMBA: 251.045
+    Astrid: 7.571
+    Swift-EAGLE: 13.294
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6208
+      C: 0.0516
+      E: -0.3385
+      k0: -0.15
+      k1: 0.4143
+    SIMBA:
+      A: 0.3624
+      C: -0.0178
+      E: -0.5064
+      k0: -0.125
+      k1: 0.4125
+    Astrid:
+      A: 0.3514
+      C: 0.1418
+      E: -0.5583
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.642
+      C: 0.3273
+      E: -0.2689
+      k0: -0.175
+      k1: 0.4128
+  residuals: agentic_loop/harness/residuals/T28.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 145062.7
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159523.2
+  logZ_box_per_box: 42.8135
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1803.7
+  ladder:
+  - R: []
+    logZ_box: 51983.4
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 145062.7
+    promoted: true
+    gain: 93079.3
+    threshold: 51788.4
+  - R:
+    - k1
+    - E
+    logZ_box: 159523.2
+    promoted: true
+    gain: 14460.5
+    threshold: 8591.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41544.6
+    SIMBA: 37368.4
+    Astrid: 39905.3
+    Swift-EAGLE: 40705.0
+  quadrature:
+    conv_max: 0.0339
+    tail_max: 0.9224
+    not_pd: 0
+    n_dense_grid: 1491
+  seconds: 232
+- trial: T29
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)**2/(1 + (k*(D/f_b)**0.5/k0)**2))
+    + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T25 with the fixed unit ejection tilt x/(1+x) replaced by x^2/(1+x^2): the extra high-k deepening starts later
+    and sharper, separating k0 from the k1 knee so per-box {k1,k0} becomes a safer pair.'
+  predicted_logZ_box: 159150
+  predicted_chi2_mean: 1.6
+  submission: agentic_loop/submissions/R10_B_tilt_x2.json
+  submitted: '2026-12-09 15:16:58'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 144198.0
+  single_best_coefficient: k0
+  logZ_box_empty: 24060.4
+  chi2_per_suite:
+    IllustrisTNG: 0.449
+    SIMBA: 5.238
+    Astrid: 0.378
+    Swift-EAGLE: 0.338
+  chi2_mean: 1.601
+  chi2_std: 2.1
+  L_zero_shot: 85.922
+  L_zero_shot_per_fold:
+    IllustrisTNG: 8.39
+    SIMBA: 314.391
+    Astrid: 7.527
+    Swift-EAGLE: 13.379
+  fold_mu:
+    IllustrisTNG:
+      A: 0.7035
+      C: 0.6207
+      E: -0.0603
+      k0: -0.0
+      k1: 0.3427
+    SIMBA:
+      A: 0.5221
+      C: 0.5587
+      E: -0.2482
+      k0: 0.0501
+      k1: 0.366
+    Astrid:
+      A: 0.4159
+      C: 0.8081
+      E: -0.2785
+      k0: -0.0511
+      k1: 0.7815
+    Swift-EAGLE:
+      A: 0.3965
+      C: 0.5298
+      E: -0.2201
+      k0: -0.2005
+      k1: 0.458
+  residuals: agentic_loop/harness/residuals/T29.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 144198.0
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159039.9
+  logZ_box_per_box: 42.6838
+  marginalized:
+  - k0
+  - k1
+  sigma_fold: 2523.4
+  ladder:
+  - R: []
+    logZ_box: 24060.4
+    promoted: true
+  - R:
+    - k0
+    logZ_box: 144198.0
+    promoted: true
+    gain: 120137.6
+    threshold: 66521.7
+  - R:
+    - k0
+    - k1
+    logZ_box: 159039.9
+    promoted: true
+    gain: 14842.0
+    threshold: 8838.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41700.5
+    SIMBA: 36053.5
+    Astrid: 40500.8
+    Swift-EAGLE: 40785.0
+  quadrature:
+    conv_max: 0.0047
+    tail_max: 0.7896
+    not_pd: 0
+    n_dense_grid: 1574
+  seconds: 220
+- trial: T30
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (D/Omega_b_over_Omega_m/0.4)**0.5*(k*(D/f_b)**0.5/k0)/(1
+    + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T25 with the fixed unit ejection tilt scaled by the box''s ejected share of the cosmic baryon budget, (D/Obm/0.4)**0.5
+    (median box keeps B=1): more high-k deepening for boxes that eject more; no new coefficient; stride-60 dry run neutral
+    total with a safer pair promotion.'
+  predicted_logZ_box: 159000
+  predicted_chi2_mean: 0.89
+  submission: agentic_loop/submissions/R10_C_tilt_DObm_sqrt.json
+  submitted: '2026-12-09 15:20:39'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 146818.2
+  single_best_coefficient: k1
+  logZ_box_empty: 63999.3
+  chi2_per_suite:
+    IllustrisTNG: 0.26
+    SIMBA: 2.419
+    Astrid: 0.536
+    Swift-EAGLE: 0.332
+  chi2_mean: 0.887
+  chi2_std: 0.891
+  L_zero_shot: 64.152
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.817
+    SIMBA: 224.684
+    Astrid: 7.766
+    Swift-EAGLE: 13.339
+  fold_mu:
+    IllustrisTNG:
+      A: 0.2694
+      C: 0.0845
+      E: -0.4212
+      k0: -0.2
+      k1: 0.3969
+    SIMBA:
+      A: 0.0973
+      C: 0.058
+      E: -0.575
+      k0: -0.1714
+      k1: 0.3966
+    Astrid:
+      A: -0.0089
+      C: 0.1315
+      E: -0.6813
+      k0: -0.2721
+      k1: 0.852
+    Swift-EAGLE:
+      A: 0.3175
+      C: 0.2128
+      E: -0.3439
+      k0: -0.223
+      k1: 0.3968
+  residuals: agentic_loop/harness/residuals/T30.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 146818.2
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158947.8
+  logZ_box_per_box: 42.6591
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2262.7
+  ladder:
+  - R: []
+    logZ_box: 63999.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 146818.2
+    promoted: true
+    gain: 82818.9
+    threshold: 45725.3
+  - R:
+    - k1
+    - E
+    logZ_box: 158947.8
+    promoted: true
+    gain: 12129.6
+    threshold: 7878.6
+  logZ_box_per_fold:
+    IllustrisTNG: 41701.8
+    SIMBA: 36527.0
+    Astrid: 39901.5
+    Swift-EAGLE: 40817.4
+  quadrature:
+    conv_max: 0.0023
+    tail_max: 0.3516
+    not_pd: 0
+    n_dense_grid: 1190
+  seconds: 220
+- trial: T31
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 12
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T28 with the k1 prior range trimmed from [0.05,30] to [0.05,12] (log): fold means of k1 are 2.5-8.3, so the
+    trim removes only the empty k1>12 tail of the Stage-1 grid and the per-box k1 integral; slightly better fold mean and
+    {k1} step, neutral-to-slightly-up total. (Combination with T29''s x^2 tilt dropped: does not stack on T28 in probes.)'
+  predicted_logZ_box: 159550
+  predicted_chi2_mean: 1.07
+  submission: agentic_loop/submissions/R11_A_k1range12.json
+  submitted: '2026-12-09 15:44:15'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 145535.9
+  single_best_coefficient: k1
+  logZ_box_empty: 52641.2
+  chi2_per_suite:
+    IllustrisTNG: 0.314
+    SIMBA: 3.059
+    Astrid: 0.523
+    Swift-EAGLE: 0.371
+  chi2_mean: 1.067
+  chi2_std: 1.153
+  L_zero_shot: 70.336
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.99
+    SIMBA: 249.294
+    Astrid: 7.537
+    Swift-EAGLE: 13.523
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6177
+      C: 0.0692
+      E: -0.3298
+      k0: -0.15
+      k1: 0.4011
+    SIMBA:
+      A: 0.3615
+      C: 0.0215
+      E: -0.4914
+      k0: -0.125
+      k1: 0.3986
+    Astrid:
+      A: 0.3499
+      C: 0.1758
+      E: -0.5429
+      k0: -0.2
+      k1: 0.9016
+    Swift-EAGLE:
+      A: 0.6428
+      C: 0.337
+      E: -0.2617
+      k0: -0.175
+      k1: 0.3995
+  residuals: agentic_loop/harness/residuals/T31.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 145535.9
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159510.5
+  logZ_box_per_box: 42.8101
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1773.8
+  ladder:
+  - R: []
+    logZ_box: 52641.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 145535.9
+    promoted: true
+    gain: 92894.8
+    threshold: 51362.9
+  - R:
+    - k1
+    - E
+    logZ_box: 159510.5
+    promoted: true
+    gain: 13974.5
+    threshold: 8324.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41515.3
+    SIMBA: 37402.5
+    Astrid: 39922.4
+    Swift-EAGLE: 40670.3
+  quadrature:
+    conv_max: 0.0125
+    tail_max: 0.9244
+    not_pd: 0
+    n_dense_grid: 1493
+  seconds: 230
+- trial: T32
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**1.0/k1)**2/(1 + (k*(D/0.05)**1.0/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T28 with the retained-gas knee wavenumber scaling linearly with the halo baryon deficit, y = k*(D/0.05)**1.0/k1
+    (was 0.75): gas-poorer boxes get the retained-gas suppression at larger scales.'
+  predicted_logZ_box: 159750
+  predicted_chi2_mean: 1.07
+  submission: agentic_loop/submissions/R11_B_yD1.json
+  submitted: '2026-12-09 15:48:11'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.998
+  logZ_box_single_best: 143461.0
+  single_best_coefficient: k1
+  logZ_box_empty: 63148.8
+  chi2_per_suite:
+    IllustrisTNG: 0.295
+    SIMBA: 3.127
+    Astrid: 0.515
+    Swift-EAGLE: 0.36
+  chi2_mean: 1.074
+  chi2_std: 1.188
+  L_zero_shot: 64.621
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.167
+    SIMBA: 227.811
+    Astrid: 7.419
+    Swift-EAGLE: 13.089
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6094
+      C: -0.0711
+      E: -0.364
+      k0: -0.15
+      k1: 0.515
+    SIMBA:
+      A: 0.3439
+      C: -0.1507
+      E: -0.5306
+      k0: -0.125
+      k1: 0.4879
+    Astrid:
+      A: 0.3356
+      C: -0.0022
+      E: -0.5843
+      k0: -0.2
+      k1: 1.0141
+    Swift-EAGLE:
+      A: 0.6404
+      C: 0.2961
+      E: -0.2721
+      k0: -0.175
+      k1: 0.5115
+  residuals: agentic_loop/harness/residuals/T32.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 143461.0
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159420.0
+  logZ_box_per_box: 42.7858
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1981.1
+  ladder:
+  - R: []
+    logZ_box: 63148.8
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 143461.0
+    promoted: true
+    gain: 80312.1
+    threshold: 46540.9
+  - R:
+    - k1
+    - E
+    logZ_box: 159420.0
+    promoted: true
+    gain: 15959.1
+    threshold: 9635.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41630.1
+    SIMBA: 37060.4
+    Astrid: 39981.3
+    Swift-EAGLE: 40748.3
+  quadrature:
+    conv_max: 0.0048
+    tail_max: 0.7214
+    not_pd: 0
+    n_dense_grid: 1402
+  seconds: 215
+- trial: T33
+  expr: -D*(D/Omega_b_over_Omega_m/0.4)**0.5*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1
+    + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T28 with the ejection-term prefactor -D -> -D*(D/Omega_b_over_Omega_m/0.4)**0.5: the high-k ejected-gas depth
+    grows faster than linearly in the deficit, scaled by the ejected share of the cosmic baryon budget.'
+  predicted_logZ_box: 159600
+  predicted_chi2_mean: 1.17
+  submission: agentic_loop/submissions/R11_C_preDObm_sqrt.json
+  submitted: '2026-12-09 16:00:25'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 144331.7
+  single_best_coefficient: C
+  logZ_box_empty: 46228.4
+  chi2_per_suite:
+    IllustrisTNG: 0.292
+    SIMBA: 3.53
+    Astrid: 0.501
+    Swift-EAGLE: 0.351
+  chi2_mean: 1.169
+  chi2_std: 1.366
+  L_zero_shot: 73.833
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.756
+    SIMBA: 264.169
+    Astrid: 7.295
+    Swift-EAGLE: 13.113
+  fold_mu:
+    IllustrisTNG:
+      A: 0.2527
+      C: -0.1015
+      E: -0.4138
+      k0: -0.1706
+      k1: 0.4174
+    SIMBA:
+      A: 0.1506
+      C: -0.1025
+      E: -0.5253
+      k0: -0.125
+      k1: 0.4363
+    Astrid:
+      A: 0.0833
+      C: -0.0874
+      E: -0.6529
+      k0: -0.223
+      k1: 0.9005
+    Swift-EAGLE:
+      A: 0.2742
+      C: 0.1313
+      E: -0.3537
+      k0: -0.1981
+      k1: 0.415
+  residuals: agentic_loop/harness/residuals/T33.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 144331.7
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 155299.7
+  logZ_box_per_box: 41.68
+  marginalized:
+  - C
+  - k1
+  sigma_fold: 3959.9
+  ladder:
+  - R: []
+    logZ_box: 46228.4
+    promoted: true
+  - R:
+    - C
+    logZ_box: 144331.7
+    promoted: true
+    gain: 98103.3
+    threshold: 54844.9
+  - R:
+    - C
+    - k1
+    logZ_box: 155299.7
+    promoted: true
+    gain: 10968.0
+    threshold: 8154.1
+  logZ_box_per_fold:
+    IllustrisTNG: 41585.9
+    SIMBA: 32959.6
+    Astrid: 40061.6
+    Swift-EAGLE: 40692.6
+  quadrature:
+    conv_max: 0.0014
+    tail_max: 0.2184
+    not_pd: 0
+    n_dense_grid: 1474
+  seconds: 220
+- trial: T34
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T28 with the retained-gas displaced-mass amplitude steepened C*D**2/Obm -> C*D**3/Obm**2 = C*D*(D/Obm)**2:
+    the gas a halo still holds but has pushed outward grows as the square of the ejected share of its cosmic budget, so strongly
+    ejecting (SIMBA-like) boxes get a deeper k1-term plateau at the fold mean.'
+  predicted_logZ_box: 159600
+  predicted_chi2_mean: 1.04
+  submission: agentic_loop/submissions/R12_A_CD3_Obm2.json
+  submitted: '2026-12-09 16:40:43'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 147828.2
+  single_best_coefficient: k1
+  logZ_box_empty: 54764.9
+  chi2_per_suite:
+    IllustrisTNG: 0.303
+    SIMBA: 2.961
+    Astrid: 0.526
+    Swift-EAGLE: 0.364
+  chi2_mean: 1.038
+  chi2_std: 1.113
+  L_zero_shot: 69.176
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.049
+    SIMBA: 244.006
+    Astrid: 7.581
+    Swift-EAGLE: 14.069
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6184
+      C: 0.0035
+      E: -0.352
+      k0: -0.15
+      k1: 0.4068
+    SIMBA:
+      A: 0.3602
+      C: -0.0115
+      E: -0.5046
+      k0: -0.125
+      k1: 0.371
+    Astrid:
+      A: 0.3513
+      C: 0.1509
+      E: -0.576
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.6394
+      C: 0.4016
+      E: -0.2973
+      k0: -0.175
+      k1: 0.3805
+  residuals: agentic_loop/harness/residuals/T34.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 147828.2
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159707.0
+  logZ_box_per_box: 42.8629
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1675.9
+  ladder:
+  - R: []
+    logZ_box: 54764.9
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 147828.2
+    promoted: true
+    gain: 93063.4
+    threshold: 50100.9
+  - R:
+    - k1
+    - E
+    logZ_box: 159707.0
+    promoted: true
+    gain: 11878.7
+    threshold: 7170.7
+  logZ_box_per_fold:
+    IllustrisTNG: 41535.1
+    SIMBA: 37622.9
+    Astrid: 39893.9
+    Swift-EAGLE: 40655.0
+  quadrature:
+    conv_max: 0.0089
+    tail_max: 0.9771
+    not_pd: 0
+    n_dense_grid: 1537
+  seconds: 243
+- trial: T35
+  expr: -D*((k*(D/f_b)**0.45/k0)**4/(1 + (k*(D/f_b)**0.45/k0)**2)**2)*(A + (k*(D/f_b)**0.45/k0)/(1 + (k*(D/f_b)**0.45/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T28 with the ejection wavenumber x = k*(D/f_b)**0.45/k0 (exponent 0.5 -> 0.45): the ejection scale depends
+    a little less steeply on the ejected-to-retained ratio; 0.45 rather than 0.4 keeps k1 clearly the first ladder step (no
+    C hijack).'
+  predicted_logZ_box: 159100
+  predicted_chi2_mean: 1.13
+  submission: agentic_loop/submissions/R12_B_xDfb045.json
+  submitted: '2026-12-09 16:49:36'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 142204.9
+  single_best_coefficient: k1
+  logZ_box_empty: 43077.2
+  chi2_per_suite:
+    IllustrisTNG: 0.286
+    SIMBA: 3.34
+    Astrid: 0.53
+    Swift-EAGLE: 0.351
+  chi2_mean: 1.127
+  chi2_std: 1.281
+  L_zero_shot: 75.536
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.774
+    SIMBA: 268.627
+    Astrid: 7.578
+    Swift-EAGLE: 14.167
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6223
+      C: 0.0208
+      E: -0.3843
+      k0: -0.175
+      k1: 0.4315
+    SIMBA:
+      A: 0.4289
+      C: -0.0224
+      E: -0.5102
+      k0: -0.125
+      k1: 0.4369
+    Astrid:
+      A: 0.2919
+      C: 0.0842
+      E: -0.6103
+      k0: -0.225
+      k1: 0.9191
+    Swift-EAGLE:
+      A: 0.6397
+      C: 0.2902
+      E: -0.3156
+      k0: -0.2
+      k1: 0.431
+  residuals: agentic_loop/harness/residuals/T35.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 142204.9
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159202.9
+  logZ_box_per_box: 42.7276
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1909.6
+  ladder:
+  - R: []
+    logZ_box: 43077.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 142204.9
+    promoted: true
+    gain: 99127.7
+    threshold: 55685.6
+  - R:
+    - k1
+    - E
+    logZ_box: 159202.9
+    promoted: true
+    gain: 16998.0
+    threshold: 10016.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41525.2
+    SIMBA: 37117.5
+    Astrid: 39888.5
+    Swift-EAGLE: 40671.7
+  quadrature:
+    conv_max: 0.0026
+    tail_max: 0.3309
+    not_pd: 0
+    n_dense_grid: 1565
+  seconds: 246
+- trial: T36
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75*(0.3/Omega_m)**(1/3)/k1)**2/(1 + (k*(D/0.05)**0.75*(0.3/Omega_m)**(1/3)/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - Omega_m
+  hypothesis: 'T28 with the retained-gas knee wavenumber scaled by the halo-radius cosmology factor (0.3/Omega_m)**(1/3):
+    at fixed halo mass the comoving radius scales as Omega_m**(-1/3), so the k1 knee tracks Omega_m and the fold-mean prediction
+    improves.'
+  predicted_logZ_box: 159700
+  predicted_chi2_mean: 1.04
+  submission: agentic_loop/submissions/R12_C_yOm_inv.json
+  submitted: '2026-12-09 17:04:13'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 145276.5
+  single_best_coefficient: k1
+  logZ_box_empty: 63363.9
+  chi2_per_suite:
+    IllustrisTNG: 0.318
+    SIMBA: 2.914
+    Astrid: 0.527
+    Swift-EAGLE: 0.39
+  chi2_mean: 1.037
+  chi2_std: 1.086
+  L_zero_shot: 64.493
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.932
+    SIMBA: 225.391
+    Astrid: 7.617
+    Swift-EAGLE: 14.033
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6142
+      C: -0.0015
+      E: -0.3441
+      k0: -0.15
+      k1: 0.4435
+    SIMBA:
+      A: 0.3446
+      C: -0.0323
+      E: -0.4943
+      k0: -0.125
+      k1: 0.4176
+    Astrid:
+      A: 0.3358
+      C: 0.1314
+      E: -0.5403
+      k0: -0.2
+      k1: 0.9677
+    Swift-EAGLE:
+      A: 0.6351
+      C: 0.3666
+      E: -0.2409
+      k0: -0.175
+      k1: 0.4181
+  residuals: agentic_loop/harness/residuals/T36.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 145276.5
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159242.8
+  logZ_box_per_box: 42.7383
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1903.0
+  ladder:
+  - R: []
+    logZ_box: 63363.9
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 145276.5
+    promoted: true
+    gain: 81912.5
+    threshold: 45838.7
+  - R:
+    - k1
+    - E
+    logZ_box: 159242.8
+    promoted: true
+    gain: 13966.4
+    threshold: 8471.3
+  logZ_box_per_fold:
+    IllustrisTNG: 41566.2
+    SIMBA: 37147.2
+    Astrid: 39892.8
+    Swift-EAGLE: 40636.6
+  quadrature:
+    conv_max: 0.0053
+    tail_max: 0.9796
+    not_pd: 0
+    n_dense_grid: 1496
+  seconds: 245
+- trial: T37
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.85/k1)**2/(1 + (k*(D/0.05)**0.85/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T34 with the retained-gas knee wavenumber made slightly steeper in the deficit, y = k*(D/0.05)**0.85/k1 (was
+    0.75): strongly ejecting high-D boxes move the retained-gas knee further in, so the fold mean tracks SIMBA-like boxes
+    better at the same 5 coefficients.'
+  predicted_logZ_box: 159650
+  predicted_chi2_mean: 1.09
+  submission: agentic_loop/submissions/R13_A_yD085.json
+  submitted: '2026-12-09 17:44:44'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 143482.2
+  single_best_coefficient: k1
+  logZ_box_empty: 55518.9
+  chi2_per_suite:
+    IllustrisTNG: 0.295
+    SIMBA: 3.202
+    Astrid: 0.517
+    Swift-EAGLE: 0.363
+  chi2_mean: 1.094
+  chi2_std: 1.219
+  L_zero_shot: 68.782
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.964
+    SIMBA: 245.28
+    Astrid: 7.472
+    Swift-EAGLE: 12.413
+  fold_mu:
+    IllustrisTNG:
+      A: 0.6109
+      C: -0.0229
+      E: -0.352
+      k0: -0.15
+      k1: 0.4902
+    SIMBA:
+      A: 0.3507
+      C: -0.0167
+      E: -0.4957
+      k0: -0.125
+      k1: 0.4603
+    Astrid:
+      A: 0.3433
+      C: 0.1438
+      E: -0.5681
+      k0: -0.2
+      k1: 0.9446
+    Swift-EAGLE:
+      A: 0.6412
+      C: 0.4147
+      E: -0.2919
+      k0: -0.175
+      k1: 0.4852
+  residuals: agentic_loop/harness/residuals/T37.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 143482.2
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159383.3
+  logZ_box_per_box: 42.776
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1981.2
+  ladder:
+  - R: []
+    logZ_box: 55518.9
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 143482.2
+    promoted: true
+    gain: 87963.3
+    threshold: 50612.1
+  - R:
+    - k1
+    - E
+    logZ_box: 159383.3
+    promoted: true
+    gain: 15901.1
+    threshold: 9625.1
+  logZ_box_per_fold:
+    IllustrisTNG: 41625.4
+    SIMBA: 37055.8
+    Astrid: 39955.0
+    Swift-EAGLE: 40747.1
+  quadrature:
+    conv_max: 0.0043
+    tail_max: 0.4482
+    not_pd: 0
+    n_dense_grid: 1355
+  seconds: 226
+- trial: T38
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T34 with the fixed ejection tilt raised from 1 to 1.15 (A + 1.15*x/(1+x)): the small-scale deepening is slightly
+    stronger relative to the onset plateau A, improving the fold-mean prediction at no cost in coefficients.'
+  predicted_logZ_box: 159750
+  predicted_chi2_mean: 0.88
+  submission: agentic_loop/submissions/R13_B_tilt115.json
+  submitted: '2026-12-09 17:48:31'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 148825.8
+  single_best_coefficient: k1
+  logZ_box_empty: 60544.6
+  chi2_per_suite:
+    IllustrisTNG: 0.355
+    SIMBA: 2.245
+    Astrid: 0.509
+    Swift-EAGLE: 0.42
+  chi2_mean: 0.882
+  chi2_std: 0.789
+  L_zero_shot: 66.016
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.051
+    SIMBA: 229.496
+    Astrid: 7.349
+    Swift-EAGLE: 15.168
+  fold_mu:
+    IllustrisTNG:
+      A: 0.526
+      C: 0.0086
+      E: -0.3404
+      k0: -0.15
+      k1: 0.3172
+    SIMBA:
+      A: 0.2685
+      C: 0.0047
+      E: -0.4952
+      k0: -0.125
+      k1: 0.2983
+    Astrid:
+      A: 0.2563
+      C: 0.1576
+      E: -0.5604
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.5472
+      C: 0.4039
+      E: -0.2855
+      k0: -0.175
+      k1: 0.3047
+  residuals: agentic_loop/harness/residuals/T38.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148825.8
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159782.2
+  logZ_box_per_box: 42.883
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1576.7
+  ladder:
+  - R: []
+    logZ_box: 60544.6
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148825.8
+    promoted: true
+    gain: 88281.2
+    threshold: 46630.0
+  - R:
+    - k1
+    - E
+    logZ_box: 159782.2
+    promoted: true
+    gain: 10956.4
+    threshold: 6619.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41437.8
+    SIMBA: 37751.0
+    Astrid: 40006.5
+    Swift-EAGLE: 40586.8
+  quadrature:
+    conv_max: 0.0039
+    tail_max: 0.5212
+    not_pd: 0
+    n_dense_grid: 1772
+  seconds: 259
+- trial: T39
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m**2/0.16 - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T34 with the retained-gas plateau amplitude E*Obm replaced by E*Obm**2/0.16: the plateau scales as the square
+    of the cosmic baryon fraction, absorbing more cross-box plateau scatter at the fold mean (stride-60 chi2 0.81 vs 1.04,
+    pair total within noise).'
+  predicted_logZ_box: 159000
+  predicted_chi2_mean: 0.81
+  submission: agentic_loop/submissions/R13_C_EObm2.json
+  submitted: '2026-12-09 17:52:51'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 145244.9
+  single_best_coefficient: k1
+  logZ_box_empty: 44587.4
+  chi2_per_suite:
+    IllustrisTNG: 0.5
+    SIMBA: 1.923
+    Astrid: 0.372
+    Swift-EAGLE: 0.43
+  chi2_mean: 0.806
+  chi2_std: 0.646
+  L_zero_shot: 74.742
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.097
+    SIMBA: 268.642
+    Astrid: 8.914
+    Swift-EAGLE: 14.314
+  fold_mu:
+    IllustrisTNG:
+      A: 1.093
+      C: 0.6068
+      E: -0.0516
+      k0: -0.0
+      k1: 0.2545
+    SIMBA:
+      A: 0.8336
+      C: 1.3282
+      E: -0.1003
+      k0: 0.025
+      k1: 0.2393
+    Astrid:
+      A: 0.8329
+      C: 1.6171
+      E: -0.116
+      k0: -0.05
+      k1: 0.7606
+    Swift-EAGLE:
+      A: 0.6517
+      C: 1.3824
+      E: -0.0793
+      k0: -0.175
+      k1: 0.3746
+  residuals: agentic_loop/harness/residuals/T39.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 145244.9
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158243.1
+  logZ_box_per_box: 42.47
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 2426.6
+  ladder:
+  - R: []
+    logZ_box: 44587.4
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 145244.9
+    promoted: true
+    gain: 100657.6
+    threshold: 55955.3
+  - R:
+    - k1
+    - k0
+    logZ_box: 158243.1
+    promoted: true
+    gain: 12998.1
+    threshold: 8442.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41697.3
+    SIMBA: 36087.3
+    Astrid: 39962.5
+    Swift-EAGLE: 40495.9
+  quadrature:
+    conv_max: 0.0205
+    tail_max: 1.0
+    not_pd: 0
+    n_dense_grid: 1389
+  seconds: 232
+- trial: T40
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.65/k1)**2/(1 + (k*(D/0.05)**0.65/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T38 with the retained-gas knee wavenumber depending less steeply on the deficit: y = k*(D/0.05)**0.65/k1 (was
+    0.75) in both the k^2 rise and the y^6 knee; ejection term and amplitudes unchanged.'
+  predicted_logZ_box: 159600
+  predicted_chi2_mean: 0.95
+  submission: agentic_loop/submissions/R14_A_yD065.json
+  submitted: '2026-12-09 18:18:33'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 149611.6
+  single_best_coefficient: k1
+  logZ_box_empty: 57782.4
+  chi2_per_suite:
+    IllustrisTNG: 0.387
+    SIMBA: 2.446
+    Astrid: 0.515
+    Swift-EAGLE: 0.469
+  chi2_mean: 0.954
+  chi2_std: 0.863
+  L_zero_shot: 67.516
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.333
+    SIMBA: 234.737
+    Astrid: 7.472
+    Swift-EAGLE: 15.524
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5294
+      C: -0.0005
+      E: -0.3415
+      k0: -0.1499
+      k1: 0.2687
+    SIMBA:
+      A: 0.2774
+      C: 0.0671
+      E: -0.4834
+      k0: -0.125
+      k1: 0.2511
+    Astrid:
+      A: 0.2642
+      C: 0.2237
+      E: -0.548
+      k0: -0.2
+      k1: 0.8817
+    Swift-EAGLE:
+      A: 0.5508
+      C: 0.4734
+      E: -0.2712
+      k0: -0.175
+      k1: 0.2399
+  residuals: agentic_loop/harness/residuals/T40.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149611.6
+    threshold: -999999850397.9
+    best_before: 149602.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159627.0
+  logZ_box_per_box: 42.8414
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1550.7
+  ladder:
+  - R: []
+    logZ_box: 57782.4
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149611.6
+    promoted: true
+    gain: 91829.2
+    threshold: 47774.0
+  - R:
+    - k1
+    - E
+    logZ_box: 159627.0
+    promoted: true
+    gain: 10015.4
+    threshold: 6159.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41400.5
+    SIMBA: 37756.9
+    Astrid: 39964.8
+    Swift-EAGLE: 40504.9
+  quadrature:
+    conv_max: 0.0043
+    tail_max: 0.4795
+    not_pd: 0
+    n_dense_grid: 1865
+  seconds: 256
+- trial: T41
+  expr: -D*((k*(D/f_b)**0.6/k0)**4/(1 + (k*(D/f_b)**0.6/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.6/k0)/(1 + (k*(D/f_b)**0.6/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T38 with the ejection wavenumber depending more steeply on the ejected-to-retained ratio: x = k*(D/f_b)**0.6/k0
+    (was 0.5), in both the x^4/(1+x^2)^2 onset and the 1.15 tilt. Tests the untested side of the x deficit exponent; safer
+    pair promotion at stride 60.'
+  predicted_logZ_box: 159300
+  predicted_chi2_mean: 0.95
+  submission: agentic_loop/submissions/R14_C_xexp06.json
+  submitted: '2026-12-09 18:22:51'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 144790.8
+  single_best_coefficient: k1
+  logZ_box_empty: 55747.8
+  chi2_per_suite:
+    IllustrisTNG: 0.296
+    SIMBA: 2.55
+    Astrid: 0.589
+    Swift-EAGLE: 0.353
+  chi2_mean: 0.947
+  chi2_std: 0.932
+  L_zero_shot: 68.657
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.877
+    SIMBA: 243.965
+    Astrid: 8.648
+    Swift-EAGLE: 12.136
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4717
+      C: 0.0562
+      E: -0.3463
+      k0: -0.125
+      k1: 0.4251
+    SIMBA:
+      A: 0.2735
+      C: 0.0535
+      E: -0.4848
+      k0: -0.1
+      k1: 0.4243
+    Astrid:
+      A: 0.1828
+      C: 0.2347
+      E: -0.5628
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.5002
+      C: 0.4659
+      E: -0.2897
+      k0: -0.15
+      k1: 0.4247
+  residuals: agentic_loop/harness/residuals/T41.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 144790.8
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159327.2
+  logZ_box_per_box: 42.7609
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1909.1
+  ladder:
+  - R: []
+    logZ_box: 55747.8
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 144790.8
+    promoted: true
+    gain: 89043.0
+    threshold: 50246.4
+  - R:
+    - k1
+    - E
+    logZ_box: 159327.2
+    promoted: true
+    gain: 14536.3
+    threshold: 8645.7
+  logZ_box_per_fold:
+    IllustrisTNG: 41677.8
+    SIMBA: 37297.9
+    Astrid: 39516.4
+    Swift-EAGLE: 40835.1
+  quadrature:
+    conv_max: 0.007
+    tail_max: 0.8728
+    not_pd: 0
+    n_dense_grid: 1505
+  seconds: 253
+- trial: T42
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1.5 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T38 with the ejection tilt knee moved later, A + 1.15*x/(1.5+x): mid-k suppression shallower, small-scale deepening
+    later, same 1.15 asymptote; addresses TNG/Swift-EAGLE +0.4 sigma at k~1-3 and -0.5 sigma at k~8-10.'
+  predicted_logZ_box: 159700
+  predicted_chi2_mean: 0.88
+  submission: agentic_loop/submissions/R14_B_tiltknee15.json
+  submitted: '2026-12-09 18:27:09'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 147192.8
+  single_best_coefficient: k1
+  logZ_box_empty: 61279.0
+  chi2_per_suite:
+    IllustrisTNG: 0.339
+    SIMBA: 2.26
+    Astrid: 0.532
+    Swift-EAGLE: 0.393
+  chi2_mean: 0.881
+  chi2_std: 0.799
+  L_zero_shot: 65.608
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.645
+    SIMBA: 226.578
+    Astrid: 7.5
+    Swift-EAGLE: 15.711
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5578
+      C: -0.063
+      E: -0.3714
+      k0: -0.175
+      k1: 0.3106
+    SIMBA:
+      A: 0.4002
+      C: -0.0604
+      E: -0.4826
+      k0: -0.125
+      k1: 0.2998
+    Astrid:
+      A: 0.2877
+      C: 0.0393
+      E: -0.5855
+      k0: -0.225
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.5788
+      C: 0.3044
+      E: -0.317
+      k0: -0.2
+      k1: 0.3017
+  residuals: agentic_loop/harness/residuals/T42.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 147192.8
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159726.9
+  logZ_box_per_box: 42.8682
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1619.0
+  ladder:
+  - R: []
+    logZ_box: 61279.0
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 147192.8
+    promoted: true
+    gain: 85913.8
+    threshold: 45861.6
+  - R:
+    - k1
+    - E
+    logZ_box: 159726.9
+    promoted: true
+    gain: 12534.1
+    threshold: 7486.3
+  logZ_box_per_fold:
+    IllustrisTNG: 41478.1
+    SIMBA: 37696.9
+    Astrid: 39928.8
+    Swift-EAGLE: 40623.1
+  quadrature:
+    conv_max: 0.0032
+    tail_max: 0.7003
+    not_pd: 0
+    n_dense_grid: 1777
+  seconds: 239
+- trial: T43
+  expr: -D*(sigma_8/0.8)*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'Parent T38 with the ejection prefactor -D -> -D*(sigma_8/0.8): at fixed halo baryon deficit, higher sigma_8
+    means more group-mass halos that ejected gas, so deeper small-scale suppression.'
+  predicted_logZ_box: 159750
+  predicted_chi2_mean: 1.0
+  submission: agentic_loop/submissions/R15_C_s8_prefactor.json
+  submitted: '2026-12-09 18:59:08'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 147451.8
+  single_best_coefficient: k1
+  logZ_box_empty: 54218.6
+  chi2_per_suite:
+    IllustrisTNG: 0.335
+    SIMBA: 2.743
+    Astrid: 0.544
+    Swift-EAGLE: 0.394
+  chi2_mean: 1.004
+  chi2_std: 1.007
+  L_zero_shot: 69.448
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.016
+    SIMBA: 240.927
+    Astrid: 7.658
+    Swift-EAGLE: 16.192
+  fold_mu:
+    IllustrisTNG:
+      A: 0.3864
+      C: -0.0342
+      E: -0.3847
+      k0: -0.175
+      k1: 0.3287
+    SIMBA:
+      A: 0.2265
+      C: -0.0134
+      E: -0.4962
+      k0: -0.125
+      k1: 0.3283
+    Astrid:
+      A: 0.1363
+      C: 0.1011
+      E: -0.6081
+      k0: -0.225
+      k1: 0.9167
+    Swift-EAGLE:
+      A: 0.4043
+      C: 0.3475
+      E: -0.3304
+      k0: -0.2
+      k1: 0.3205
+  residuals: agentic_loop/harness/residuals/T43.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 147451.8
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159206.1
+  logZ_box_per_box: 42.7284
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1732.7
+  ladder:
+  - R: []
+    logZ_box: 54218.6
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 147451.8
+    promoted: true
+    gain: 93233.2
+    threshold: 49076.2
+  - R:
+    - k1
+    - E
+    logZ_box: 159206.1
+    promoted: true
+    gain: 11754.3
+    threshold: 7256.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41417.9
+    SIMBA: 37388.6
+    Astrid: 39843.0
+    Swift-EAGLE: 40556.6
+  quadrature:
+    conv_max: 0.0049
+    tail_max: 0.9807
+    not_pd: 0
+    n_dense_grid: 1711
+  seconds: 254
+- trial: T44
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2.4)**(5/3))*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T38 with a slightly sharper saturation of the ejection onset envelope, x^4/(1+x^2)^2 -> x^4/(1+x^2.4)^(5/3):
+    same x^4 rise and saturation to 1, more abrupt turnover near x~1; tests whether T38''s onset sharpness s=2 is the optimum.'
+  predicted_logZ_box: 158400
+  predicted_chi2_mean: 0.95
+  submission: agentic_loop/submissions/R15_A_onset24.json
+  submitted: '2026-12-09 19:03:27'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 138793.8
+  single_best_coefficient: k1
+  logZ_box_empty: 29938.0
+  chi2_per_suite:
+    IllustrisTNG: 0.329
+    SIMBA: 2.597
+    Astrid: 0.537
+    Swift-EAGLE: 0.354
+  chi2_mean: 0.954
+  chi2_std: 0.952
+  L_zero_shot: 82.699
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.999
+    SIMBA: 298.021
+    Astrid: 8.093
+    Swift-EAGLE: 13.685
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4789
+      C: 0.2247
+      E: -0.3227
+      k0: -0.0778
+      k1: 0.4208
+    SIMBA:
+      A: 0.2048
+      C: 0.2202
+      E: -0.4772
+      k0: -0.0702
+      k1: 0.4581
+    Astrid:
+      A: 0.0603
+      C: 0.2565
+      E: -0.6121
+      k0: -0.196
+      k1: 0.894
+    Swift-EAGLE:
+      A: 0.3819
+      C: 0.4845
+      E: -0.3254
+      k0: -0.15
+      k1: 0.4576
+  residuals: agentic_loop/harness/residuals/T44.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 138793.8
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 158471.3
+  logZ_box_per_box: 42.5312
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2057.4
+  ladder:
+  - R: []
+    logZ_box: 29938.0
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 138793.8
+    promoted: true
+    gain: 108855.8
+    threshold: 62487.7
+  - R:
+    - k1
+    - E
+    logZ_box: 158471.3
+    promoted: true
+    gain: 19677.5
+    threshold: 11568.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41412.7
+    SIMBA: 36720.2
+    Astrid: 39683.1
+    Swift-EAGLE: 40655.3
+  quadrature:
+    conv_max: 0.0026
+    tail_max: 0.9647
+    not_pd: 0
+    n_dense_grid: 1483
+  seconds: 246
+- trial: T45
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75*(f_b/0.1)**0.25/k1)**2/(1 + (k*(D/0.05)**0.75*(f_b/0.1)**0.25/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: T38 with the retained-gas knee wavenumber scaled weakly by the retained gas fraction, y = k*(D/0.05)**0.75*(f_b/0.1)**0.25/k1;
+    the opposite direction of D/f_b, which broke SIMBA in a stride-30 probe.
+  predicted_logZ_box: 159600
+  predicted_chi2_mean: 0.93
+  submission: agentic_loop/submissions/R15_B_yfb025.json
+  submitted: '2026-12-09 19:32:50'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149267.4
+  single_best_coefficient: k1
+  logZ_box_empty: 61416.1
+  chi2_per_suite:
+    IllustrisTNG: 0.443
+    SIMBA: 2.252
+    Astrid: 0.526
+    Swift-EAGLE: 0.489
+  chi2_mean: 0.928
+  chi2_std: 0.765
+  L_zero_shot: 65.533
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.752
+    SIMBA: 226.04
+    Astrid: 7.59
+    Swift-EAGLE: 15.749
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5173
+      C: 0.0917
+      E: -0.3122
+      k0: -0.15
+      k1: 0.2652
+    SIMBA:
+      A: 0.2538
+      C: 0.1654
+      E: -0.457
+      k0: -0.125
+      k1: 0.2565
+    Astrid:
+      A: 0.243
+      C: 0.3506
+      E: -0.5115
+      k0: -0.2
+      k1: 0.9214
+    Swift-EAGLE:
+      A: 0.5439
+      C: 0.5486
+      E: -0.2537
+      k0: -0.175
+      k1: 0.2604
+  residuals: agentic_loop/harness/residuals/T45.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149267.4
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159427.4
+  logZ_box_per_box: 42.7878
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1576.6
+  ladder:
+  - R: []
+    logZ_box: 61416.1
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149267.4
+    promoted: true
+    gain: 87851.4
+    threshold: 45719.4
+  - R:
+    - k1
+    - E
+    logZ_box: 159427.4
+    promoted: true
+    gain: 10160.0
+    threshold: 6211.7
+  logZ_box_per_fold:
+    IllustrisTNG: 41349.5
+    SIMBA: 37668.5
+    Astrid: 39890.0
+    Swift-EAGLE: 40519.5
+  quadrature:
+    conv_max: 0.2646
+    tail_max: 1.0
+    not_pd: 0
+    n_dense_grid: 1839
+  seconds: 246
+- trial: T46
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*(Omega_b_over_Omega_m + f_b)/2 - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T38 with the retained-gas plateau feature E*Obm -> E*(Obm + f_b)/2 (= Obm - D/2): boxes that lost more gas
+    get a slightly shallower k1-term plateau. Tests whether the plateau feature is at its optimum.'
+  predicted_logZ_box: 159550
+  predicted_chi2_mean: 0.87
+  submission: agentic_loop/submissions/R16_A_Eavg.json
+  submitted: '2026-12-09 19:59:08'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_box_single_best: 150974.1
+  single_best_coefficient: k1
+  logZ_box_empty: 58629.2
+  chi2_per_suite:
+    IllustrisTNG: 0.361
+    SIMBA: 2.208
+    Astrid: 0.513
+    Swift-EAGLE: 0.402
+  chi2_mean: 0.871
+  chi2_std: 0.774
+  L_zero_shot: 67.059
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.083
+    SIMBA: 233.551
+    Astrid: 7.48
+    Swift-EAGLE: 15.121
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5261
+      C: 0.2882
+      E: -0.3961
+      k0: -0.15
+      k1: 0.3098
+    SIMBA:
+      A: 0.2683
+      C: 0.469
+      E: -0.5718
+      k0: -0.125
+      k1: 0.2979
+    Astrid:
+      A: 0.2565
+      C: 0.654
+      E: -0.6489
+      k0: -0.2
+      k1: 0.9215
+    Swift-EAGLE:
+      A: 0.5476
+      C: 0.671
+      E: -0.3285
+      k0: -0.175
+      k1: 0.3092
+  residuals: agentic_loop/harness/residuals/T46.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150974.1
+    threshold: -999999850388.4
+    best_before: 149611.6
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159676.4
+  logZ_box_per_box: 42.8546
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1587.7
+  ladder:
+  - R: []
+    logZ_box: 58629.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150974.1
+    promoted: true
+    gain: 92344.8
+    threshold: 47550.5
+  - R:
+    - k1
+    - E
+    logZ_box: 159676.4
+    promoted: true
+    gain: 8702.3
+    threshold: 5506.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41425.3
+    SIMBA: 37717.2
+    Astrid: 39948.4
+    Swift-EAGLE: 40585.6
+  quadrature:
+    conv_max: 0.0039
+    tail_max: 0.5154
+    not_pd: 0
+    n_dense_grid: 1772
+  seconds: 231
+- trial: T47
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - G*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  - G
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T38 plus a fixed-wavenumber, deficit-scaled inner-halo deepening -G*D*(k/5)^4/(1+(k/5)^4): all held-out
+    suites are under-suppressed at k>=6, and a term fixed in k is learned by the population prior (fold mu G 0.73-0.90) without
+    moving the per-box k0/k1 knees.'
+  predicted_logZ_box: 160300
+  predicted_chi2_mean: 0.82
+  submission: agentic_loop/submissions/R16_C_highk_deepening.json
+  submitted: '2026-12-09 20:03:02'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 150261.4
+  single_best_coefficient: k1
+  logZ_box_empty: 89524.9
+  chi2_per_suite:
+    IllustrisTNG: 0.48
+    SIMBA: 1.746
+    Astrid: 0.543
+    Swift-EAGLE: 0.523
+  chi2_mean: 0.823
+  chi2_std: 0.534
+  L_zero_shot: 50.258
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.485
+    SIMBA: 170.91
+    Astrid: 7.5
+    Swift-EAGLE: 12.138
+  fold_mu:
+    IllustrisTNG:
+      A: 0.3862
+      C: 0.1798
+      E: -0.2264
+      G: 0.7269
+      k0: -0.191
+      k1: 0.0849
+    SIMBA:
+      A: 0.1107
+      C: 0.3564
+      E: -0.3011
+      G: 0.898
+      k0: -0.175
+      k1: 0.174
+    Astrid:
+      A: 0.0076
+      C: 0.4104
+      E: -0.3617
+      G: 0.8671
+      k0: -0.275
+      k1: 0.7375
+    Swift-EAGLE:
+      A: 0.397
+      C: 0.2521
+      E: -0.179
+      G: 0.8131
+      k0: -0.2161
+      k1: 0.0621
+  residuals: agentic_loop/harness/residuals/T47.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150261.4
+    threshold: -999999849025.9
+    best_before: 150974.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159902.5
+  logZ_box_per_box: 42.9153
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1729.6
+  ladder:
+  - R: []
+    logZ_box: 89524.9
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150261.4
+    promoted: true
+    gain: 60736.4
+    threshold: 33522.9
+  - R:
+    - k1
+    - E
+    logZ_box: 159902.5
+    promoted: true
+    gain: 9641.2
+    threshold: 6194.3
+  logZ_box_per_fold:
+    IllustrisTNG: 41571.4
+    SIMBA: 37542.9
+    Astrid: 40111.3
+    Swift-EAGLE: 40676.9
+  quadrature:
+    conv_max: 0.021
+    tail_max: 0.9294
+    not_pd: 0
+    n_dense_grid: 1630
+  seconds: 296
+- trial: T48
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + E*Omega_b_over_Omega_m*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3)) - C*D**3/Omega_b_over_Omega_m**2*((1.2*k*(D/0.05)**0.75/k1)**2/(1
+    + (1.2*k*(D/0.05)**0.75/k1)**6)**(1/3))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: T38 with the deficit piece -C*D**3/Obm**2 of the retained-gas term given its own knee at 1.2*y (plateau at slightly
+    larger scales than the E*Obm piece); stride-30 scan of the ratio peaks just above 1.
+  predicted_logZ_box: 159700
+  predicted_chi2_mean: 1.13
+  submission: agentic_loop/submissions/R16_B_Cknee12.json
+  submitted: '2026-12-09 20:08:38'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 134133.9
+  single_best_coefficient: k1
+  logZ_box_empty: 30378.1
+  chi2_per_suite:
+    IllustrisTNG: 0.469
+    SIMBA: 3.338
+    Astrid: 0.369
+    Swift-EAGLE: 0.353
+  chi2_mean: 1.132
+  chi2_std: 1.274
+  L_zero_shot: 82.501
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.41
+    SIMBA: 304.284
+    Astrid: 7.33
+    Swift-EAGLE: 10.979
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9802
+      C: 0.4794
+      E: -0.1367
+      k0: 0.0
+      k1: 0.383
+    SIMBA:
+      A: 0.7219
+      C: 0.683
+      E: -0.2743
+      k0: 0.025
+      k1: 0.3685
+    Astrid:
+      A: 0.7119
+      C: 0.8341
+      E: -0.3388
+      k0: -0.05
+      k1: 0.8057
+    Swift-EAGLE:
+      A: 0.5503
+      C: 0.6153
+      E: -0.2681
+      k0: -0.175
+      k1: 0.5254
+  residuals: agentic_loop/harness/residuals/T48.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 134133.9
+    threshold: -999999849025.9
+    best_before: 150974.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159691.5
+  logZ_box_per_box: 42.8587
+  marginalized:
+  - k1
+  - k0
+  sigma_fold: 2188.6
+  ladder:
+  - R: []
+    logZ_box: 30378.1
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 134133.9
+    promoted: true
+    gain: 103755.8
+    threshold: 64477.5
+  - R:
+    - k1
+    - k0
+    logZ_box: 159691.5
+    promoted: true
+    gain: 25557.7
+    threshold: 14507.0
+  logZ_box_per_fold:
+    IllustrisTNG: 41761.4
+    SIMBA: 36754.6
+    Astrid: 40404.2
+    Swift-EAGLE: 40771.4
+  quadrature:
+    conv_max: 0.003
+    tail_max: 0.9987
+    not_pd: 0
+    n_dense_grid: 1478
+  seconds: 234
+- trial: T49
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - G*(0.06*D)**0.5*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  - G
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T47 with the amplitude of the fixed-k (k/5)^4 inner-halo deepening made sub-linear in the deficit, G*(0.06*D)^0.5
+    instead of G*D: inner-halo redistribution saturates with ejection strength, so mid-D suites (TNG/Swift) get more and high-D
+    SIMBA less suppression at k>=6.'
+  predicted_logZ_box: 160100
+  predicted_chi2_mean: 0.8
+  submission: agentic_loop/submissions/R17_A_G_sqrtD.json
+  submitted: '2026-12-09 20:43:24'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149413.0
+  single_best_coefficient: k1
+  logZ_box_empty: 84048.2
+  chi2_per_suite:
+    IllustrisTNG: 0.485
+    SIMBA: 1.758
+    Astrid: 0.444
+    Swift-EAGLE: 0.519
+  chi2_mean: 0.801
+  chi2_std: 0.553
+  L_zero_shot: 53.228
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.75
+    SIMBA: 180.192
+    Astrid: 8.42
+    Swift-EAGLE: 12.55
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5075
+      C: 0.0211
+      E: -0.213
+      G: 0.9784
+      k0: -0.15
+      k1: -0.1015
+    SIMBA:
+      A: 0.1756
+      C: 0.4017
+      E: -0.2817
+      G: 1.1059
+      k0: -0.15
+      k1: 0.1927
+    Astrid:
+      A: 0.16
+      C: 0.3037
+      E: -0.3199
+      G: 1.1713
+      k0: -0.2251
+      k1: 0.4551
+    Swift-EAGLE:
+      A: 0.4544
+      C: 0.2483
+      E: -0.1491
+      G: 1.1501
+      k0: -0.2
+      k1: -0.1524
+  residuals: agentic_loop/harness/residuals/T49.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149413.0
+    threshold: -999999849025.9
+    best_before: 150974.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159725.2
+  logZ_box_per_box: 42.8677
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1788.7
+  ladder:
+  - R: []
+    logZ_box: 84048.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149413.0
+    promoted: true
+    gain: 65364.8
+    threshold: 35448.2
+  - R:
+    - k1
+    - E
+    logZ_box: 159725.2
+    promoted: true
+    gain: 10312.2
+    threshold: 6704.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41489.8
+    SIMBA: 37359.8
+    Astrid: 40289.4
+    Swift-EAGLE: 40586.2
+  quadrature:
+    conv_max: 0.6516
+    tail_max: 0.3994
+    not_pd: 0
+    n_dense_grid: 1561
+  seconds: 297
+- trial: T50
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.83*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T47 with the high-k deepening amplitude G fixed at its fold mean 0.83 (universal inner-halo deepening, fold
+    mu 0.73-0.90): same shape with 5 coefficients, less prior volume.'
+  predicted_logZ_box: 160100
+  predicted_chi2_mean: 0.72
+  submission: agentic_loop/submissions/R17_B_Gfixed.json
+  submitted: '2026-12-09 20:51:48'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 151484.4
+  single_best_coefficient: k1
+  logZ_box_empty: 84465.5
+  chi2_per_suite:
+    IllustrisTNG: 0.429
+    SIMBA: 1.579
+    Astrid: 0.382
+    Swift-EAGLE: 0.471
+  chi2_mean: 0.715
+  chi2_std: 0.5
+  L_zero_shot: 52.982
+  L_zero_shot_per_fold:
+    IllustrisTNG: 13.071
+    SIMBA: 176.098
+    Astrid: 8.572
+    Swift-EAGLE: 14.188
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4354
+      C: 0.0714
+      E: -0.2162
+      k0: -0.175
+      k1: -0.1169
+    SIMBA:
+      A: 0.1217
+      C: 0.3545
+      E: -0.3286
+      k0: -0.175
+      k1: 0.1951
+    Astrid:
+      A: 0.1036
+      C: 0.2687
+      E: -0.3656
+      k0: -0.25
+      k1: 0.4578
+    Swift-EAGLE:
+      A: 0.4592
+      C: 0.1898
+      E: -0.1875
+      k0: -0.2
+      k1: -0.1186
+  residuals: agentic_loop/harness/residuals/T50.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 151484.4
+    threshold: -999999849025.9
+    best_before: 150974.1
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160150.1
+  logZ_box_per_box: 42.9818
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1562.4
+  ladder:
+  - R: []
+    logZ_box: 84465.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 151484.4
+    promoted: true
+    gain: 67018.9
+    threshold: 34270.2
+  - R:
+    - k1
+    - E
+    logZ_box: 160150.1
+    promoted: true
+    gain: 8665.8
+    threshold: 5630.3
+  logZ_box_per_fold:
+    IllustrisTNG: 41409.1
+    SIMBA: 37795.3
+    Astrid: 40340.4
+    Swift-EAGLE: 40605.3
+  quadrature:
+    conv_max: 0.004
+    tail_max: 0.9389
+    not_pd: 0
+    n_dense_grid: 1721
+  seconds: 249
+- trial: T51
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - G*D*((k/4)**4/(1 + (k/4)**4))
+  lin:
+  - A
+  - C
+  - E
+  - G
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T47 with the fixed high-k deepening knee moved from k=5 to k=4 h/Mpc: earlier inner-halo deepening takes more
+    of the k~4-6 residual, giving a safer {k1,E} promotion (stride-60 gain/need 1.21); k/6 probe lost (-29, gain/need 0.98),
+    so k/5 vs k/4 settles the knee.'
+  predicted_logZ_box: 159500
+  predicted_chi2_mean: 0.8
+  submission: agentic_loop/submissions/R17_C_Gknee4.json
+  submitted: '2026-12-09 20:56:00'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 146475.6
+  single_best_coefficient: k1
+  logZ_box_empty: 90092.5
+  chi2_per_suite:
+    IllustrisTNG: 0.496
+    SIMBA: 1.726
+    Astrid: 0.464
+    Swift-EAGLE: 0.531
+  chi2_mean: 0.804
+  chi2_std: 0.533
+  L_zero_shot: 49.941
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.386
+    SIMBA: 167.964
+    Astrid: 8.418
+    Swift-EAGLE: 11.998
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4983
+      C: -0.0174
+      E: -0.1963
+      G: 0.6771
+      k0: -0.1505
+      k1: -0.1274
+    SIMBA:
+      A: 0.1743
+      C: 0.2474
+      E: -0.2795
+      G: 0.7721
+      k0: -0.1558
+      k1: 0.1639
+    Astrid:
+      A: 0.1578
+      C: 0.1474
+      E: -0.3213
+      G: 0.7949
+      k0: -0.2344
+      k1: 0.4466
+    Swift-EAGLE:
+      A: 0.472
+      C: 0.1322
+      E: -0.1582
+      G: 0.7309
+      k0: -0.2
+      k1: -0.1455
+  residuals: agentic_loop/harness/residuals/T51.md
+  n_coeff: 6
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 146475.6
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159227.5
+  logZ_box_per_box: 42.7342
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1879.8
+  ladder:
+  - R: []
+    logZ_box: 90092.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 146475.6
+    promoted: true
+    gain: 56383.1
+    threshold: 32712.8
+  - R:
+    - k1
+    - E
+    logZ_box: 159227.5
+    promoted: true
+    gain: 12751.9
+    threshold: 7995.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41408.6
+    SIMBA: 37093.0
+    Astrid: 40201.7
+    Swift-EAGLE: 40524.3
+  quadrature:
+    conv_max: 0.0207
+    tail_max: 0.7573
+    not_pd: 0
+    n_dense_grid: 1469
+  seconds: 288
+- trial: T52
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.7*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T50 with the fixed high-k deepening amplitude retuned 0.83 -> 0.7: 0.83 was the free-G fold mean of T47; with
+    G fixed and A, C re-fit, a slightly weaker fixed deepening lets per-box E/k1 absorb more of the k>=6 suppression.'
+  predicted_logZ_box: 159950
+  predicted_chi2_mean: 0.73
+  submission: agentic_loop/submissions/R18_A_G07.json
+  submitted: '2026-12-09 21:34:28'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149603.4
+  single_best_coefficient: k1
+  logZ_box_empty: 78505.2
+  chi2_per_suite:
+    IllustrisTNG: 0.442
+    SIMBA: 1.596
+    Astrid: 0.372
+    Swift-EAGLE: 0.488
+  chi2_mean: 0.725
+  chi2_std: 0.505
+  L_zero_shot: 56.228
+  L_zero_shot_per_fold:
+    IllustrisTNG: 12.605
+    SIMBA: 189.02
+    Astrid: 8.23
+    Swift-EAGLE: 15.058
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5092
+      C: -0.0513
+      E: -0.2325
+      k0: -0.15
+      k1: -0.0976
+    SIMBA:
+      A: 0.1887
+      C: 0.2418
+      E: -0.3525
+      k0: -0.15
+      k1: 0.2244
+    Astrid:
+      A: 0.1789
+      C: 0.1415
+      E: -0.3907
+      k0: -0.225
+      k1: 0.4816
+    Swift-EAGLE:
+      A: 0.4711
+      C: 0.1849
+      E: -0.1957
+      k0: -0.2
+      k1: -0.1163
+  residuals: agentic_loop/harness/residuals/T52.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149603.4
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160247.1
+  logZ_box_per_box: 43.0078
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1495.5
+  ladder:
+  - R: []
+    logZ_box: 78505.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149603.4
+    promoted: true
+    gain: 71098.2
+    threshold: 37235.9
+  - R:
+    - k1
+    - E
+    logZ_box: 160247.1
+    promoted: true
+    gain: 10643.6
+    threshold: 6553.3
+  logZ_box_per_fold:
+    IllustrisTNG: 41431.8
+    SIMBA: 37931.9
+    Astrid: 40379.9
+    Swift-EAGLE: 40503.5
+  quadrature:
+    conv_max: 0.0249
+    tail_max: 0.5085
+    not_pd: 0
+    n_dense_grid: 1746
+  seconds: 257
+- trial: T53
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A*0.6*(Omega_b_over_Omega_m/f_b) + 1.15*(k*(D/f_b)**0.5/k0)/(1
+    + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.83*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T50 with the constant ejection amplitude scaled by the inverse retained baryon fraction (A -> A*0.6*Obm/f_b):
+    boxes that lost more gas get deeper large-scale ejection suppression; aims at a safer {k1,E} promotion.'
+  predicted_logZ_box: 159500
+  predicted_chi2_mean: 0.84
+  submission: agentic_loop/submissions/R18_C_A_invretained.json
+  submitted: '2026-12-09 21:38:47'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 143785.1
+  single_best_coefficient: k1
+  logZ_box_empty: 67479.7
+  chi2_per_suite:
+    IllustrisTNG: 0.437
+    SIMBA: 2.058
+    Astrid: 0.384
+    Swift-EAGLE: 0.498
+  chi2_mean: 0.844
+  chi2_std: 0.702
+  L_zero_shot: 62.273
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.565
+    SIMBA: 220.266
+    Astrid: 7.413
+    Swift-EAGLE: 11.85
+  fold_mu:
+    IllustrisTNG:
+      A: 0.163
+      C: -0.0929
+      E: -0.2448
+      k0: -0.1494
+      k1: 0.0657
+    SIMBA:
+      A: -0.0161
+      C: 0.3615
+      E: -0.3153
+      k0: -0.1567
+      k1: 0.3192
+    Astrid:
+      A: 0.0146
+      C: 0.142
+      E: -0.3991
+      k0: -0.2356
+      k1: 0.5279
+    Swift-EAGLE:
+      A: 0.1328
+      C: 0.0532
+      E: -0.2286
+      k0: -0.2
+      k1: 0.0649
+  residuals: agentic_loop/harness/residuals/T53.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 143785.1
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159555.9
+  logZ_box_per_box: 42.8223
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 2256.0
+  ladder:
+  - R: []
+    logZ_box: 67479.7
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 143785.1
+    promoted: true
+    gain: 76305.4
+    threshold: 44951.0
+  - R:
+    - k1
+    - E
+    logZ_box: 159555.9
+    promoted: true
+    gain: 15770.8
+    threshold: 9941.1
+  logZ_box_per_fold:
+    IllustrisTNG: 41719.7
+    SIMBA: 36607.2
+    Astrid: 40396.4
+    Swift-EAGLE: 40832.6
+  quadrature:
+    conv_max: 0.0013
+    tail_max: 0.3802
+    not_pd: 0
+    n_dense_grid: 1327
+  seconds: 245
+- trial: T54
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.83*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.1
+      hi: 10
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T50 unchanged in expression, with the k1 prior range narrowed from [0.05,30] to [0.1,10] (log): k1 fold
+    means and per-box values lie well inside, so the same 41 nl nodes give a finer k1 grid and less unused prior volume for
+    the per-box k1 step.'
+  predicted_logZ_box: 159700
+  predicted_chi2_mean: 0.74
+  submission: agentic_loop/submissions/R18_B_k1narrow.json
+  submitted: '2026-12-09 21:42:56'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 148213.9
+  single_best_coefficient: k1
+  logZ_box_empty: 76472.5
+  chi2_per_suite:
+    IllustrisTNG: 0.421
+    SIMBA: 1.69
+    Astrid: 0.379
+    Swift-EAGLE: 0.47
+  chi2_mean: 0.74
+  chi2_std: 0.55
+  L_zero_shot: 57.36
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.409
+    SIMBA: 197.491
+    Astrid: 8.429
+    Swift-EAGLE: 13.112
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4874
+      C: 0.0378
+      E: -0.209
+      k0: -0.1498
+      k1: -0.054
+    SIMBA:
+      A: 0.164
+      C: 0.3238
+      E: -0.3197
+      k0: -0.1532
+      k1: 0.2577
+    Astrid:
+      A: 0.1413
+      C: 0.2383
+      E: -0.3578
+      k0: -0.2306
+      k1: 0.4511
+    Swift-EAGLE:
+      A: 0.4557
+      C: 0.1881
+      E: -0.1832
+      k0: -0.2
+      k1: -0.0734
+  residuals: agentic_loop/harness/residuals/T54.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 148213.9
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160158.8
+  logZ_box_per_box: 42.9841
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1698.0
+  ladder:
+  - R: []
+    logZ_box: 76472.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 148213.9
+    promoted: true
+    gain: 71741.4
+    threshold: 39482.6
+  - R:
+    - k1
+    - E
+    logZ_box: 160158.8
+    promoted: true
+    gain: 11944.9
+    threshold: 7447.2
+  logZ_box_per_fold:
+    IllustrisTNG: 41553.2
+    SIMBA: 37608.2
+    Astrid: 40385.6
+    Swift-EAGLE: 40611.8
+  quadrature:
+    conv_max: 0.0051
+    tail_max: 0.4676
+    not_pd: 0
+    n_dense_grid: 1538
+  seconds: 242
+- trial: T55
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.7*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.1
+      hi: 10
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Combination: parent T52 (fixed G 0.7) plus improving sibling T54''s change (k1 prior range narrowed to [0.1,10]
+    log); expression unchanged, finer k1 grid with no unused prior volume at the extremes.'
+  predicted_logZ_box: 160250
+  predicted_chi2_mean: 0.74
+  submission: agentic_loop/submissions/R19_A_combo_k1narrow.json
+  submitted: '2026-12-09 22:19:09'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149274.7
+  single_best_coefficient: k1
+  logZ_box_empty: 77970.2
+  chi2_per_suite:
+    IllustrisTNG: 0.443
+    SIMBA: 1.638
+    Astrid: 0.384
+    Swift-EAGLE: 0.488
+  chi2_mean: 0.738
+  chi2_std: 0.521
+  L_zero_shot: 56.534
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.172
+    SIMBA: 192.253
+    Astrid: 8.932
+    Swift-EAGLE: 13.782
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4858
+      C: 0.0048
+      E: -0.2211
+      k0: -0.1555
+      k1: -0.0519
+    SIMBA:
+      A: 0.1357
+      C: 0.2967
+      E: -0.3437
+      k0: -0.1691
+      k1: 0.2578
+    Astrid:
+      A: 0.1099
+      C: 0.2094
+      E: -0.3854
+      k0: -0.2526
+      k1: 0.4533
+    Swift-EAGLE:
+      A: 0.4675
+      C: 0.1765
+      E: -0.191
+      k0: -0.2
+      k1: -0.0703
+  residuals: agentic_loop/harness/residuals/T55.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149274.7
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160141.4
+  logZ_box_per_box: 42.9795
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1495.4
+  ladder:
+  - R: []
+    logZ_box: 77970.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149274.7
+    promoted: true
+    gain: 71304.5
+    threshold: 38129.7
+  - R:
+    - k1
+    - E
+    logZ_box: 160141.4
+    promoted: true
+    gain: 10866.8
+    threshold: 6674.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41425.7
+    SIMBA: 37916.8
+    Astrid: 40293.6
+    Swift-EAGLE: 40505.2
+  quadrature:
+    conv_max: 0.0144
+    tail_max: 0.8847
+    not_pd: 0
+    n_dense_grid: 1592
+  seconds: 252
+- trial: T56
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T52 with the fixed high-k deepening constant lowered 0.7 -> 0.55: the fixed-G optimum lies at or below
+    0.7, and a weaker fixed deepening hands more of the k>=6 suppression to the per-box E/k1 step.'
+  predicted_logZ_box: 160150
+  predicted_chi2_mean: 0.72
+  submission: agentic_loop/submissions/R19_B_G055.json
+  submitted: '2026-12-09 22:23:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 150313.5
+  single_best_coefficient: k1
+  logZ_box_empty: 79882.5
+  chi2_per_suite:
+    IllustrisTNG: 0.372
+    SIMBA: 1.57
+    Astrid: 0.508
+    Swift-EAGLE: 0.434
+  chi2_mean: 0.721
+  chi2_std: 0.492
+  L_zero_shot: 55.502
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.192
+    SIMBA: 190.317
+    Astrid: 7.392
+    Swift-EAGLE: 14.106
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4178
+      C: 0.1016
+      E: -0.2673
+      k0: -0.175
+      k1: 0.2131
+    SIMBA:
+      A: 0.1908
+      C: 0.2175
+      E: -0.3736
+      k0: -0.15
+      k1: 0.2258
+    Astrid:
+      A: 0.0867
+      C: 0.2713
+      E: -0.4354
+      k0: -0.25
+      k1: 0.7828
+    Swift-EAGLE:
+      A: 0.3816
+      C: 0.3377
+      E: -0.2285
+      k0: -0.225
+      k1: 0.1887
+  residuals: agentic_loop/harness/residuals/T56.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150313.5
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160525.7
+  logZ_box_per_box: 43.0826
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1538.2
+  ladder:
+  - R: []
+    logZ_box: 79882.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150313.5
+    promoted: true
+    gain: 70431.0
+    threshold: 37864.6
+  - R:
+    - k1
+    - E
+    logZ_box: 160525.7
+    promoted: true
+    gain: 10212.2
+    threshold: 6300.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41723.8
+    SIMBA: 38090.3
+    Astrid: 39971.5
+    Swift-EAGLE: 40740.2
+  quadrature:
+    conv_max: 0.005
+    tail_max: 0.4999
+    not_pd: 0
+    n_dense_grid: 1694
+  seconds: 252
+- trial: T57
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.7*D*((k*(D/0.05)**0.2/5)**4/(1 + (k*(D/0.05)**0.2/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T52 with the knee of the fixed high-k deepening scaled weakly with the halo baryon deficit, k/5 -> k*(D/0.05)**0.2/5:
+    stronger-feedback boxes reach the inner-halo deepening at larger scales, as the ejection and k1 terms already do; helps
+    SIMBA and widens the {k1,E} promotion margin.'
+  predicted_logZ_box: 160150
+  predicted_chi2_mean: 0.71
+  submission: agentic_loop/submissions/R19_C_Gknee_D02.json
+  submitted: '2026-12-09 22:27:41'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 146871.5
+  single_best_coefficient: k1
+  logZ_box_empty: 86297.3
+  chi2_per_suite:
+    IllustrisTNG: 0.425
+    SIMBA: 1.532
+    Astrid: 0.398
+    Swift-EAGLE: 0.463
+  chi2_mean: 0.705
+  chi2_std: 0.478
+  L_zero_shot: 52.003
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.225
+    SIMBA: 175.085
+    Astrid: 8.476
+    Swift-EAGLE: 13.225
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4935
+      C: -0.0275
+      E: -0.2039
+      k0: -0.15
+      k1: -0.1083
+    SIMBA:
+      A: 0.1743
+      C: 0.2046
+      E: -0.3098
+      k0: -0.1501
+      k1: 0.1852
+    Astrid:
+      A: 0.1661
+      C: 0.1024
+      E: -0.3481
+      k0: -0.2251
+      k1: 0.4393
+    Swift-EAGLE:
+      A: 0.4622
+      C: 0.1175
+      E: -0.1808
+      k0: -0.2
+      k1: -0.1296
+  residuals: agentic_loop/harness/residuals/T57.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 146871.5
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 159765.8
+  logZ_box_per_box: 42.8786
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1779.8
+  ladder:
+  - R: []
+    logZ_box: 86297.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 146871.5
+    promoted: true
+    gain: 60574.2
+    threshold: 34263.4
+  - R:
+    - k1
+    - E
+    logZ_box: 159765.8
+    promoted: true
+    gain: 12894.3
+    threshold: 7957.5
+  logZ_box_per_fold:
+    IllustrisTNG: 41509.0
+    SIMBA: 37388.5
+    Astrid: 40288.8
+    Swift-EAGLE: 40579.5
+  quadrature:
+    conv_max: 0.0092
+    tail_max: 0.8101
+    not_pd: 0
+    n_dense_grid: 1567
+  seconds: 262
+- trial: T58
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.47*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T56 with the fixed high-k deepening constant lowered 0.55 -> 0.47: the fixed-G optimum lies below 0.55 but
+    above ~0.45 (SIMBA mode switch at 0.4); per-box E/k1 absorb slightly more of the k>=6 suppression.'
+  predicted_logZ_box: 160500
+  predicted_chi2_mean: 0.72
+  submission: agentic_loop/submissions/R20_A_G047.json
+  submitted: '2026-12-09 22:57:28'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 150404.2
+  single_best_coefficient: k1
+  logZ_box_empty: 79110.2
+  chi2_per_suite:
+    IllustrisTNG: 0.361
+    SIMBA: 1.564
+    Astrid: 0.516
+    Swift-EAGLE: 0.429
+  chi2_mean: 0.718
+  chi2_std: 0.492
+  L_zero_shot: 55.918
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.495
+    SIMBA: 191.142
+    Astrid: 7.52
+    Swift-EAGLE: 14.513
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4196
+      C: 0.0899
+      E: -0.282
+      k0: -0.175
+      k1: 0.2361
+    SIMBA:
+      A: 0.192
+      C: 0.2046
+      E: -0.3848
+      k0: -0.15
+      k1: 0.2265
+    Astrid:
+      A: 0.0889
+      C: 0.265
+      E: -0.4547
+      k0: -0.25
+      k1: 0.8057
+    Swift-EAGLE:
+      A: 0.3848
+      C: 0.3425
+      E: -0.2414
+      k0: -0.225
+      k1: 0.2114
+  residuals: agentic_loop/harness/residuals/T58.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150404.2
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160471.8
+  logZ_box_per_box: 43.0681
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1501.4
+  ladder:
+  - R: []
+    logZ_box: 79110.2
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150404.2
+    promoted: true
+    gain: 71294.0
+    threshold: 37989.5
+  - R:
+    - k1
+    - E
+    logZ_box: 160471.8
+    promoted: true
+    gain: 10067.7
+    threshold: 6149.1
+  logZ_box_per_fold:
+    IllustrisTNG: 41694.7
+    SIMBA: 38145.3
+    Astrid: 39924.4
+    Swift-EAGLE: 40707.4
+  quadrature:
+    conv_max: 0.0061
+    tail_max: 0.486
+    not_pd: 0
+    n_dense_grid: 1696
+  seconds: 254
+- trial: T59
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**6/(1 + (k/5)**6))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T56 with the fixed high-k deepening onset sharpened x^4/(1+x^4) -> x^6/(1+x^6) (same knee k=5, constant
+    0.55): the deepening stays out of k<4, where the per-box k1/E step acts alone, and switches on abruptly at k~6-10.'
+  predicted_logZ_box: 160350
+  predicted_chi2_mean: 0.73
+  submission: agentic_loop/submissions/R20_B_Gsharp6.json
+  submitted: '2026-12-09 23:01:45'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 151419.5
+  single_best_coefficient: k1
+  logZ_box_empty: 75993.4
+  chi2_per_suite:
+    IllustrisTNG: 0.353
+    SIMBA: 1.631
+    Astrid: 0.508
+    Swift-EAGLE: 0.423
+  chi2_mean: 0.729
+  chi2_std: 0.524
+  L_zero_shot: 57.619
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.188
+    SIMBA: 198.599
+    Astrid: 7.411
+    Swift-EAGLE: 14.277
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4218
+      C: 0.1592
+      E: -0.2665
+      k0: -0.175
+      k1: 0.224
+    SIMBA:
+      A: 0.1853
+      C: 0.3275
+      E: -0.3721
+      k0: -0.15
+      k1: 0.2391
+    Astrid:
+      A: 0.0853
+      C: 0.3862
+      E: -0.4339
+      k0: -0.25
+      k1: 0.7826
+    Swift-EAGLE:
+      A: 0.3841
+      C: 0.3948
+      E: -0.2296
+      k0: -0.225
+      k1: 0.204
+  residuals: agentic_loop/harness/residuals/T59.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 151419.5
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160455.8
+  logZ_box_per_box: 43.0638
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1595.1
+  ladder:
+  - R: []
+    logZ_box: 75993.4
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 151419.5
+    promoted: true
+    gain: 75426.1
+    threshold: 39750.9
+  - R:
+    - k1
+    - E
+    logZ_box: 160455.8
+    promoted: true
+    gain: 9036.2
+    threshold: 5778.9
+  logZ_box_per_fold:
+    IllustrisTNG: 41742.8
+    SIMBA: 37985.5
+    Astrid: 39960.7
+    Swift-EAGLE: 40766.7
+  quadrature:
+    conv_max: 0.0044
+    tail_max: 0.3071
+    not_pd: 0
+    n_dense_grid: 1682
+  seconds: 250
+- trial: T60
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) +
+    (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Parent T56 with the ejection-term tilt constant retuned 1.15 -> 1.0 (unit, parameter-free tilt x/(1+x)): the
+    1.15 was set before the fixed G deepening existed, and with G at 0.55 the ejection amplitude fell, so a unit tilt may
+    fit the current base as well or better.'
+  predicted_logZ_box: 160550
+  predicted_chi2_mean: 0.73
+  submission: agentic_loop/submissions/R20_C_tilt1.json
+  submitted: '2026-12-09 23:06:01'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 149935.7
+  single_best_coefficient: k1
+  logZ_box_empty: 76171.4
+  chi2_per_suite:
+    IllustrisTNG: 0.335
+    SIMBA: 1.641
+    Astrid: 0.524
+    Swift-EAGLE: 0.411
+  chi2_mean: 0.728
+  chi2_std: 0.531
+  L_zero_shot: 57.523
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.07
+    SIMBA: 198.354
+    Astrid: 7.639
+    Swift-EAGLE: 14.03
+  fold_mu:
+    IllustrisTNG:
+      A: 0.5084
+      C: 0.1019
+      E: -0.2778
+      k0: -0.1749
+      k1: 0.262
+    SIMBA:
+      A: 0.2837
+      C: 0.207
+      E: -0.382
+      k0: -0.15
+      k1: 0.2704
+    Astrid:
+      A: 0.1807
+      C: 0.2686
+      E: -0.4498
+      k0: -0.2503
+      k1: 0.7844
+    Swift-EAGLE:
+      A: 0.4738
+      C: 0.3308
+      E: -0.2392
+      k0: -0.2249
+      k1: 0.2373
+  residuals: agentic_loop/harness/residuals/T60.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 149935.7
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160450.7
+  logZ_box_per_box: 43.0624
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1567.4
+  ladder:
+  - R: []
+    logZ_box: 76171.4
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 149935.7
+    promoted: true
+    gain: 73764.4
+    threshold: 39703.8
+  - R:
+    - k1
+    - E
+    logZ_box: 160450.7
+    promoted: true
+    gain: 10514.9
+    threshold: 6460.1
+  logZ_box_per_fold:
+    IllustrisTNG: 41760.8
+    SIMBA: 38071.0
+    Astrid: 39857.6
+    Swift-EAGLE: 40761.3
+  quadrature:
+    conv_max: 0.0038
+    tail_max: 0.4171
+    not_pd: 0
+    n_dense_grid: 1574
+  seconds: 243
+- trial: T61
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m*(sigma_8/0.8)**0.5 - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  - sigma_8
+  hypothesis: 'T56 with the k1-term retained-gas plateau E*Obm weighted by (sigma_8/0.8)^0.5: higher-sigma_8 boxes have earlier-forming,
+    more concentrated halos, so the retained-gas suppression plateau scales weakly with clustering amplitude.'
+  predicted_logZ_box: 160700
+  predicted_chi2_mean: 0.745
+  submission: agentic_loop/submissions/R21_C_Es8.json
+  submitted: '2026-12-09 23:43:26'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 150165.9
+  single_best_coefficient: k1
+  logZ_box_empty: 77891.3
+  chi2_per_suite:
+    IllustrisTNG: 0.431
+    SIMBA: 1.591
+    Astrid: 0.497
+    Swift-EAGLE: 0.467
+  chi2_mean: 0.746
+  chi2_std: 0.488
+  L_zero_shot: 56.586
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.288
+    SIMBA: 194.614
+    Astrid: 7.557
+    Swift-EAGLE: 13.886
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4508
+      C: 0.0932
+      E: -0.2504
+      k0: -0.1577
+      k1: 0.1256
+    SIMBA:
+      A: 0.1907
+      C: 0.2315
+      E: -0.3673
+      k0: -0.15
+      k1: 0.2419
+    Astrid:
+      A: 0.0817
+      C: 0.3109
+      E: -0.4233
+      k0: -0.2531
+      k1: 0.8025
+    Swift-EAGLE:
+      A: 0.4012
+      C: 0.3554
+      E: -0.2128
+      k0: -0.2149
+      k1: 0.1447
+  residuals: agentic_loop/harness/residuals/T61.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150165.9
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160415.6
+  logZ_box_per_box: 43.053
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1514.0
+  ladder:
+  - R: []
+    logZ_box: 77891.3
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150165.9
+    promoted: true
+    gain: 72274.5
+    threshold: 38845.0
+  - R:
+    - k1
+    - E
+    logZ_box: 160415.6
+    promoted: true
+    gain: 10249.8
+    threshold: 6232.4
+  logZ_box_per_fold:
+    IllustrisTNG: 41639.3
+    SIMBA: 38069.2
+    Astrid: 39997.1
+    Swift-EAGLE: 40710.1
+  quadrature:
+    conv_max: 0.0053
+    tail_max: 0.4508
+    not_pd: 0
+    n_dense_grid: 1749
+  seconds: 256
+- trial: T62
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.72*D*(f_b/Omega_b_over_Omega_m)**0.5*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T56 with the fixed G deepening weighted by sqrt(retained fraction): -0.72*D*(f_b/Obm)^0.5 instead of -0.55*D,
+    so near-total ejection (SIMBA) gives less inner-halo deepening and TNG/Swift-like boxes keep ~0.55*D.'
+  predicted_logZ_box: 160550
+  predicted_chi2_mean: 0.713
+  submission: agentic_loop/submissions/R21_A_Gret05.json
+  submitted: '2026-12-09 23:47:46'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 151315.0
+  single_best_coefficient: k1
+  logZ_box_empty: 79057.5
+  chi2_per_suite:
+    IllustrisTNG: 0.354
+    SIMBA: 1.556
+    Astrid: 0.519
+    Swift-EAGLE: 0.423
+  chi2_mean: 0.713
+  chi2_std: 0.49
+  L_zero_shot: 55.949
+  L_zero_shot_per_fold:
+    IllustrisTNG: 10.139
+    SIMBA: 191.729
+    Astrid: 7.588
+    Swift-EAGLE: 14.341
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4202
+      C: 0.1805
+      E: -0.2636
+      k0: -0.175
+      k1: 0.2311
+    SIMBA:
+      A: 0.1928
+      C: 0.3042
+      E: -0.3652
+      k0: -0.15
+      k1: 0.2241
+    Astrid:
+      A: 0.0879
+      C: 0.409
+      E: -0.4265
+      k0: -0.25
+      k1: 0.8057
+    Swift-EAGLE:
+      A: 0.3845
+      C: 0.4424
+      E: -0.2238
+      k0: -0.225
+      k1: 0.2085
+  residuals: agentic_loop/harness/residuals/T62.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 151315.0
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160576.0
+  logZ_box_per_box: 43.0961
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1506.7
+  ladder:
+  - R: []
+    logZ_box: 79057.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 151315.0
+    promoted: true
+    gain: 72257.6
+    threshold: 38160.2
+  - R:
+    - k1
+    - E
+    logZ_box: 160576.0
+    promoted: true
+    gain: 9261.0
+    threshold: 5743.0
+  logZ_box_per_fold:
+    IllustrisTNG: 41738.9
+    SIMBA: 38186.6
+    Astrid: 39895.6
+    Swift-EAGLE: 40754.9
+  quadrature:
+    conv_max: 0.0044
+    tail_max: 0.4809
+    not_pd: 0
+    n_dense_grid: 1687
+  seconds: 259
+- trial: T63
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.02
+      hi: 2
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T56 with the k0 prior range narrowed from [0.01,10] to [0.02,2]: k0 fold means and per-box values lie well
+    inside, so the finer Stage-1 grid and smaller unused prior volume may tighten the population and slightly lift the {k1,E}
+    pair (stride-30 +4, a tie).'
+  predicted_logZ_box: 160550
+  predicted_chi2_mean: 0.73
+  submission: agentic_loop/submissions/R21_B_k0range.json
+  submitted: '2026-12-09 23:52:35'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 150271.3
+  single_best_coefficient: k1
+  logZ_box_empty: 80970.5
+  chi2_per_suite:
+    IllustrisTNG: 0.361
+    SIMBA: 1.628
+    Astrid: 0.506
+    Swift-EAGLE: 0.43
+  chi2_mean: 0.731
+  chi2_std: 0.52
+  L_zero_shot: 54.925
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.395
+    SIMBA: 190.79
+    Astrid: 7.238
+    Swift-EAGLE: 12.276
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4701
+      C: 0.1143
+      E: -0.2455
+      k0: -0.1657
+      k1: 0.2414
+    SIMBA:
+      A: 0.1937
+      C: 0.2152
+      E: -0.3734
+      k0: -0.149
+      k1: 0.2265
+    Astrid:
+      A: 0.1553
+      C: 0.2855
+      E: -0.4079
+      k0: -0.2324
+      k1: 0.8056
+    Swift-EAGLE:
+      A: 0.4698
+      C: 0.3559
+      E: -0.1961
+      k0: -0.1991
+      k1: 0.2162
+  residuals: agentic_loop/harness/residuals/T63.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 150271.3
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160717.1
+  logZ_box_per_box: 43.1339
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1560.1
+  ladder:
+  - R: []
+    logZ_box: 80970.5
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 150271.3
+    promoted: true
+    gain: 69300.8
+    threshold: 38183.1
+  - R:
+    - k1
+    - E
+    logZ_box: 160717.1
+    promoted: true
+    gain: 10445.7
+    threshold: 6388.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41763.5
+    SIMBA: 38085.2
+    Astrid: 40062.0
+    Swift-EAGLE: 40806.4
+  quadrature:
+    conv_max: 0.0059
+    tail_max: 0.5038
+    not_pd: 0
+    n_dense_grid: 1634
+  seconds: 246
+- trial: T64
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.72*D*(f_b/Omega_b_over_Omega_m)**0.5*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.02
+      hi: 2
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'Combination: T63 (k0 prior [0.02,2]) plus T62''s sqrt(retained-fraction) weight on the fixed high-k G deepening.
+    The changes touch different parts (k0 range vs G amplitude feature) and stacked in stride-30 probes.'
+  predicted_logZ_box: 160770
+  predicted_chi2_mean: 0.725
+  submission: agentic_loop/submissions/R22_A_combo_k0_Gret.json
+  submitted: '2026-12-10 00:13:56'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 151278.0
+  single_best_coefficient: k1
+  logZ_box_empty: 80191.8
+  chi2_per_suite:
+    IllustrisTNG: 0.343
+    SIMBA: 1.628
+    Astrid: 0.514
+    Swift-EAGLE: 0.416
+  chi2_mean: 0.725
+  chi2_std: 0.525
+  L_zero_shot: 55.347
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.341
+    SIMBA: 192.112
+    Astrid: 7.417
+    Swift-EAGLE: 12.52
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4727
+      C: 0.2068
+      E: -0.2393
+      k0: -0.1656
+      k1: 0.2591
+    SIMBA:
+      A: 0.1958
+      C: 0.3023
+      E: -0.365
+      k0: -0.149
+      k1: 0.2245
+    Astrid:
+      A: 0.157
+      C: 0.4393
+      E: -0.3963
+      k0: -0.2323
+      k1: 0.8288
+    Swift-EAGLE:
+      A: 0.473
+      C: 0.475
+      E: -0.189
+      k0: -0.199
+      k1: 0.2347
+  residuals: agentic_loop/harness/residuals/T64.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 151278.0
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160757.4
+  logZ_box_per_box: 43.1448
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1529.5
+  ladder:
+  - R: []
+    logZ_box: 80191.8
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 151278.0
+    promoted: true
+    gain: 71086.2
+    threshold: 38458.9
+  - R:
+    - k1
+    - E
+    logZ_box: 160757.4
+    promoted: true
+    gain: 9479.4
+    threshold: 5812.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41774.8
+    SIMBA: 38172.2
+    Astrid: 39991.2
+    Swift-EAGLE: 40819.1
+  quadrature:
+    conv_max: 0.0186
+    tail_max: 0.4842
+    not_pd: 0
+    n_dense_grid: 1617
+  seconds: 259
+- trial: T65
+  expr: -D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0)))
+    + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))
+    - 0.55*D*((k/5)**4/(1 + (k/5)**4))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.02
+      hi: 2
+      spacing: log
+    k1:
+      lo: 0.03
+      hi: 20
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: 'T63 with the k1 (retained-gas knee) prior widened on the low side and trimmed on the high side, [0.05,30] ->
+    [0.03,20]: SIMBA boxes with near-total ejection can reach a knee below 0.05 (stride-30 SIMBA chi2 1.63 -> 1.54), the unused
+    20-30 tail is dropped, expression and k0 range unchanged.'
+  predicted_logZ_box: 160850
+  predicted_chi2_mean: 0.72
+  submission: agentic_loop/submissions/R22_B_k1range.json
+  submitted: '2026-12-10 00:18:17'
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_box_single_best: 151097.7
+  single_best_coefficient: k1
+  logZ_box_empty: 85427.6
+  chi2_per_suite:
+    IllustrisTNG: 0.389
+    SIMBA: 1.537
+    Astrid: 0.51
+    Swift-EAGLE: 0.437
+  chi2_mean: 0.718
+  chi2_std: 0.475
+  L_zero_shot: 52.494
+  L_zero_shot_per_fold:
+    IllustrisTNG: 9.59
+    SIMBA: 180.52
+    Astrid: 7.252
+    Swift-EAGLE: 12.614
+  fold_mu:
+    IllustrisTNG:
+      A: 0.4591
+      C: 0.1542
+      E: -0.2341
+      k0: -0.1661
+      k1: 0.1948
+    SIMBA:
+      A: 0.1856
+      C: 0.2516
+      E: -0.3637
+      k0: -0.149
+      k1: 0.1778
+    Astrid:
+      A: 0.1459
+      C: 0.3182
+      E: -0.4
+      k0: -0.2329
+      k1: 0.806
+    Swift-EAGLE:
+      A: 0.4713
+      C: 0.3516
+      E: -0.2014
+      k0: -0.1994
+      k1: 0.1945
+  residuals: agentic_loop/harness/residuals/T65.md
+  n_coeff: 5
+  nl_nodes: 41
+  n_boxes: 3726
+  empty_set_check: true
+  cheap_gate:
+    quantity: logZ_box_single_best
+    value: 151097.7
+    threshold: -999999848515.6
+    best_before: 151484.4
+    gate_margin: 1000000000000.0
+    passed: true
+  status: presentable
+  logZ_box: 160568.1
+  logZ_box_per_box: 43.094
+  marginalized:
+  - k1
+  - E
+  sigma_fold: 1571.5
+  ladder:
+  - R: []
+    logZ_box: 85427.6
+    promoted: true
+  - R:
+    - k1
+    logZ_box: 151097.7
+    promoted: true
+    gain: 65670.1
+    threshold: 35785.1
+  - R:
+    - k1
+    - E
+    logZ_box: 160568.1
+    promoted: true
+    gain: 9470.4
+    threshold: 5821.8
+  logZ_box_per_fold:
+    IllustrisTNG: 41703.7
+    SIMBA: 38013.2
+    Astrid: 40053.3
+    Swift-EAGLE: 40798.0
+  quadrature:
+    conv_max: 0.5987
+    tail_max: 0.9865
+    not_pd: 0
+    n_dense_grid: 1739
+  seconds: 257

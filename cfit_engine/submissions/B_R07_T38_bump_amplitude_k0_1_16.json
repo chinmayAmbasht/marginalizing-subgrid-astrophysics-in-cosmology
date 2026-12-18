@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "Round 7 lane B on parent T38: tie the B-bump amplitude to the fitted outer displacement scale, B -> B k0^(1/16), the same kind of tie T17/T18 gave the A term (A k0^0.5) and T14/T18 gave the C deficit (C k1^(17/64)). A box whose depleted-step wavenumber k0 is larger (expelled gas kept closer in) gets a slightly larger ejected-gas/depleted-halo bump. Scratch rung-1 scan (B_R07): p 1/32 -1137 (Astrid low), 3/64 -1136 (low), 1/16 -690.1 (Astrid high), 5/64 -1151 (low), 3/32 -707.6 (high); SIMBA rises for every p in 1/32..3/32 and L_zero falls with p. Amplitude-only change: k^2 onset and bounded high-k end as in T38.",
+ "predicted_logZ_cross": -690.1,
+ "predicted_chi2_mean": 0.17
+}

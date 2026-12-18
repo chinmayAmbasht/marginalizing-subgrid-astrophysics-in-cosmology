@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)**2/(1 + (k*(D/f_b)**0.5/k0)**2)) + (E*Omega_b_over_Omega_m - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**4)**0.5)",
+ "lin": ["A", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T25 with the fixed unit ejection tilt x/(1+x) replaced by x^2/(1+x^2): the extra high-k deepening starts later and sharper, separating k0 from the k1 knee so per-box {k1,k0} becomes a safer pair.",
+ "predicted_logZ_box": 159150, "predicted_chi2_mean": 1.6}

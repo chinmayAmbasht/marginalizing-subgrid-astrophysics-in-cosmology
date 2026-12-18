@@ -1,0 +1,169 @@
+% Styles shared by the three panels of fig:agentic_loops
+\tikzset{agentloops/.style={
+  font=\sffamily\small,
+  box/.style={draw=black, line width=0.9pt, align=center, rounded corners=2pt,
+      minimum height=1.9cm, text width=3.1cm, inner sep=3pt, fill=white},
+  agent/.style={box, draw=NavyBlue, fill=NavyBlue!6},
+  io/.style={box, minimum height=1.5cm, text width=2.9cm, fill=black!4},
+  cheap/.style={box, draw=ForestGreen, fill=ForestGreen!6},
+  costly/.style={box, draw=BurntOrange, fill=BurntOrange!8, line width=1.3pt},
+  decision/.style={diamond, draw=black, line width=0.9pt, aspect=1.6, align=center,
+      inner sep=1pt, fill=white, font=\sffamily\scriptsize},
+  arr/.style={-{Latex[length=2.6mm,width=2.1mm]}, line width=0.9pt},
+  small/.style={font=\sffamily\scriptsize, align=center},
+  loopL/.style={font=\sffamily\footnotesize\bfseries, align=left, anchor=north west},
+  panel/.style={font=\sffamily\normalsize\bfseries, anchor=north west}
+}}
+
+\begin{figure*}[htbp]
+  \centering
+  \setlength{\parskip}{0pt}   % no stretchable space between the panels on a float page
+  \begin{subfigure}{\textwidth}
+  \centering
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[agentloops]
+    \path (-1.65,0) (23.45,0);   % common width (equal scale in all panels); y inside the panel
+    % ================================================================
+    % (a) Main loop: physical checks, held-out fit, evidence loop
+    % ================================================================
+    \draw[NavyBlue, line width=0.8pt, dashed, rounded corners=6pt, fill=NavyBlue!2]
+      (2.15,-2.05) rectangle (19.15,5.15);
+    \node[loopL, text=NavyBlue] at (2.3,5.05)
+      {Main loop: 65 trials, each by a fresh AI agent};
+
+    \node[io] (data) at (0,3.25)
+      {\textbf{CAMELS data}\\4 simulation suites\\power-spectrum suppression};
+    \node[io] (seed) at (0,0.15)
+      {\textbf{Seed equations}\\starting points};
+
+    \node[agent] (agent) at (4.3,3.25)
+      {\textbf{AI agent}\\reads the notebook,\\proposes \emph{one} equation};
+    \node[agent] (notebook) at (14.6,3.25)
+      {\textbf{Lab notebook}\\scores and lessons\\from earlier trials};
+
+    \node[box] (checks) at (4.3,0.15)
+      {\textbf{Physical checks}\\mass conservation,\\finite on small scales};
+    \node[cheap] (screen) at (10.6,0.15)
+      {\textbf{Held-out fit}\\fit 3 suites,\\predict the 4th};
+    \node[font=\sffamily\footnotesize\bfseries, text=ForestGreen, anchor=south east]
+      at (screen.north east) {(b)};
+    \node[costly] (evidence) at (16.95,0.15)
+      {\textbf{Evidence loop}\\Bayesian evidence};
+    \node[font=\sffamily\footnotesize\bfseries, text=BurntOrange, anchor=south east]
+      at (evidence.north east) {(c)};
+    \node[draw=red, fill=red!5, text=red, rounded corners=1pt, line width=0.8pt,
+          font=\sffamily\footnotesize\bfseries, inner xsep=4pt, inner ysep=2pt]
+      (reject) at (4.3,-1.5) {Rejected (not counted)};
+
+    \node[io, minimum height=1.9cm] (pool) at (21.5,0.15)
+      {\textbf{Ranked}\\\textbf{equations}};
+
+    \draw[arr] ([yshift=0.45cm]data.east) -- ([yshift=0.45cm]agent.west);   % horizontal: data and agent share y
+    \draw[arr] (seed.east) -- ++(0.75,0) |- ([yshift=-0.45cm]agent.west);
+    \draw[arr, NavyBlue] (agent.south) -- node[midway, right, small, text=black] {submit} (checks.north);
+    \draw[arr, draw=green!55!black, line width=1.8pt] (checks.east) -- node[midway, above, small] {pass} (screen.west);
+    \draw[arr, draw=BurntOrange, line width=1.6pt] (screen.east) -- (evidence.west);
+    \draw[arr, NavyBlue] (evidence.north) |- node[pos=0.25, right, small, text=black] {scores} (notebook.east);
+    \draw[arr, NavyBlue, line width=1.6pt] (notebook.west) --
+      node[midway, above, font=\sffamily\footnotesize\bfseries, text=NavyBlue] {next trial, until 65 equations}
+      (agent.east);
+    \draw[arr, draw=red, line width=1.6pt] (checks.south) -- (reject.north);
+    \draw[arr] (evidence.east) -- (pool.west);
+
+  \end{tikzpicture}}
+  \caption{Main loop}
+  \label{fig:agentic_loops_main}
+  \end{subfigure}
+
+  \vspace{0.8em}
+  \begin{subfigure}{\textwidth}
+  \centering
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[agentloops]
+    \path (-1.65,-5) (23.45,-5);   % common width (equal scale in all panels); y inside the panel
+    \begin{scope}[yshift=5cm]   % Held-out fit: second row, panel (b)
+    % ================================================================
+    % (b) Zoom: the held-out fit (Stages 1 + 2, leave one suite out)
+    % ================================================================
+    \draw[ForestGreen, line width=1.0pt, rounded corners=6pt, fill=ForestGreen!3]
+      (-1.6,-8.3) rectangle (23.4,-11.8);
+    \node[loopL, text=ForestGreen] at (-1.4,-8.4)
+      {Held-out fit: each of the 4 suites is held out in turn};
+
+    \node[io, text width=2.4cm] (train) at (0.4,-10.5)
+      {\textbf{3 training}\\\textbf{suites}};
+
+    % stack of training suites (Stage 1 runs on each)
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (2.75,-11.45) rectangle (6.75,-9.35);
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (2.65,-11.55) rectangle (6.65,-9.45);
+    \node[cheap, text width=3.7cm] (stage1) at (4.55,-10.5)
+      {\textbf{Stage 1}\\fit the equation\\to each suite};
+
+    \node[cheap, text width=3.3cm] (stage2) at (9.75,-10.5)
+      {\textbf{Stage 2}\\combine the suites\\into one prior};
+
+    % stack of held-out suites (one per fold)
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (12.95,-11.45) rectangle (16.95,-9.35);
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (12.85,-11.55) rectangle (16.85,-9.45);
+    \node[box, text width=3.7cm] (zeroshot) at (14.75,-10.5)
+      {\textbf{Held-out suite}\\predicted at\\the prior mean};
+
+    \node[io, text width=2.4cm] (cheapout) at (22.0,-10.5)
+      {\textbf{Output}\\prior and\\prediction};
+
+    \draw[arr] (train.east) -- ([xshift=-0.05cm]stage1.west);
+    \draw[arr] ([xshift=0.25cm]stage1.east) -- (stage2.west);
+    \draw[arr] (stage2.east) -- ([xshift=-0.05cm]zeroshot.west);
+    \draw[arr] ([xshift=0.25cm]zeroshot.east) -- node[midway, above, small] {each of 4} (cheapout.west);
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Held-out fit}
+  \label{fig:agentic_loops_cheap}
+  \end{subfigure}
+
+  \vspace{0.8em}
+  \begin{subfigure}{\textwidth}
+  \centering
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[agentloops]
+    \path (-1.65,-9) (23.45,-9);   % common width (equal scale in all panels); y inside the panel
+    \begin{scope}[yshift=-4.5cm]   % Evidence loop: third row, panel (c)
+    % ================================================================
+    % (c) Zoom: the Evidence loop (forward promotion ladder)
+    % ================================================================
+    \draw[BurntOrange, line width=1.0pt, rounded corners=6pt, fill=BurntOrange!3]
+      (-1.6,-3.3) rectangle (23.4,-7.3);
+    \node[loopL, text=BurntOrange] at (-1.4,-3.4)
+      {Evidence loop: decide which coefficients may vary between simulations};
+
+    \node[io, text width=2.4cm] (start) at (0.4,-6.0)
+      {\textbf{Start}\\all coefficients\\shared};
+    \node[costly, line width=0.9pt, text width=2.7cm] (try) at (4.3,-6.0)
+      {\textbf{Free one more}\\\textbf{coefficient}};
+
+    % stack of held-out suites
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (7.55,-6.95) rectangle (11.55,-4.85);
+    \draw[black!45, line width=0.6pt, rounded corners=2pt, fill=white] (7.45,-7.05) rectangle (11.45,-4.95);
+    \node[box, text width=3.7cm] (fold) at (9.35,-6.0)
+      {\textbf{Held-out suite}\\evidence of\\the prediction};
+
+    \node[costly, line width=0.9pt, text width=3.0cm] (sum) at (14.2,-6.0)
+      {\textbf{Total evidence}\\sum over 4 suites};
+    \node[decision] (promote) at (18.4,-6.0)
+      {clear\\gain?};
+    \node[io, text width=2.4cm] (output) at (22.0,-6.0)
+      {\textbf{Output}\\score and free\\coefficients};
+
+    \draw[arr] (start.east) -- (try.west);
+    \draw[arr] (try.east) -- ([xshift=-0.05cm]fold.west);
+    \draw[arr] ([xshift=0.25cm]fold.east) -- (sum.west);
+    \draw[arr] (sum.east) -- (promote.west);
+    \draw[arr] (promote.east) -- node[midway, above, small] {no} (output.west);
+    \draw[arr, draw=BurntOrange, line width=1.6pt] (promote.north) -- ++(0,1.05) -|
+      node[pos=0.25, above, small, text=black] {yes: keep it free}
+      (try.north);
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Evidence loop}
+  \label{fig:agentic_loops_expensive}
+  \end{subfigure}
+  \caption{\textbf{Agentic equation search combined with a hierarchical Bayesian inference harness.} We search for compact equations for the baryonic suppression $\suppression$ whose coefficients transfer between simulation suites. (a) In each trial, a fresh AI agent reads the lab notebook and proposes one equation. An equation that fails the physical checks is rejected and does not count toward the 65 trials. Every other equation is fitted with each suite held out in turn and then scored in the evidence loop; every score returns to the notebook. (b) The held-out fit holds out each suite in turn. Stage~1 fits the equation to each training suite [Eq.~\eqref{eq:stage1_moments}], Stage~2 combines the fits into a population prior [Eq.~\eqref{eq:stage2_mu}], and the held-out suite is predicted at the mean of that prior. (c) The evidence loop starts with every coefficient shared by all simulations and frees one coefficient at a time. It scores each choice by the predictive evidence summed over the held-out suites, $\log Z_{\rm cross}$ [Eq.~\eqref{eq:predictive_evidence}], and keeps a coefficient free only when the gain exceeds $\sigma_{\rm fold}$ [Eq.~\eqref{eq:promotion_rule}]. The search thus ranks equations by how well they predict unseen suites and identifies the few coefficients that must vary across suites.}
+  \label{fig:agentic_loops}
+\end{figure*}

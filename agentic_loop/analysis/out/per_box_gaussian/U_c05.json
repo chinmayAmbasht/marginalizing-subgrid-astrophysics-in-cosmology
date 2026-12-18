@@ -1,0 +1,72 @@
+{
+ "key": "U_c05",
+ "prior": "gaussian",
+ "coefficients": [
+  "A0"
+ ],
+ "n_coeff": 1,
+ "n_boxes": 3726,
+ "selected_R": [],
+ "score": 49712.01122732031,
+ "score_per_box": 13.341924645013503,
+ "path": [
+  [],
+  [
+   "A0"
+  ]
+ ],
+ "ladder": [
+  {
+   "R": [],
+   "total": 49712.01122732031,
+   "sigma_fold": 51624.707525701735,
+   "promoted": true
+  },
+  {
+   "R": [
+    "A0"
+   ],
+   "total": 52700.09029732534,
+   "sigma_fold": 50160.45126644448,
+   "gain": 2988.0790700050275,
+   "threshold": 51624.707525701735,
+   "promoted": false,
+   "candidates": {
+    "A0": 52700.09029732534
+   }
+  }
+ ],
+ "sets": {
+  "": {
+   "total": 49712.01122732031,
+   "per_fold": {
+    "IllustrisTNG": 39634.15206508698,
+    "SIMBA": -64974.55145158444,
+    "Astrid": 36083.67615929073,
+    "Swift-EAGLE": 38968.734454527046
+   },
+   "sigma_fold": 51624.707525701735,
+   "conv_max": 0.0,
+   "tail_max": 0.0,
+   "not_pd": 0,
+   "n_dense_grid": 0
+  },
+  "A0": {
+   "total": 52700.09029732534,
+   "per_fold": {
+    "IllustrisTNG": 39649.69132413573,
+    "SIMBA": -62029.789763537265,
+    "Astrid": 36086.257631058725,
+    "Swift-EAGLE": 38993.93110566815
+   },
+   "sigma_fold": 50160.45126644448,
+   "conv_max": 2.842170943040401e-14,
+   "tail_max": 2.928320907088606e-08,
+   "not_pd": 0,
+   "n_dense_grid": 10
+  }
+ },
+ "logZ_cross_empty": 49712.01122732031,
+ "empty_set_check": true,
+ "seconds": 2
+}

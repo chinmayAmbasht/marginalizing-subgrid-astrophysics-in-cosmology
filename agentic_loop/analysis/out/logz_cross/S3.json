@@ -1,0 +1,27 @@
+{
+ "key": "S3",
+ "logZ_cross": 71956.06603833238,
+ "sigma_fold": 43342.45132769011,
+ "per_fold_logZ": {
+  "IllustrisTNG": 41176.01724235183,
+  "SIMBA": -46994.92650517664,
+  "Astrid": 37975.83626694689,
+  "Swift-EAGLE": 39799.139034210304
+ },
+ "marginalized": [],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 71956.06603833238
+  },
+  {
+   "R": [
+    "k0"
+   ],
+   "logZ_cross": 101251.12527088058
+  }
+ ],
+ "n_coeff": 6,
+ "engine": "vsurvey_polished",
+ "seconds": 3
+}

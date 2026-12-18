@@ -1,0 +1,1207 @@
+budget: 1000
+n_used: 10
+n_records: 21
+counted_statuses:
+- presentable
+- scored
+- screened
+trials:
+- trial: T01
+  expr: -A0
+  lin: []
+  nl:
+    A0:
+      lo: 0.0013303628
+      hi: 0.13303628
+      spacing: log
+  features: []
+  hypothesis: '[ablation A1 U_c01] PySR U hall of fame, complexity 1: -0.013303628'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:06:23'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T02
+  expr: -A0*D**2
+  lin: []
+  nl:
+    A0:
+      lo: 0.16825727
+      hi: 16.825727
+      spacing: log
+  features:
+  - D
+  hypothesis: '[ablation A1 U_c04] PySR U hall of fame, complexity 4: square(Dx) * -1.6825727'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:06:24'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T03
+  expr: -A0*D*k/(f_b/Omega_b_over_Omega_m)
+  lin: []
+  nl:
+    A0:
+      lo: 0.016584961000000002
+      hi: 1.6584961
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 U_c07] PySR U hall of fame, complexity 7: (k * -0.16584961) * (Dx / q)'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:06:25'
+  status: gate0_fail
+  gate0:
+    G0_1: true
+    G0_2: false
+    G0_3: false
+  seconds: 0
+- trial: T04
+  expr: -A0*D*log(b1 + k)/(f_b/Omega_b_over_Omega_m)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.080063736
+      hi: 8.0063736
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 U_c10] PySR U hall of fame, complexity 10: (Dx * -0.3719838) * (log(k + 0.80063736) / q)'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:06:27'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T05
+  expr: -A1*D*k**2/((f_b/Omega_b_over_Omega_m) + k/b0)**2
+  lin:
+  - A1
+  nl:
+    b0:
+      lo: 0.45654596999999997
+      hi: 45.654596999999995
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 U_c12] PySR U hall of fame, complexity 12: square(k / ((k / 4.5654597) + q)) * (Dx * -0.19331188)'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:06:28'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.999
+  logZ_cross: -58998.7
+  marginalized: []
+  sigma_fold: 32994.9
+  ladder:
+  - R: []
+    logZ_cross: -58998.7
+    promoted: true
+  - R:
+    - A1
+    logZ_cross: -52315.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2486.6
+    SIMBA: -64210.0
+    Astrid: 61.1
+    Swift-EAGLE: 2663.6
+  L_zero_shot: 42.043
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.07
+    SIMBA: 154.669
+    Astrid: 7.653
+    Swift-EAGLE: 2.78
+  L_map: 32.407
+  L_map_per_fold:
+    IllustrisTNG: 1.465
+    SIMBA: 124.639
+    Astrid: 2.2
+    Swift-EAGLE: 1.323
+  chi2_per_suite:
+    IllustrisTNG: 0.105
+    SIMBA: 8.903
+    Astrid: 0.157
+    Swift-EAGLE: 0.095
+  chi2_mean: 2.315
+  chi2_std: 3.804
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.105
+    SIMBA: 8.903
+    Astrid: 0.157
+    Swift-EAGLE: 0.095
+  fold_mu:
+    IllustrisTNG:
+      A1: 0.4397
+      b0: 0.4938
+    SIMBA:
+      A1: 0.2451
+      b0: 0.626
+    Astrid:
+      A1: 0.4333
+      b0: 0.5275
+    Swift-EAGLE:
+      A1: 0.4428
+      b0: 0.4942
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T05.md
+  n_coeff: 2
+  nl_nodes: 41
+  seconds: 32
+- trial: T06
+  expr: -A0*D*(-b1/sigma_8 + k)**4/((f_b/Omega_b_over_Omega_m) + k)**4
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.004710073
+      hi: 0.4710073
+      spacing: log
+  features:
+  - D
+  - f_b
+  - sigma_8
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 U_c15] PySR U hall of fame, complexity 15: (Dx * square(square((k - (0.04710073 / s8)) / (q +
+    k)))) * -3.2534604'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:00'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T07
+  expr: D*(-A0 - Omega_b_over_Omega_m)*(b1/sigma_8 - k)**4/((f_b/Omega_b_over_Omega_m) + k)**4
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.0045408107
+      hi: 0.45408107000000003
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c17] PySR U hall of fame, complexity 17: ((-2.945578 - wb) * Dx) * square(square(((0.045408107
+    / s8) - k) / (k + q)))'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:02'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T08
+  expr: -A0*D*(Omega_b_over_Omega_m*(f_b/Omega_b_over_Omega_m)*sigma_8 + k/((f_b/Omega_b_over_Omega_m)*b1 + k))**4
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.16736795
+      hi: 16.736795
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c19] PySR U hall of fame, complexity 19: (square(square((k / ((q * 1.6736795) + k)) + (s8 *
+    (q * wb)))) * Dx) * -2.8735824'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:03'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T09
+  expr: -A0*D*(Omega_b_over_Omega_m**2*(f_b/Omega_b_over_Omega_m) + (-b1/sigma_8**2 + k)/((f_b/Omega_b_over_Omega_m) + k))**4
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.0037044607
+      hi: 0.37044607
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c21] PySR U hall of fame, complexity 21: (Dx * -2.8997676) * square(square(((k - (0.037044607
+    / square(s8))) / (k + q)) + (q * square(wb))))'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:04'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 0
+- trial: T10
+  expr: -A0*D*(Omega_b_over_Omega_m**2*(f_b/Omega_b_over_Omega_m)*b2 + (k - 0.029515253/sigma_8**2)/((f_b/Omega_b_over_Omega_m)*b1
+    + k))**4
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.11602338999999999
+      hi: 11.602338999999999
+      spacing: log
+    b2:
+      lo: 0.11977357
+      hi: 11.977357
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c25] PySR U hall of fame, complexity 25: (Dx * -3.0277832) * square(square(((k - (0.029515253
+    / square(s8))) / (k + (q * 1.1602339))) + ((square(wb) * q) * 1.1977357)))'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:05'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 1
+- trial: T11
+  expr: -A0*(D*(Omega_b_over_Omega_m**2*(f_b/Omega_b_over_Omega_m)*b2 + (k - 0.029773522/sigma_8**2)/((f_b/Omega_b_over_Omega_m)*b1
+    + k))**4 + 0.00023070909)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.11613749
+      hi: 11.613749
+      spacing: log
+    b2:
+      lo: 0.11613749
+      hi: 11.613749
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c28] PySR U hall of fame, complexity 28: ((square(square(((k - ((0.029773522 / s8) / s8)) /
+    ((q * 1.1613749) + k)) + (square(wb) * (q * 1.1613749)))) * Dx) - -0.00023070909) * -3.0277832'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:07'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 1
+- trial: T12
+  expr: -A0*D*(Omega_b_over_Omega_m**2*(f_b/Omega_b_over_Omega_m)*b2 + (k - 0.029773522/sigma_8**2)/((f_b/Omega_b_over_Omega_m)*b1
+    + k))**4 - A4*(f_b/Omega_b_over_Omega_m)**2
+  lin:
+  - A0
+  - A4
+  nl:
+    b1:
+      lo: 0.11593784
+      hi: 11.593784
+      spacing: log
+    b2:
+      lo: 0.11593784
+      hi: 11.593784
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 U_c30] PySR U hall of fame, complexity 30: (-3.0277832 * (Dx * square(square(((k - (0.029773522
+    / square(s8))) / (k + (q * 1.1593784))) + ((1.1593784 * square(wb)) * q))))) - (square(q) * 0.0011934553)'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:09'
+  status: gate0_fail
+  gate0:
+    G0_1: false
+    G0_2: false
+    G0_3: true
+  seconds: 1
+- trial: T13
+  expr: -A0*D*k**2*exp(-2*(f_b/Omega_b_over_Omega_m))/(k**2*exp(-2*(f_b/Omega_b_over_Omega_m)) + 1)
+  lin: []
+  nl:
+    A0:
+      lo: 0.27431316
+      hi: 27.431316
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c04] PySR C hall of fame, complexity 4: f = #2; g = #2 * -2.7431316'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:10'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -79984.3
+  marginalized: []
+  sigma_fold: 44388.8
+  ladder:
+  - R: []
+    logZ_cross: -79984.3
+    promoted: true
+  - R:
+    - A0
+    logZ_cross: -35946.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2583.3
+    SIMBA: -86570.1
+    Astrid: 1160.0
+    Swift-EAGLE: 2842.5
+  L_zero_shot: 53.482
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.865
+    SIMBA: 203.383
+    Astrid: 5.282
+    Swift-EAGLE: 2.398
+  L_map: 23.558
+  L_map_per_fold:
+    IllustrisTNG: 2.006
+    SIMBA: 85.198
+    Astrid: 5.198
+    Swift-EAGLE: 1.832
+  chi2_per_suite:
+    IllustrisTNG: 0.134
+    SIMBA: 5.68
+    Astrid: 0.347
+    Swift-EAGLE: 0.122
+  chi2_mean: 1.571
+  chi2_std: 2.374
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.134
+    SIMBA: 5.68
+    Astrid: 0.347
+    Swift-EAGLE: 0.122
+  fold_mu:
+    IllustrisTNG:
+      A0: 0.3216
+    SIMBA:
+      A0: 0.3369
+    Astrid:
+      A0: 0.2659
+    Swift-EAGLE:
+      A0: 0.3191
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T13.md
+  n_coeff: 1
+  nl_nodes: 41
+  seconds: 12
+- trial: T14
+  expr: -A0*D*k**2*exp(-2*b1*(-D + (f_b/Omega_b_over_Omega_m)))/(k**2*exp(-2*b1*(-D + (f_b/Omega_b_over_Omega_m))) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.19034221
+      hi: 19.034221
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c08] PySR C hall of fame, complexity 8: f = (#2 - #1) * 1.9034221; g = #2 * -2.5524049'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:07:24'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -66203.7
+  marginalized: []
+  sigma_fold: 37566.9
+  ladder:
+  - R: []
+    logZ_cross: -66203.7
+    promoted: true
+  - R:
+    - A0
+    logZ_cross: -42702.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2327.5
+    SIMBA: -72900.3
+    Astrid: 1931.4
+    Swift-EAGLE: 2437.6
+  L_zero_shot: 45.972
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.408
+    SIMBA: 173.602
+    Astrid: 3.617
+    Swift-EAGLE: 3.261
+  L_map: 31.183
+  L_map_per_fold:
+    IllustrisTNG: 1.688
+    SIMBA: 119.842
+    Astrid: 1.904
+    Swift-EAGLE: 1.298
+  chi2_per_suite:
+    IllustrisTNG: 0.121
+    SIMBA: 8.56
+    Astrid: 0.136
+    Swift-EAGLE: 0.093
+  chi2_mean: 2.227
+  chi2_std: 3.656
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.121
+    SIMBA: 8.56
+    Astrid: 0.136
+    Swift-EAGLE: 0.093
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.1955
+      b1: -0.0705
+    SIMBA:
+      A0: 2.2784
+      b1: 0.2479
+    Astrid:
+      A0: 2.1169
+      b1: -0.0854
+    Swift-EAGLE:
+      A0: 2.2616
+      b1: -0.0705
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T14.md
+  n_coeff: 2
+  nl_nodes: 41
+  seconds: 37
+- trial: T15
+  expr: -A0*D*k**2*exp(-2*b1*((f_b/Omega_b_over_Omega_m) - exp(-(f_b/Omega_b_over_Omega_m)*b2)))/(k**2*exp(-2*b1*((f_b/Omega_b_over_Omega_m)
+    - exp(-(f_b/Omega_b_over_Omega_m)*b2))) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.14397743000000002
+      hi: 14.397743
+      spacing: log
+    b2:
+      lo: 0.8148949999999999
+      hi: 81.48949999999999
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c11] PySR C hall of fame, complexity 11: f = (#2 - exp(#2 * -8.14895)) * 1.4397743; g = #2 *
+    -2.4904518'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:08:02'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -13146.8
+  marginalized:
+  - b2
+  sigma_fold: 12021.9
+  ladder:
+  - R: []
+    logZ_cross: -88165.2
+    promoted: true
+  - R:
+    - b2
+    logZ_cross: -13146.8
+    promoted: true
+  - R:
+    - b2
+    - b1
+    logZ_cross: -6351.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2670.8
+    SIMBA: -21317.4
+    Astrid: 2525.4
+    Swift-EAGLE: 2974.3
+  L_zero_shot: 57.944
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.732
+    SIMBA: 223.24
+    Astrid: 3.548
+    Swift-EAGLE: 2.255
+  L_map: 25.89
+  L_map_per_fold:
+    IllustrisTNG: 2.098
+    SIMBA: 98.732
+    Astrid: 1.15
+    Swift-EAGLE: 1.581
+  chi2_per_suite:
+    IllustrisTNG: 0.161
+    SIMBA: 7.595
+    Astrid: 0.088
+    Swift-EAGLE: 0.122
+  chi2_mean: 1.992
+  chi2_std: 3.235
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.161
+    SIMBA: 7.595
+    Astrid: 0.088
+    Swift-EAGLE: 0.122
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.282
+      b1: 0.0915
+      b2: 0.8483
+    SIMBA:
+      A0: 2.3577
+      b1: 0.1287
+      b2: 1.3057
+    Astrid:
+      A0: 2.2792
+      b1: 0.0769
+      b2: 1.1192
+    Swift-EAGLE:
+      A0: 2.2756
+      b1: 0.0948
+      b2: 0.8283
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T15.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 60
+- trial: T16
+  expr: -A0*D*k**2*exp(-2*Omega_m - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*exp(-(f_b/Omega_b_over_Omega_m)*b1))/(k**2*exp(-2*Omega_m
+    - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*exp(-(f_b/Omega_b_over_Omega_m)*b1)) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.7149588600000001
+      hi: 71.495886
+      spacing: log
+    b2:
+      lo: 0.17053108
+      hi: 17.053107999999998
+      spacing: log
+  features:
+  - D
+  - Omega_m
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c13] PySR C hall of fame, complexity 13: f = (#3 + #2) - (exp(#2 * -7.1495886) * 1.7053108);
+    g = #2 * -2.4877284'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:09:03'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -11888.3
+  marginalized:
+  - A0
+  sigma_fold: 11464.3
+  ladder:
+  - R: []
+    logZ_cross: -96508.3
+    promoted: true
+  - R:
+    - A0
+    logZ_cross: -11888.3
+    promoted: true
+  - R:
+    - A0
+    - b2
+    logZ_cross: -5319.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2844.1
+    SIMBA: -20161.1
+    Astrid: 2308.0
+    Swift-EAGLE: 3120.7
+  L_zero_shot: 62.489
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.508
+    SIMBA: 241.043
+    Astrid: 4.505
+    Swift-EAGLE: 1.9
+  L_map: 2.871
+  L_map_per_fold:
+    IllustrisTNG: 1.971
+    SIMBA: 7.282
+    Astrid: 0.991
+    Swift-EAGLE: 1.239
+  chi2_per_suite:
+    IllustrisTNG: 0.152
+    SIMBA: 0.56
+    Astrid: 0.076
+    Swift-EAGLE: 0.095
+  chi2_mean: 0.221
+  chi2_std: 0.198
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.152
+    SIMBA: 0.56
+    Astrid: 0.076
+    Swift-EAGLE: 0.095
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.3248
+      b1: 0.4493
+      b2: -0.1388
+    SIMBA:
+      A0: 2.5008
+      b1: 0.8901
+      b2: -0.2664
+    Astrid:
+      A0: 2.4348
+      b1: 0.6393
+      b2: -0.3913
+    Swift-EAGLE:
+      A0: 2.3651
+      b1: 0.7928
+      b2: 0.1922
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T16.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 67
+- trial: T17
+  expr: -A0*D*k**2*exp(-2*Omega_m - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*sigma_8*exp(-(f_b/Omega_b_over_Omega_m)*b1))/(k**2*exp(-2*Omega_m
+    - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*sigma_8*exp(-(f_b/Omega_b_over_Omega_m)*b1)) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.70390005
+      hi: 70.390005
+      spacing: log
+    b2:
+      lo: 0.18662893
+      hi: 18.662893
+      spacing: log
+  features:
+  - D
+  - Omega_m
+  - f_b
+  - sigma_8
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c15] PySR C hall of fame, complexity 15: f = (#2 - (#4 * (exp(#2 * -7.0390005) * 1.8662893)))
+    + #3; g = #2 * -2.5470464'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:10:12'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -89840.4
+  marginalized: []
+  sigma_fold: 49930.6
+  ladder:
+  - R: []
+    logZ_cross: -89840.4
+    promoted: true
+  - R:
+    - A0
+    logZ_cross: -42514.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2675.5
+    SIMBA: -97351.4
+    Astrid: 1755.5
+    Swift-EAGLE: 3080.1
+  L_zero_shot: 58.858
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.67
+    SIMBA: 226.872
+    Astrid: 3.997
+    Swift-EAGLE: 1.892
+  L_map: 2.23
+  L_map_per_fold:
+    IllustrisTNG: 2.149
+    SIMBA: 4.525
+    Astrid: 0.998
+    Swift-EAGLE: 1.25
+  chi2_per_suite:
+    IllustrisTNG: 0.165
+    SIMBA: 0.348
+    Astrid: 0.077
+    Swift-EAGLE: 0.096
+  chi2_mean: 0.172
+  chi2_std: 0.107
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.165
+    SIMBA: 0.348
+    Astrid: 0.077
+    Swift-EAGLE: 0.096
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.243
+      b1: 0.2997
+      b2: -0.0828
+    SIMBA:
+      A0: 2.4237
+      b1: 0.7565
+      b2: -0.1582
+    Astrid:
+      A0: 2.3731
+      b1: 0.5173
+      b2: -0.2834
+    Swift-EAGLE:
+      A0: 2.334
+      b1: 0.78
+      b2: 0.2474
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T17.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 69
+- trial: T18
+  expr: -A0*D*k**2*exp(-2*Omega_m - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*(Omega_m + sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b1))/(k**2*exp(-2*Omega_m
+    - 2*(f_b/Omega_b_over_Omega_m) + 2*b2*(Omega_m + sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b1)) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.7083013499999999
+      hi: 70.830135
+      spacing: log
+    b2:
+      lo: 0.15586033999999999
+      hi: 15.586034
+      spacing: log
+  features:
+  - D
+  - Omega_m
+  - f_b
+  - sigma_8
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A1 C_c17] PySR C hall of fame, complexity 17: f = (#2 + #3) - ((exp(-7.0830135 * #2) * (#3 + #4))
+    * 1.5586034); g = -2.5025468 * #2'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:11:22'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -5981.2
+  marginalized:
+  - A0
+  sigma_fold: 8518.0
+  ladder:
+  - R: []
+    logZ_cross: -93800.6
+    promoted: true
+  - R:
+    - A0
+    logZ_cross: -5981.2
+    promoted: true
+  - R:
+    - A0
+    - b1
+    logZ_cross: -4912.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2841.4
+    SIMBA: -14262.6
+    Astrid: 2318.9
+    Swift-EAGLE: 3121.1
+  L_zero_shot: 61.014
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.598
+    SIMBA: 235.219
+    Astrid: 4.322
+    Swift-EAGLE: 1.917
+  L_map: 2.535
+  L_map_per_fold:
+    IllustrisTNG: 2.051
+    SIMBA: 5.855
+    Astrid: 0.989
+    Swift-EAGLE: 1.246
+  chi2_per_suite:
+    IllustrisTNG: 0.158
+    SIMBA: 0.45
+    Astrid: 0.076
+    Swift-EAGLE: 0.096
+  chi2_mean: 0.195
+  chi2_std: 0.15
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.158
+    SIMBA: 0.45
+    Astrid: 0.076
+    Swift-EAGLE: 0.096
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.3132
+      b1: 0.3684
+      b2: -0.1815
+    SIMBA:
+      A0: 2.4842
+      b1: 0.8472
+      b2: -0.2723
+    Astrid:
+      A0: 2.4183
+      b1: 0.5616
+      b2: -0.4305
+    Swift-EAGLE:
+      A0: 2.3725
+      b1: 0.7629
+      b2: 0.1507
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T18.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 73
+- trial: T19
+  expr: -A0*D*k**2*exp(2*Omega_b_over_Omega_m - 2*(f_b/Omega_b_over_Omega_m) - 2*b1 + 3.1425722*(Omega_m + sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b2))/(k**2*exp(2*Omega_b_over_Omega_m
+    - 2*(f_b/Omega_b_over_Omega_m) - 2*b1 + 3.1425722*(Omega_m + sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b2)) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.0481837
+      hi: 4.81837
+      spacing: log
+    b2:
+      lo: 0.7087311
+      hi: 70.87311
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 C_c19] PySR C hall of fame, complexity 19: f = (#2 + (0.481837 - #5)) - (((#3 + #4) * 1.5712861)
+    * exp(#2 * -7.087311)); g = #2 * -2.5074224'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:12:36'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -7891.4
+  marginalized:
+  - b1
+  sigma_fold: 9532.8
+  ladder:
+  - R: []
+    logZ_cross: -96174.1
+    promoted: true
+  - R:
+    - b1
+    logZ_cross: -7891.4
+    promoted: true
+  - R:
+    - b1
+    - b2
+    logZ_cross: -7012.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2808.2
+    SIMBA: -16266.2
+    Astrid: 2448.6
+    Swift-EAGLE: 3118.0
+  L_zero_shot: 62.305
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.929
+    SIMBA: 240.942
+    Astrid: 2.859
+    Swift-EAGLE: 2.49
+  L_map: 5.001
+  L_map_per_fold:
+    IllustrisTNG: 1.994
+    SIMBA: 15.863
+    Astrid: 0.868
+    Swift-EAGLE: 1.281
+  chi2_per_suite:
+    IllustrisTNG: 0.153
+    SIMBA: 1.22
+    Astrid: 0.067
+    Swift-EAGLE: 0.099
+  chi2_mean: 0.385
+  chi2_std: 0.483
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.153
+    SIMBA: 1.22
+    Astrid: 0.067
+    Swift-EAGLE: 0.099
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.2762
+      b1: -0.6629
+      b2: 0.8359
+    SIMBA:
+      A0: 2.4712
+      b1: -0.3504
+      b2: 1.1759
+    Astrid:
+      A0: 2.4189
+      b1: -0.6491
+      b2: 1.1651
+    Swift-EAGLE:
+      A0: 2.3326
+      b1: -0.6462
+      b2: 0.9619
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T19.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 81
+- trial: T20
+  expr: -A0*D*k**2*exp(-2*b1 - 2*(Omega_m + 0.8328562)*(-Omega_b_over_Omega_m + (f_b/Omega_b_over_Omega_m) - 1.8478223*sigma_8*exp(-(f_b/Omega_b_over_Omega_m)*b2)))/(k**2*exp(-2*b1
+    - 2*(Omega_m + 0.8328562)*(-Omega_b_over_Omega_m + (f_b/Omega_b_over_Omega_m) - 1.8478223*sigma_8*exp(-(f_b/Omega_b_over_Omega_m)*b2)))
+    + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.046915322999999995
+      hi: 4.6915322999999995
+      spacing: log
+    b2:
+      lo: 0.7083013499999999
+      hi: 70.830135
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 C_c21] PySR C hall of fame, complexity 21: f = (((#2 - ((#4 * exp(#2 * -7.0830135)) * 1.8478223))
+    - #5) * (#3 + 0.8328562)) + 0.46915323; g = #2 * -2.5141134'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:13:58'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -7009.3
+  marginalized:
+  - b1
+  sigma_fold: 9202.1
+  ladder:
+  - R: []
+    logZ_cross: -93737.7
+    promoted: true
+  - R:
+    - b1
+    logZ_cross: -7009.3
+    promoted: true
+  - R:
+    - b1
+    - A0
+    logZ_cross: -6175.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2851.5
+    SIMBA: -15550.3
+    Astrid: 2533.8
+    Swift-EAGLE: 3155.7
+  L_zero_shot: 60.979
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.861
+    SIMBA: 235.904
+    Astrid: 2.674
+    Swift-EAGLE: 2.477
+  L_map: 2.313
+  L_map_per_fold:
+    IllustrisTNG: 1.935
+    SIMBA: 5.1
+    Astrid: 0.99
+    Swift-EAGLE: 1.226
+  chi2_per_suite:
+    IllustrisTNG: 0.149
+    SIMBA: 0.392
+    Astrid: 0.076
+    Swift-EAGLE: 0.094
+  chi2_mean: 0.178
+  chi2_std: 0.127
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.149
+    SIMBA: 0.392
+    Astrid: 0.076
+    Swift-EAGLE: 0.094
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.2868
+      b1: -0.706
+      b2: 0.8467
+    SIMBA:
+      A0: 2.4872
+      b1: -0.3783
+      b2: 1.2058
+    Astrid:
+      A0: 2.4276
+      b1: -0.6733
+      b2: 1.1405
+    Swift-EAGLE:
+      A0: 2.3526
+      b1: -0.689
+      b2: 0.9798
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T20.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 104
+- trial: T21
+  expr: -A0*D*k**2*exp(2*Omega_b_over_Omega_m - 2*b1 - 2*(2*Omega_m + 0.6731418)*((f_b/Omega_b_over_Omega_m) - ((f_b/Omega_b_over_Omega_m)
+    + 1.6210089*sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b2)))/(k**2*exp(2*Omega_b_over_Omega_m - 2*b1 - 2*(2*Omega_m + 0.6731418)*((f_b/Omega_b_over_Omega_m)
+    - ((f_b/Omega_b_over_Omega_m) + 1.6210089*sigma_8)*exp(-(f_b/Omega_b_over_Omega_m)*b2))) + 1)
+  lin:
+  - A0
+  nl:
+    b1:
+      lo: 0.046915322999999995
+      hi: 4.6915322999999995
+      spacing: log
+    b2:
+      lo: 0.7083013499999999
+      hi: 70.830135
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  - sigma_8
+  hypothesis: '[ablation A1 C_c25] PySR C hall of fame, complexity 25: f = ((#3 + (#3 + 0.6731418)) * (#2 - (exp(#2 * -7.0830135)
+    * (#2 + (#4 * 1.6210089))))) + (0.46915323 - #5); g = #2 * -2.5025468'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:15:44'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -6537.6
+  marginalized:
+  - b1
+  sigma_fold: 9055.4
+  ladder:
+  - R: []
+    logZ_cross: -89519.7
+    promoted: true
+  - R:
+    - b1
+    logZ_cross: -6537.6
+    promoted: true
+  - R:
+    - b1
+    - b2
+    logZ_cross: -6260.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2907.0
+    SIMBA: -15211.8
+    Astrid: 2564.0
+    Swift-EAGLE: 3203.3
+  L_zero_shot: 58.685
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.645
+    SIMBA: 227.475
+    Astrid: 2.381
+    Swift-EAGLE: 2.239
+  L_map: 3.051
+  L_map_per_fold:
+    IllustrisTNG: 1.734
+    SIMBA: 8.593
+    Astrid: 0.807
+    Swift-EAGLE: 1.07
+  chi2_per_suite:
+    IllustrisTNG: 0.133
+    SIMBA: 0.661
+    Astrid: 0.062
+    Swift-EAGLE: 0.082
+  chi2_mean: 0.235
+  chi2_std: 0.247
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.133
+    SIMBA: 0.661
+    Astrid: 0.062
+    Swift-EAGLE: 0.082
+  fold_mu:
+    IllustrisTNG:
+      A0: 2.3207
+      b1: -0.6459
+      b2: 0.836
+    SIMBA:
+      A0: 2.5376
+      b1: -0.3661
+      b2: 1.0837
+    Astrid:
+      A0: 2.4775
+      b1: -0.6154
+      b2: 1.0589
+    Swift-EAGLE:
+      A0: 2.3722
+      b1: -0.6429
+      b2: 0.9805
+  residuals: cfit_engine/ablation_cfit/A1/shard_0/residuals/T21.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 109

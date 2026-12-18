@@ -1,0 +1,36 @@
+{
+ "key": "G093",
+ "logZ_cross": 112361.47251260732,
+ "sigma_fold": 26100.076888909298,
+ "per_fold_logZ": {
+  "IllustrisTNG": 42264.88124999716,
+  "SIMBA": -11005.152167322904,
+  "Astrid": 39183.902049676675,
+  "Swift-EAGLE": 41917.84138025638
+ },
+ "marginalized": [
+  "k1"
+ ],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 61093.705819830626
+  },
+  {
+   "R": [
+    "k1"
+   ],
+   "logZ_cross": 112361.47251260732
+  },
+  {
+   "R": [
+    "k1",
+    "A"
+   ],
+   "logZ_cross": 115979.61415706077
+  }
+ ],
+ "n_coeff": 3,
+ "engine": "vsurvey_polished",
+ "seconds": 1
+}

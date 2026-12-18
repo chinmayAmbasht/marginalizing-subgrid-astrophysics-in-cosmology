@@ -1,0 +1,48 @@
+[
+ {
+  "seed": "S1",
+  "logZ_box": 144859.0,
+  "marginalized": [
+   "k0"
+  ],
+  "logZ_box_single_best": 144859.0,
+  "residuals": "agentic_loop/Base/residuals/S1.md"
+ },
+ {
+  "seed": "S2",
+  "logZ_box": 140138.7,
+  "marginalized": [
+   "k0"
+  ],
+  "logZ_box_single_best": 140138.7,
+  "residuals": "agentic_loop/Base/residuals/S2.md"
+ },
+ {
+  "seed": "S3",
+  "logZ_box": 151161.8,
+  "marginalized": [
+   "k0",
+   "A"
+  ],
+  "logZ_box_single_best": 130702.7,
+  "residuals": "agentic_loop/Base/residuals/S3.md"
+ },
+ {
+  "seed": "S4",
+  "logZ_box": 144532.4,
+  "marginalized": [
+   "k0"
+  ],
+  "logZ_box_single_best": 144532.4,
+  "residuals": "agentic_loop/Base/residuals/S4.md"
+ },
+ {
+  "seed": "S5",
+  "logZ_box": 145255.2,
+  "marginalized": [
+   "k0"
+  ],
+  "logZ_box_single_best": 145255.2,
+  "residuals": "agentic_loop/Base/residuals/S5.md"
+ }
+]

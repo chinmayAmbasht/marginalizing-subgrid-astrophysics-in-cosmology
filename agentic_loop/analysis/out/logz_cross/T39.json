@@ -1,0 +1,27 @@
+{
+ "key": "T39",
+ "logZ_cross": 44587.366985638175,
+ "sigma_fold": 55955.278714993525,
+ "per_fold_logZ": {
+  "IllustrisTNG": 41066.219039952135,
+  "SIMBA": -72753.44156327494,
+  "Astrid": 39027.20036109724,
+  "Swift-EAGLE": 37247.389147863745
+ },
+ "marginalized": [],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 44587.366985638175
+  },
+  {
+   "R": [
+    "k1"
+   ],
+   "logZ_cross": 69238.29937857814
+  }
+ ],
+ "n_coeff": 5,
+ "engine": "vsurvey_polished",
+ "seconds": 3
+}

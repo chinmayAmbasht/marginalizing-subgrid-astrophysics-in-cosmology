@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Bayesian Agentic Equation Discovery for Marginalizing over Uncertain Subgrid Physics"
+authors:
+  - family-names: Ambasht
+    given-names: Chinmay
+  - family-names: Wadekar
+    given-names: Digvijay
+  - family-names: Pandey
+    given-names: Shivam
+year: 2026
+type: software

@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.0625/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "Round 4 lane C on parent T29: raise the k1 tie power in the inner deficit amplitude from 1/4 to 17/64, -C D (sigma_8/0.8)^(1/8) k1^(17/64). A suite whose missing gas is redistributed on smaller scales (larger k1) loses slightly more inner power per unit deficit. Rung-1 scan lifts SIMBA smoothly; Astrid stays in its high state at 1/4 and 17/64 only.",
+ "predicted_logZ_cross": -755.3,
+ "predicted_chi2_mean": 0.17
+}

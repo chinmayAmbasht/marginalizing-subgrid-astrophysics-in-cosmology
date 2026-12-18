@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0625*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625 - C*D*(sigma_8/0.8)**0.125*k1**0.265625)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "Round 5 lane A on parent T34, the combination rule: T34 plus the round-4 improving siblings' changes to T29. (i) T32: the B-bump wavenumber's sigma_8 power 1/16 -> 5/64, u = k (Ob/Om) (s8/0.8)^(5/64)/f_b in both places; (ii) T33: the retained-gas amplitude gains (f_b/0.1)^(1/16), E f_b (f_b/0.1)^(1/16) ((Ob/Om)/0.16)^(9/16). Scratch probes show the gains add on T34 (-750.8 and -745.3 alone, -740.7 together) with Astrid in its high state.",
+ "predicted_logZ_cross": -740.7,
+ "predicted_chi2_mean": 0.17
+}

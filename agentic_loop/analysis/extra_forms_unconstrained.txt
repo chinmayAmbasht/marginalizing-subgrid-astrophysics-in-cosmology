@@ -1,0 +1,23 @@
+# unconstrained PySR equations not rescored in the v4 run;
+# U_c11 and U_c12 were rescored there. One key per line, for run_extra_forms_node.sh
+U_c01
+U_c03
+U_c04
+U_c05
+U_c07
+U_c09
+U_c10
+U_c13
+U_c15
+U_c16
+U_c17
+U_c18
+U_c19
+U_c20
+U_c21
+U_c23
+U_c25
+U_c27
+U_c28
+U_c29
+U_c30

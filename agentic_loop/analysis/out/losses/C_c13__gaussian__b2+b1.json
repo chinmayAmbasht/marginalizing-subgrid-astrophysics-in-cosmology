@@ -1,0 +1,52 @@
+{
+ "key": "C_c13",
+ "prior": "gaussian",
+ "marginalized": [
+  "b2",
+  "b1"
+ ],
+ "M": 2,
+ "n_coeff": 3,
+ "dof_per_box": 14,
+ "suites": {
+  "IllustrisTNG": {
+   "n_boxes": 943,
+   "L_zero": 5.700305980534877,
+   "L_map": 4.949591079267821,
+   "chi2_nu": 0.35354221994770146,
+   "fractional_rms_median": 0.03778853353510239,
+   "at_bound_fraction": 0.0
+  },
+  "SIMBA": {
+   "n_boxes": 918,
+   "L_zero": 248.35369967854447,
+   "L_map": 75.63100433886493,
+   "chi2_nu": 5.402214595633209,
+   "fractional_rms_median": 0.048505380761298456,
+   "at_bound_fraction": 0.0
+  },
+  "Astrid": {
+   "n_boxes": 927,
+   "L_zero": 7.992473741147397,
+   "L_map": 4.960237153414932,
+   "chi2_nu": 0.35430265381535225,
+   "fractional_rms_median": 0.035495713823379786,
+   "at_bound_fraction": 0.0
+  },
+  "Swift-EAGLE": {
+   "n_boxes": 938,
+   "L_zero": 5.784657307445559,
+   "L_map": 4.94641457659374,
+   "chi2_nu": 0.35331532689955286,
+   "fractional_rms_median": 0.03955726461822344,
+   "at_bound_fraction": 0.0
+  }
+ },
+ "L_zero": 66.95778417691808,
+ "L_map": 22.621811787035355,
+ "chi2_nu": 1.6158436990739542,
+ "fractional_rms_median": 0.040354901537192046,
+ "fractional_rms_zero_shot_median": 0.042310783470230436,
+ "at_bound_fraction": 0.0,
+ "seconds": 1
+}

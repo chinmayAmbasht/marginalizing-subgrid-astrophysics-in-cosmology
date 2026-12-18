@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b - C*D*k1**0.5)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "T15 (inner halo-gas wavenumber y = k (D/0.05)^0.75 (sigma_8/0.8)/k1) with T14's tie of the inner deficit amplitude to the inner scale, -C D sqrt(k1): the two changes act on different pieces (where the bound-gas suppression saturates vs how its plateau scales with that radius) and stack: scratch engine -1949 with {k1}.",
+ "predicted_logZ_cross": -1949,
+ "predicted_chi2_mean": 0.19
+}

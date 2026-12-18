@@ -1,0 +1,7 @@
+{"expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T02 with the scale-dependent amplitude B x/(1+x) evaluated on the coefficient-free retained-fraction wavenumber u = k (Omega_b/Omega_m)/f_b instead of the fitted reach x = u/k0: the reach k0 sets only where the displaced-gas weight switches on, the extra suppression of the ejected gas grows with the retention-scaled wavenumber in every suite. Decoupling the amplitude shape from k0 removes the A/B-k0 trade that made SIMBA need a joint three-coefficient move.",
+ "predicted_logZ_cross": -4566, "predicted_chi2_mean": 0.14}

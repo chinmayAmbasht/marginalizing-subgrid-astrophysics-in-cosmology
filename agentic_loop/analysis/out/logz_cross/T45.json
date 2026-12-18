@@ -1,0 +1,27 @@
+{
+ "key": "T45",
+ "logZ_cross": 61416.063334701896,
+ "sigma_fold": 45719.401841251674,
+ "per_fold_logZ": {
+  "IllustrisTNG": 38399.52798423398,
+  "SIMBA": -53199.06235031596,
+  "Astrid": 39641.042510077255,
+  "Swift-EAGLE": 36574.55519070662
+ },
+ "marginalized": [],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 61416.063334701896
+  },
+  {
+   "R": [
+    "A"
+   ],
+   "logZ_cross": 71412.18945744974
+  }
+ ],
+ "n_coeff": 5,
+ "engine": "vsurvey_polished",
+ "seconds": 3
+}

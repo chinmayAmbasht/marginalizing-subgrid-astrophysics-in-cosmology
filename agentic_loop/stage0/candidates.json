@@ -1,0 +1,71 @@
+{
+ "candidates": [
+  {
+   "key": "T11",
+   "submission": "agentic_loop/stage0/candidates/T11.json"
+  },
+  {
+   "key": "T13",
+   "submission": "agentic_loop/stage0/candidates/T13.json"
+  },
+  {
+   "key": "T30",
+   "submission": "agentic_loop/stage0/candidates/T30.json"
+  },
+  {
+   "key": "T31",
+   "submission": "agentic_loop/stage0/candidates/T31.json"
+  },
+  {
+   "key": "T14",
+   "submission": "agentic_loop/stage0/candidates/T14.json"
+  },
+  {
+   "key": "T26",
+   "submission": "agentic_loop/stage0/candidates/T26.json"
+  },
+  {
+   "key": "T57",
+   "submission": "agentic_loop/stage0/candidates/T57.json"
+  },
+  {
+   "key": "T56",
+   "submission": "agentic_loop/stage0/candidates/T56.json"
+  },
+  {
+   "key": "T12",
+   "submission": "agentic_loop/stage0/candidates/T12.json"
+  },
+  {
+   "key": "T24",
+   "submission": "agentic_loop/stage0/candidates/T24.json"
+  },
+  {
+   "key": "T10",
+   "submission": "agentic_loop/stage0/candidates/T10.json"
+  },
+  {
+   "key": "T16",
+   "submission": "agentic_loop/stage0/candidates/T16.json"
+  },
+  {
+   "key": "T33",
+   "submission": "agentic_loop/stage0/candidates/T33.json"
+  },
+  {
+   "key": "T28",
+   "submission": "agentic_loop/stage0/candidates/T28.json"
+  },
+  {
+   "key": "T35",
+   "submission": "agentic_loop/stage0/candidates/T35.json"
+  }
+ ],
+ "seeds": {
+  "S1": "T35",
+  "S2": "T31",
+  "S3": "T30",
+  "S4": "T57",
+  "S5": "T33"
+ }
+}

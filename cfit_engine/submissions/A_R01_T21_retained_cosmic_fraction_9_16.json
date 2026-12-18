@@ -1,0 +1,8 @@
+{"expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625 - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m", "sigma_8"],
+ "hypothesis": "Round 1 lane A on parent T21: raise the cosmic-baryon-fraction power of the retained-gas inner amplitude from 1/2 to 9/16, E f_b ((Ob/Om)/0.16)^0.5625. At fixed halo baryon fraction the bound gas is a larger share of the matter when Ob/Om is larger. Amplitude-only change: k^2 onset and bounded high-k end unchanged. Scratch scan shows a narrow high-Astrid placement window (0.55-0.57), flagged as fragile.",
+ "predicted_logZ_cross": -860.8,
+ "predicted_chi2_mean": 0.19}

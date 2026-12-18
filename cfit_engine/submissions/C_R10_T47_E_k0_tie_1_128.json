@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*k0**0.0625*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.0078125 - C*D*(sigma_8/0.8)**0.125*k1**0.265625*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "T47 with the retained-gas inner amplitude tied weakly to the outer displacement scale: E f_b (Ob/Om/0.16)^(9/16) (f_b/0.1)^(1/16) -> ... k0^(1/128). Completes the k0 ties on the inner amplitudes (C already carries k0^(-3/64)); a constant-in-k factor (0.98-1.03 over the k0 range), so the k^2 onset and bounded high-k end are as in T47. Rung 1 in scratch: -674.9 (T47 -675.9), Astrid +2504 high.",
+ "predicted_logZ_cross": -674.9,
+ "predicted_chi2_mean": 0.17
+}

@@ -1,0 +1,545 @@
+budget: 1000
+n_used: 5
+trials:
+- trial: T01
+  expr: -D*(((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))*(A + B*(k*D**0.5/k0)/(1 + (k*D**0.5/k0))) + C*(k/kb)**2/(1 + (k/kb)**2)**2)
+  lin:
+  - A
+  - B
+  - C
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    kb:
+      lo: 0.05
+      hi: 20
+      spacing: log
+  features:
+  - D
+  hypothesis: 'T07 soft-tail sqrt(D) knee (shared positive B, lowest chi2) plus T08''s universal D^1 low-k bump C*D*y^2/(1+y^2)^2
+    at its own fixed scale kb (y=k/kb): mixes D^1 into the D^2 low-k scaling for Astrid/Swift without touching the plateau.'
+  predicted_logZ_cross: 124600
+  predicted_chi2_mean: 9.0
+  submitted: '2026-12-04 14:19:26'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -14454.9
+  marginalized:
+  - k0
+  sigma_fold: 12270.9
+  ladder:
+  - R: []
+    logZ_cross: -107412.4
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -14454.9
+    promoted: true
+  - R:
+    - k0
+    - A
+    logZ_cross: -13494.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2698.5
+    SIMBA: -21996.6
+    Astrid: 1678.6
+    Swift-EAGLE: 3164.6
+  L_zero_shot: 68.419
+  L_zero_shot_per_fold:
+    IllustrisTNG: 2.958
+    SIMBA: 263.106
+    Astrid: 4.759
+    Swift-EAGLE: 2.853
+  L_map: 3.635
+  L_map_per_fold:
+    IllustrisTNG: 1.213
+    SIMBA: 10.923
+    Astrid: 1.212
+    Swift-EAGLE: 1.193
+  chi2_per_suite:
+    IllustrisTNG: 0.11
+    SIMBA: 0.993
+    Astrid: 0.11
+    Swift-EAGLE: 0.108
+  chi2_mean: 0.33
+  chi2_std: 0.383
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.11
+    SIMBA: 0.993
+    Astrid: 0.11
+    Swift-EAGLE: 0.108
+  fold_mu:
+    IllustrisTNG:
+      A: 1.075
+      B: 1.788
+      C: 0.5425
+      k0: -0.3331
+      kb: 0.0909
+    SIMBA:
+      A: 1.122
+      B: 1.9093
+      C: -0.1061
+      k0: -0.2789
+      kb: 0.1903
+    Astrid:
+      A: 0.6042
+      B: 2.4639
+      C: 1.0731
+      k0: -0.2796
+      kb: 0.0253
+    Swift-EAGLE:
+      A: 1.3899
+      B: 1.4544
+      C: 0.6143
+      k0: -0.3034
+      kb: 0.1851
+  residuals: cfit_engine/stage0/shard_0/residuals/T01.md
+  n_coeff: 5
+  nl_nodes: 41
+  seconds: 206
+- trial: T02
+  expr: -D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*D**0.5/k0)**2/(1
+    + (k*D**0.5/k0)**2)))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: T29 (best) times the soft tail (A + B x0/(1+x0)), x0 = k sqrt(D)/k0, on the whole two-scale knee (T18's product
+    structure, load-bearing per T22) with T23's D^0.75 f_b/D core. TNG/Swift keep the soft-tail residual pattern (+0.6..1
+    sigma at k 1-4, -0.3..-0.4 at k > 8); A8 (T26) showed the tail is a shared positive feature on the D^0.75 core (+98 on
+    T23).
+  predicted_logZ_cross: 128300
+  predicted_chi2_mean: 11.5
+  submitted: '2026-12-04 14:22:54'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -8374.2
+  marginalized:
+  - k0
+  sigma_fold: 9287.4
+  ladder:
+  - R: []
+    logZ_cross: -79953.8
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -8374.2
+    promoted: true
+  - R:
+    - k0
+    - k1
+    logZ_cross: -7621.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2970.8
+    SIMBA: -15986.7
+    Astrid: 1571.1
+    Swift-EAGLE: 3070.6
+  L_zero_shot: 53.441
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.018
+    SIMBA: 199.953
+    Astrid: 4.387
+    Swift-EAGLE: 3.404
+  L_map: 1.261
+  L_map_per_fold:
+    IllustrisTNG: 1.727
+    SIMBA: 1.397
+    Astrid: 1.16
+    Swift-EAGLE: 0.758
+  chi2_per_suite:
+    IllustrisTNG: 0.173
+    SIMBA: 0.14
+    Astrid: 0.116
+    Swift-EAGLE: 0.076
+  chi2_mean: 0.126
+  chi2_std: 0.035
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.173
+    SIMBA: 0.14
+    Astrid: 0.116
+    Swift-EAGLE: 0.076
+  fold_mu:
+    IllustrisTNG:
+      A: 0.9925
+      B: 1.4998
+      C: 0.1635
+      E: 0.0514
+      k0: -0.606
+      k1: 0.2704
+    SIMBA:
+      A: 1.4681
+      B: 1.0492
+      C: -0.014
+      E: -0.2262
+      k0: -0.3552
+      k1: 0.5826
+    Astrid:
+      A: 1.3393
+      B: 1.4215
+      C: -0.3483
+      E: -0.4195
+      k0: -0.4985
+      k1: 0.3836
+    Swift-EAGLE:
+      A: 1.2873
+      B: 1.838
+      C: -0.5706
+      E: 0.0459
+      k0: -0.5746
+      k1: 0.1798
+  residuals: cfit_engine/stage0/shard_0/residuals/T02.md
+  n_coeff: 6
+  nl_nodes: 41
+  seconds: 533
+- trial: T03
+  expr: -D*((k*D**0.5/k0)**2/(1 + (k*D**0.5/k0)**2))*(A + B*(k*D**0.5/k0)/(1 + k*D**0.5/k0)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1
+    + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - B
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  hypothesis: '[orchestrator-proposed; Chi2Push X07, chi2-targeted; resubmitted to the main loop as T57 on 2026-11-14] T07
+    + T36 redistribution core'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-04 14:31:48'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 0.991
+  logZ_cross: -10055.9
+  marginalized:
+  - k0
+  sigma_fold: 10060.8
+  ladder:
+  - R: []
+    logZ_cross: -76448.8
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -10055.9
+    promoted: true
+  - R:
+    - k0
+    - C
+    logZ_cross: -8867.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 3012.4
+    SIMBA: -17570.5
+    Astrid: 1541.1
+    Swift-EAGLE: 2961.2
+  L_zero_shot: 51.517
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.773
+    SIMBA: 189.979
+    Astrid: 4.561
+    Swift-EAGLE: 3.757
+  L_map: 0.937
+  L_map_per_fold:
+    IllustrisTNG: 0.7
+    SIMBA: 1.653
+    Astrid: 0.599
+    Swift-EAGLE: 0.795
+  chi2_per_suite:
+    IllustrisTNG: 0.07
+    SIMBA: 0.165
+    Astrid: 0.06
+    Swift-EAGLE: 0.08
+  chi2_mean: 0.094
+  chi2_std: 0.042
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.07
+    SIMBA: 0.165
+    Astrid: 0.06
+    Swift-EAGLE: 0.08
+  fold_mu:
+    IllustrisTNG:
+      A: 1.2743
+      B: 2.1029
+      C: -1.0854
+      E: -0.0945
+      k0: -0.557
+      k1: 0.4033
+    SIMBA:
+      A: 2.5473
+      B: 0.4361
+      C: -0.7982
+      E: -0.3467
+      k0: -0.2748
+      k1: 0.6335
+    Astrid:
+      A: 1.3856
+      B: 2.1587
+      C: -1.4165
+      E: -0.6089
+      k0: -0.4581
+      k1: 0.5327
+    Swift-EAGLE:
+      A: 0.8192
+      B: 3.4884
+      C: -1.7462
+      E: 0.1296
+      k0: -0.5976
+      k1: 0.2273
+  residuals: cfit_engine/stage0/shard_0/residuals/T03.md
+  n_coeff: 6
+  nl_nodes: 41
+  seconds: 357
+- trial: T04
+  expr: -D*((Omega_b_over_Omega_m*(k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2) + (1 - Omega_b_over_Omega_m)*(k*D**0.5/k2)**2/(1
+    + (k*D**0.5/k2)**2))*(A + B*(k*D**0.5/k2)/(1 + (k*D**0.5/k2))) + C*(k*(D/0.05)**0.5/kc)**2/(1 + (k*(D/0.05)**0.5/kc)**2))
+  lin:
+  - A
+  - B
+  - C
+  nl:
+    k2:
+      lo: 0.05
+      hi: 20
+      spacing: log
+    kc:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: 'T18 with the D^1 core reached at a deficit-set scale W2(k (D/0.05)^0.5/kc) (B7/T20 lesson applied to C7''s
+    best): all three components scale as 1/sqrt(D); aims at Astrid''s k > 3 tail and per-box chi2.'
+  predicted_logZ_cross: 125240
+  predicted_chi2_mean: 7.0
+  submitted: '2026-12-04 14:37:47'
+  status: scored
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: false
+    G0_U_min_frac_pass: 0.834
+  logZ_cross: -26433.1
+  marginalized:
+  - C
+  sigma_fold: 14432.3
+  ladder:
+  - R: []
+    logZ_cross: -72569.7
+    promoted: true
+  - R:
+    - C
+    logZ_cross: -26433.1
+    promoted: true
+  - R:
+    - C
+    - A
+    logZ_cross: -12501.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 1255.5
+    SIMBA: -28137.9
+    Astrid: -1525.9
+    Swift-EAGLE: 1975.2
+  L_zero_shot: 49.381
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.74
+    SIMBA: 172.926
+    Astrid: 11.115
+    Swift-EAGLE: 7.742
+  L_map: 0.607
+  L_map_per_fold:
+    IllustrisTNG: 0.718
+    SIMBA: 0.843
+    Astrid: 0.423
+    Swift-EAGLE: 0.446
+  chi2_per_suite:
+    IllustrisTNG: 0.065
+    SIMBA: 0.077
+    Astrid: 0.038
+    Swift-EAGLE: 0.041
+  chi2_mean: 0.055
+  chi2_std: 0.016
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.065
+    SIMBA: 0.077
+    Astrid: 0.038
+    Swift-EAGLE: 0.041
+  fold_mu:
+    IllustrisTNG:
+      A: 2.0504
+      B: 1.1052
+      C: -0.5543
+      k2: -0.5972
+      kc: -0.4014
+    SIMBA:
+      A: 1.4153
+      B: 3.2788
+      C: 0.4937
+      k2: -0.0825
+      kc: -0.0901
+    Astrid:
+      A: 1.0704
+      B: 3.7031
+      C: 0.4275
+      k2: -0.2164
+      kc: -0.2308
+    Swift-EAGLE:
+      A: 1.5723
+      B: 3.3594
+      C: -0.0325
+      k2: -0.2669
+      kc: 0.0113
+  residuals: cfit_engine/stage0/shard_0/residuals/T04.md
+  n_coeff: 5
+  nl_nodes: 41
+  seconds: 423
+- trial: T05
+  expr: -A*D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*D**0.5/k0)**3/(1
+    + (k*D**0.5/k0)**2)**1.5)) + (E*f_b - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))
+  lin:
+  - A
+  - C
+  - E
+  nl:
+    k0:
+      lo: 0.01
+      hi: 10
+      spacing: log
+    k1:
+      lo: 0.05
+      hi: 30
+      spacing: log
+  features:
+  - D
+  - f_b
+  - Omega_b_over_Omega_m
+  hypothesis: T29 with the dominant free (1-w) halo component of the rank-1 two-scale knee sharpened to B9's k^3 shape x^3/(1+x^2)^1.5
+    (T27's k=0.36 fix) while the fixed 0.68 baryon component stays W2; D^0.75 f_b/D core unchanged; p=5.
+  predicted_logZ_cross: 128300
+  predicted_chi2_mean: 10.5
+  submitted: '2026-12-04 14:44:51'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -17351.5
+  marginalized:
+  - k0
+  sigma_fold: 13818.1
+  ladder:
+  - R: []
+    logZ_cross: -71943.9
+    promoted: true
+  - R:
+    - k0
+    logZ_cross: -17351.5
+    promoted: true
+  - R:
+    - k0
+    - k1
+    logZ_cross: -9230.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2743.0
+    SIMBA: -25045.9
+    Astrid: 1766.0
+    Swift-EAGLE: 3185.4
+  L_zero_shot: 49.082
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.376
+    SIMBA: 182.87
+    Astrid: 4.346
+    Swift-EAGLE: 4.737
+  L_map: 3.465
+  L_map_per_fold:
+    IllustrisTNG: 0.646
+    SIMBA: 9.925
+    Astrid: 1.478
+    Swift-EAGLE: 1.81
+  chi2_per_suite:
+    IllustrisTNG: 0.059
+    SIMBA: 0.902
+    Astrid: 0.134
+    Swift-EAGLE: 0.165
+  chi2_mean: 0.315
+  chi2_std: 0.341
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.059
+    SIMBA: 0.902
+    Astrid: 0.134
+    Swift-EAGLE: 0.165
+  fold_mu:
+    IllustrisTNG:
+      A: 1.5598
+      C: 0.7352
+      E: -0.2641
+      k0: -0.65
+      k1: 0.5989
+    SIMBA:
+      A: 1.2814
+      C: 0.9721
+      E: -0.4224
+      k0: -0.55
+      k1: 0.6432
+    Astrid:
+      A: 1.1376
+      C: 0.9957
+      E: -0.8781
+      k0: -0.625
+      k1: 0.7867
+    Swift-EAGLE:
+      A: 1.6758
+      C: 0.4008
+      E: -0.5062
+      k0: -0.625
+      k1: 0.6208
+  residuals: cfit_engine/stage0/shard_0/residuals/T05.md
+  n_coeff: 5
+  nl_nodes: 41
+  seconds: 222

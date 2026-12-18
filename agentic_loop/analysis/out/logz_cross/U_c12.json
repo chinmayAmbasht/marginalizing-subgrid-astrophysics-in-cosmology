@@ -1,0 +1,27 @@
+{
+ "key": "U_c12",
+ "logZ_cross": 84202.5618546546,
+ "sigma_fold": 38304.35392587731,
+ "per_fold_logZ": {
+  "IllustrisTNG": 41924.402781674136,
+  "SIMBA": -36323.85930584966,
+  "Astrid": 37304.57553484883,
+  "Swift-EAGLE": 41297.4428439813
+ },
+ "marginalized": [],
+ "ladder": [
+  {
+   "R": [],
+   "logZ_cross": 84202.5618546546
+  },
+  {
+   "R": [
+    "A1"
+   ],
+   "logZ_cross": 111492.45554107061
+  }
+ ],
+ "n_coeff": 2,
+ "engine": "vsurvey_polished",
+ "seconds": 0
+}

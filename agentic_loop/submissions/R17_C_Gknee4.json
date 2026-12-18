@@ -1,0 +1,7 @@
+{"expr": "-D*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + 1.15*(k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D**3/Omega_b_over_Omega_m**2)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3)) - G*D*((k/4)**4/(1 + (k/4)**4))",
+ "lin": ["A", "C", "E", "G"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "G": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T47 with the fixed high-k deepening knee moved from k=5 to k=4 h/Mpc: earlier inner-halo deepening takes more of the k~4-6 residual, giving a safer {k1,E} promotion (stride-60 gain/need 1.21); k/6 probe lost (-29, gain/need 0.98), so k/5 vs k/4 settles the knee.",
+ "predicted_logZ_box": 159500, "predicted_chi2_mean": 0.80}

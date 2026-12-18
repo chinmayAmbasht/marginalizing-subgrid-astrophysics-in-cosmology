@@ -1,0 +1,7 @@
+{"expr": "-D*(D/Omega_b_over_Omega_m/0.4)**0.5*((k*(D/f_b)**0.5/k0)**4/(1 + (k*(D/f_b)**0.5/k0)**2)**2)*(A + (k*(D/f_b)**0.5/k0)/(1 + (k*(D/f_b)**0.5/k0))) + (E*Omega_b_over_Omega_m - C*D**2/Omega_b_over_Omega_m)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**6)**(1/3))",
+ "lin": ["A", "C", "E"],
+ "nl": {"k0": {"lo": 0.01, "hi": 10, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m"],
+ "hypothesis": "T28 with the ejection-term prefactor -D -> -D*(D/Omega_b_over_Omega_m/0.4)**0.5: the high-k ejected-gas depth grows faster than linearly in the deficit, scaled by the ejected share of the cosmic baryon budget.",
+ "predicted_logZ_box": 159600, "predicted_chi2_mean": 1.17}

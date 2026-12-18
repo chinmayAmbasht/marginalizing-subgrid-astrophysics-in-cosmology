@@ -1,0 +1,2001 @@
+budget: 1000
+n_used: 20
+n_records: 20
+counted_statuses:
+- presentable
+- scored
+- screened
+trials:
+- trial: T01
+  expr: -D*(A1*(1 - Omega_b_over_Omega_m)*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*f_b*((k/(k2*(Omega_m/0.3)**(1/3)))**2/(1 +
+    (k/(k2*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    k2:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G244] C_fit prescreen rank 3: [ablation A3 grammar G244] M2 kernels=[(''1-wb'', ''none'', ''k1''),
+    (''fb'', ''Om'', ''k2'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:12:54'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -26417.3
+  marginalized:
+  - k1
+  sigma_fold: 17348.2
+  ladder:
+  - R: []
+    logZ_cross: -75293.3
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -26417.3
+    promoted: true
+  - R:
+    - k1
+    - k2
+    logZ_cross: -15988.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2491.2
+    SIMBA: -32606.4
+    Astrid: 1098.0
+    Swift-EAGLE: 2599.9
+  L_zero_shot: 50.828
+  L_zero_shot_per_fold:
+    IllustrisTNG: 11.07
+    SIMBA: 175.724
+    Astrid: 6.751
+    Swift-EAGLE: 9.765
+  L_map: 2.716
+  L_map_per_fold:
+    IllustrisTNG: 3.03
+    SIMBA: 3.777
+    Astrid: 1.759
+    Swift-EAGLE: 2.3
+  chi2_per_suite:
+    IllustrisTNG: 0.252
+    SIMBA: 0.315
+    Astrid: 0.147
+    Swift-EAGLE: 0.192
+  chi2_mean: 0.226
+  chi2_std: 0.063
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.252
+    SIMBA: 0.315
+    Astrid: 0.147
+    Swift-EAGLE: 0.192
+  fold_mu:
+    IllustrisTNG:
+      A1: 2.201
+      A2: 5.1426
+      k1: 0.0089
+      k2: -0.1027
+    SIMBA:
+      A1: 1.8964
+      A2: 6.3375
+      k1: 0.1578
+      k2: -0.0911
+    Astrid:
+      A1: 1.7231
+      A2: 9.3294
+      k1: 0.1056
+      k2: 0.4049
+    Swift-EAGLE:
+      A1: 2.1163
+      A2: 5.4673
+      k1: 0.024
+      k2: -0.0925
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T01.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 174
+- trial: T02
+  expr: -D*(A1*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*f_b*((k/(k1*D**beta))**2/(1 + (k/(k1*D**beta))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    beta:
+      lo: -1.5
+      hi: 1.5
+      spacing: lin
+  features:
+  - D
+  - f_b
+  hypothesis: '[ablation A3 G056] C_fit prescreen rank 6: [ablation A3 grammar G056] M2 kernels=[(''1'', ''none'', ''k1''),
+    (''fb'', ''Dbeta'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:15:50'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -13243.7
+  marginalized:
+  - k1
+  sigma_fold: 11358.7
+  ladder:
+  - R: []
+    logZ_cross: -85221.3
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -13243.7
+    promoted: true
+  - R:
+    - k1
+    - beta
+    logZ_cross: -12142.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2883.7
+    SIMBA: -20305.8
+    Astrid: 1213.1
+    Swift-EAGLE: 2965.4
+  L_zero_shot: 56.288
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.989
+    SIMBA: 206.542
+    Astrid: 6.136
+    Swift-EAGLE: 5.483
+  L_map: 2.673
+  L_map_per_fold:
+    IllustrisTNG: 2.312
+    SIMBA: 5.033
+    Astrid: 1.599
+    Swift-EAGLE: 1.749
+  chi2_per_suite:
+    IllustrisTNG: 0.193
+    SIMBA: 0.419
+    Astrid: 0.133
+    Swift-EAGLE: 0.146
+  chi2_mean: 0.223
+  chi2_std: 0.116
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.193
+    SIMBA: 0.419
+    Astrid: 0.133
+    Swift-EAGLE: 0.146
+  fold_mu:
+    IllustrisTNG:
+      A1: 1.6326
+      A2: 5.3348
+      k1: -0.051
+      beta: -0.2504
+    SIMBA:
+      A1: 1.3178
+      A2: 7.6492
+      k1: 0.074
+      beta: -0.15
+    Astrid:
+      A1: 1.0755
+      A2: 11.5912
+      k1: 0.024
+      beta: -0.4005
+    Swift-EAGLE:
+      A1: 1.6825
+      A2: 4.5945
+      k1: -0.001
+      beta: -0.1752
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T02.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 177
+- trial: T03
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/((k1/(1
+    + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G191] C_fit prescreen rank 9: [ablation A3 grammar G191] M2 kernels=[(''wb'', ''alphaD'', ''k1''),
+    (''1-wb'', ''alphaD'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:18:48'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -26978.3
+  marginalized:
+  - alpha
+  sigma_fold: 18152.9
+  ladder:
+  - R: []
+    logZ_cross: -72220.9
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -26978.3
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -12876.0
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2678.5
+    SIMBA: -33952.0
+    Astrid: 1308.4
+    Swift-EAGLE: 2986.8
+  L_zero_shot: 49.2
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.005
+    SIMBA: 177.267
+    Astrid: 4.965
+    Swift-EAGLE: 8.561
+  L_map: 2.237
+  L_map_per_fold:
+    IllustrisTNG: 1.527
+    SIMBA: 5.45
+    Astrid: 0.966
+    Swift-EAGLE: 1.006
+  chi2_per_suite:
+    IllustrisTNG: 0.127
+    SIMBA: 0.454
+    Astrid: 0.081
+    Swift-EAGLE: 0.084
+  chi2_mean: 0.186
+  chi2_std: 0.156
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.127
+    SIMBA: 0.454
+    Astrid: 0.081
+    Swift-EAGLE: 0.084
+  fold_mu:
+    IllustrisTNG:
+      A1: 1.5532
+      A2: 2.6383
+      k1: 0.4488
+      alpha: 12.2359
+    SIMBA:
+      A1: 2.8662
+      A2: 2.4264
+      k1: 0.5986
+      alpha: 12.217
+    Astrid:
+      A1: 4.0006
+      A2: 1.9381
+      k1: 0.3223
+      alpha: 3.4226
+    Swift-EAGLE:
+      A1: 2.7688
+      A2: 2.2341
+      k1: 0.399
+      alpha: 10.7505
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T03.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 125
+- trial: T04
+  expr: -D*(A1*(1 - Omega_b_over_Omega_m)*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + A2*f_b*((k/(k1*D**beta))**2/(1
+    + (k/(k1*D**beta))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    beta:
+      lo: -1.5
+      hi: 1.5
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G270] C_fit prescreen rank 12: [ablation A3 grammar G270] M2 kernels=[(''1-wb'', ''Om'', ''k1''),
+    (''fb'', ''Dbeta'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:20:54'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -13728.0
+  marginalized:
+  - k1
+  sigma_fold: 11712.9
+  ladder:
+  - R: []
+    logZ_cross: -87381.7
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -13728.0
+    promoted: true
+  - R:
+    - k1
+    - beta
+    logZ_cross: -11904.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2909.7
+    SIMBA: -20962.7
+    Astrid: 1314.1
+    Swift-EAGLE: 3010.9
+  L_zero_shot: 57.459
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.368
+    SIMBA: 210.555
+    Astrid: 5.742
+    Swift-EAGLE: 6.17
+  L_map: 3.107
+  L_map_per_fold:
+    IllustrisTNG: 2.142
+    SIMBA: 7.75
+    Astrid: 1.706
+    Swift-EAGLE: 0.831
+  chi2_per_suite:
+    IllustrisTNG: 0.179
+    SIMBA: 0.646
+    Astrid: 0.142
+    Swift-EAGLE: 0.069
+  chi2_mean: 0.259
+  chi2_std: 0.227
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.179
+    SIMBA: 0.646
+    Astrid: 0.142
+    Swift-EAGLE: 0.069
+  fold_mu:
+    IllustrisTNG:
+      A1: 2.1808
+      A2: 7.0862
+      k1: -0.001
+      beta: -0.2246
+    SIMBA:
+      A1: 2.0406
+      A2: 8.1171
+      k1: 0.149
+      beta: -0.1246
+    Astrid:
+      A1: 1.5707
+      A2: 12.9946
+      k1: 0.074
+      beta: -0.3996
+    Swift-EAGLE:
+      A1: 2.3322
+      A2: 5.5849
+      k1: 0.049
+      beta: -0.1492
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T04.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 166
+- trial: T05
+  expr: -A*D*((1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + f_b*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1
+    + (k/(k1*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G261] C_fit prescreen rank 15: [ablation A3 grammar G261] M2 kernels=[(''1-wb'', ''alphaD'', ''k1''),
+    (''fb'', ''Om'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:23:41'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -23268.4
+  marginalized:
+  - alpha
+  sigma_fold: 16252.6
+  ladder:
+  - R: []
+    logZ_cross: -80047.3
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -23268.4
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -11410.0
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2489.7
+    SIMBA: -30185.5
+    Astrid: 1652.1
+    Swift-EAGLE: 2775.2
+  L_zero_shot: 53.487
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.839
+    SIMBA: 199.023
+    Astrid: 4.233
+    Swift-EAGLE: 5.852
+  L_map: 3.65
+  L_map_per_fold:
+    IllustrisTNG: 1.668
+    SIMBA: 10.442
+    Astrid: 1.072
+    Swift-EAGLE: 1.419
+  chi2_per_suite:
+    IllustrisTNG: 0.128
+    SIMBA: 0.803
+    Astrid: 0.082
+    Swift-EAGLE: 0.109
+  chi2_mean: 0.281
+  chi2_std: 0.302
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.128
+    SIMBA: 0.803
+    Astrid: 0.082
+    Swift-EAGLE: 0.109
+  fold_mu:
+    IllustrisTNG:
+      A: 2.9221
+      k1: 0.5239
+      alpha: 15.4145
+    SIMBA:
+      A: 3.1273
+      k1: 0.6988
+      alpha: 16.5757
+    Astrid:
+      A: 2.9465
+      k1: 0.4488
+      alpha: 8.1176
+    Swift-EAGLE:
+      A: 2.8701
+      k1: 0.474
+      alpha: 13.3749
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T05.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 84
+- trial: T06
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + A2*f_b*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1
+    + (k/(k1*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G199] C_fit prescreen rank 18: [ablation A3 grammar G199] M2 kernels=[(''wb'', ''alphaD'', ''k1''),
+    (''fb'', ''Om'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:25:06'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -22274.3
+  marginalized:
+  - k1
+  sigma_fold: 15473.0
+  ladder:
+  - R: []
+    logZ_cross: -95523.1
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -22274.3
+    promoted: true
+  - R:
+    - k1
+    - A2
+    logZ_cross: -20309.4
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2591.7
+    SIMBA: -28744.3
+    Astrid: 987.5
+    Swift-EAGLE: 2890.7
+  L_zero_shot: 61.921
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.402
+    SIMBA: 232.435
+    Astrid: 6.425
+    Swift-EAGLE: 4.422
+  L_map: 4.779
+  L_map_per_fold:
+    IllustrisTNG: 2.703
+    SIMBA: 12.349
+    Astrid: 2.419
+    Swift-EAGLE: 1.643
+  chi2_per_suite:
+    IllustrisTNG: 0.225
+    SIMBA: 1.029
+    Astrid: 0.202
+    Swift-EAGLE: 0.137
+  chi2_mean: 0.398
+  chi2_std: 0.366
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.225
+    SIMBA: 1.029
+    Astrid: 0.202
+    Swift-EAGLE: 0.137
+  fold_mu:
+    IllustrisTNG:
+      A1: 10.5392
+      A2: -7.3041
+      k1: -0.001
+      alpha: -0.0417
+    SIMBA:
+      A1: 10.7244
+      A2: -6.7542
+      k1: 0.149
+      alpha: 0.25
+    Astrid:
+      A1: 10.1188
+      A2: -4.4235
+      k1: 0.149
+      alpha: 0.5416
+    Swift-EAGLE:
+      A1: 10.5165
+      A2: -6.0623
+      k1: 0.049
+      alpha: 0.25
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T06.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 124
+- trial: T07
+  expr: -D*(A1*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + A2*f_b*((k/(k2*(Omega_m/0.3)**(1/3)))**2/(1
+    + (k/(k2*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    k2:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+  features:
+  - D
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G138] C_fit prescreen rank 21: [ablation A3 grammar G138] M2 kernels=[(''1'', ''Om'', ''k1''),
+    (''fb'', ''Om'', ''k2'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:27:11'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -11093.8
+  marginalized:
+  - k1
+  sigma_fold: 10474.4
+  ladder:
+  - R: []
+    logZ_cross: -90772.5
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -11093.8
+    promoted: true
+  - R:
+    - k1
+    - A1
+    logZ_cross: -10722.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2941.9
+    SIMBA: -18439.8
+    Astrid: 1327.6
+    Swift-EAGLE: 3076.5
+  L_zero_shot: 59.295
+  L_zero_shot_per_fold:
+    IllustrisTNG: 7.921
+    SIMBA: 216.063
+    Astrid: 5.815
+    Swift-EAGLE: 7.382
+  L_map: 2.233
+  L_map_per_fold:
+    IllustrisTNG: 2.364
+    SIMBA: 3.715
+    Astrid: 1.073
+    Swift-EAGLE: 1.779
+  chi2_per_suite:
+    IllustrisTNG: 0.197
+    SIMBA: 0.31
+    Astrid: 0.089
+    Swift-EAGLE: 0.148
+  chi2_mean: 0.186
+  chi2_std: 0.081
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.197
+    SIMBA: 0.31
+    Astrid: 0.089
+    Swift-EAGLE: 0.148
+  fold_mu:
+    IllustrisTNG:
+      A1: 1.9477
+      A2: 5.335
+      k1: 0.024
+      k2: 0.3268
+    SIMBA:
+      A1: 2.0642
+      A2: 4.2274
+      k1: 0.199
+      k2: 0.3788
+    Astrid:
+      A1: 1.785
+      A2: 9.2579
+      k1: 0.149
+      k2: 0.6264
+    Swift-EAGLE:
+      A1: 1.9601
+      A2: 3.3425
+      k1: 0.049
+      k2: 0.2229
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T07.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 130
+- trial: T08
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/(k1*D**beta))**2/(1
+    + (k/(k1*D**beta))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    beta:
+      lo: -1.5
+      hi: 1.5
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G155] C_fit prescreen rank 24: [ablation A3 grammar G155] M2 kernels=[(''wb'', ''none'', ''k1''),
+    (''1-wb'', ''Dbeta'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:29:22'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -19189.3
+  marginalized:
+  - k1
+  sigma_fold: 14510.3
+  ladder:
+  - R: []
+    logZ_cross: -79831.0
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -19189.3
+    promoted: true
+  - R:
+    - k1
+    - A2
+    logZ_cross: -13333.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2804.7
+    SIMBA: -26533.6
+    Astrid: 1404.9
+    Swift-EAGLE: 3134.7
+  L_zero_shot: 53.364
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.296
+    SIMBA: 197.108
+    Astrid: 5.415
+    Swift-EAGLE: 5.638
+  L_map: 1.078
+  L_map_per_fold:
+    IllustrisTNG: 0.635
+    SIMBA: 2.128
+    Astrid: 1.026
+    Swift-EAGLE: 0.525
+  chi2_per_suite:
+    IllustrisTNG: 0.053
+    SIMBA: 0.177
+    Astrid: 0.085
+    Swift-EAGLE: 0.044
+  chi2_mean: 0.09
+  chi2_std: 0.053
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.053
+    SIMBA: 0.177
+    Astrid: 0.085
+    Swift-EAGLE: 0.044
+  fold_mu:
+    IllustrisTNG:
+      A1: 0.9873
+      A2: 2.9562
+      k1: -0.3259
+      beta: -0.4998
+    SIMBA:
+      A1: 1.4481
+      A2: 3.1529
+      k1: -0.2008
+      beta: -0.5748
+    Astrid:
+      A1: 2.5439
+      A2: 2.6932
+      k1: -0.0506
+      beta: -0.3246
+    Swift-EAGLE:
+      A1: 2.2408
+      A2: 2.556
+      k1: -0.201
+      beta: -0.4
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T08.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 122
+- trial: T09
+  expr: -D*(A1*(1 - Omega_b_over_Omega_m)*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/(k1*D**beta))**2/(1
+    + (k/(k1*D**beta))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    beta:
+      lo: -1.5
+      hi: 1.5
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G228] C_fit prescreen rank 27: [ablation A3 grammar G228] M2 kernels=[(''1-wb'', ''none'', ''k1''),
+    (''1-wb'', ''Dbeta'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:31:26'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -15103.4
+  marginalized:
+  - k1
+  sigma_fold: 12016.3
+  ladder:
+  - R: []
+    logZ_cross: -88980.4
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -15103.4
+    promoted: true
+  - R:
+    - k1
+    - A1
+    logZ_cross: -11648.9
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2399.2
+    SIMBA: -21781.1
+    Astrid: 1476.0
+    Swift-EAGLE: 2802.5
+  L_zero_shot: 58.357
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.112
+    SIMBA: 219.199
+    Astrid: 4.842
+    Swift-EAGLE: 4.277
+  L_map: 3.339
+  L_map_per_fold:
+    IllustrisTNG: 1.89
+    SIMBA: 8.604
+    Astrid: 1.515
+    Swift-EAGLE: 1.345
+  chi2_per_suite:
+    IllustrisTNG: 0.158
+    SIMBA: 0.717
+    Astrid: 0.126
+    Swift-EAGLE: 0.112
+  chi2_mean: 0.278
+  chi2_std: 0.254
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.158
+    SIMBA: 0.717
+    Astrid: 0.126
+    Swift-EAGLE: 0.112
+  fold_mu:
+    IllustrisTNG:
+      A1: 0.6942
+      A2: 2.7177
+      k1: -0.351
+      beta: -0.7002
+    SIMBA:
+      A1: 0.1124
+      A2: 3.5113
+      k1: -0.326
+      beta: -0.6841
+    Astrid:
+      A1: 0.6454
+      A2: 2.8779
+      k1: -0.2261
+      beta: -0.6051
+    Swift-EAGLE:
+      A1: 0.6538
+      A2: 2.6553
+      k1: -0.326
+      beta: -0.6519
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T09.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 115
+- trial: T10
+  expr: -A*D*(((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  hypothesis: '[ablation A3 G003] C_fit prescreen rank 30: [ablation A3 grammar G003] M1 kernels=[(''1'', ''alphaD'', ''k1'')]
+    shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:33:23'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -16011.4
+  marginalized:
+  - k1
+  sigma_fold: 13138.5
+  ladder:
+  - R: []
+    logZ_cross: -91278.7
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -16011.4
+    promoted: true
+  - R:
+    - k1
+    - alpha
+    logZ_cross: -10694.2
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2844.1
+    SIMBA: -23686.3
+    Astrid: 1655.4
+    Swift-EAGLE: 3175.4
+  L_zero_shot: 59.608
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.66
+    SIMBA: 224.085
+    Astrid: 4.582
+    Swift-EAGLE: 5.107
+  L_map: 8.209
+  L_map_per_fold:
+    IllustrisTNG: 1.996
+    SIMBA: 28.499
+    Astrid: 0.973
+    Swift-EAGLE: 1.368
+  chi2_per_suite:
+    IllustrisTNG: 0.154
+    SIMBA: 2.192
+    Astrid: 0.075
+    Swift-EAGLE: 0.105
+  chi2_mean: 0.631
+  chi2_std: 0.902
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.154
+    SIMBA: 2.192
+    Astrid: 0.075
+    Swift-EAGLE: 0.105
+  fold_mu:
+    IllustrisTNG:
+      A: 2.2408
+      k1: 0.349
+      alpha: 6.9515
+    SIMBA:
+      A: 2.4729
+      k1: 0.549
+      alpha: 8.2373
+    Astrid:
+      A: 2.4567
+      k1: 0.374
+      alpha: 4.9812
+    Swift-EAGLE:
+      A: 2.32
+      k1: 0.349
+      alpha: 6.6667
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T10.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 71
+- trial: T11
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1
+    + (k/((k1/(1 + alpha*D))))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G157] C_fit prescreen rank 33: [ablation A3 grammar G157] M2 kernels=[(''wb'', ''none'', ''k1''),
+    (''1-wb'', ''alphaD'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:34:36'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -9016.0
+  marginalized:
+  - alpha
+  - k1
+  sigma_fold: 9715.3
+  ladder:
+  - R: []
+    logZ_cross: -90535.8
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -35505.4
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -9016.0
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    - A2
+    logZ_cross: -8268.4
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2936.3
+    SIMBA: -16796.7
+    Astrid: 1717.0
+    Swift-EAGLE: 3127.5
+  L_zero_shot: 59.213
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.153
+    SIMBA: 223.95
+    Astrid: 4.783
+    Swift-EAGLE: 3.966
+  L_map: 3.663
+  L_map_per_fold:
+    IllustrisTNG: 1.604
+    SIMBA: 10.287
+    Astrid: 1.465
+    Swift-EAGLE: 1.295
+  chi2_per_suite:
+    IllustrisTNG: 0.134
+    SIMBA: 0.857
+    Astrid: 0.122
+    Swift-EAGLE: 0.108
+  chi2_mean: 0.305
+  chi2_std: 0.319
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.134
+    SIMBA: 0.857
+    Astrid: 0.122
+    Swift-EAGLE: 0.108
+  fold_mu:
+    IllustrisTNG:
+      A1: 1.9855
+      A2: 2.5568
+      k1: 0.4758
+      alpha: 12.8645
+    SIMBA:
+      A1: 3.3554
+      A2: 2.3222
+      k1: 0.5737
+      alpha: 12.0994
+    Astrid:
+      A1: 5.7679
+      A2: 1.7474
+      k1: 0.3986
+      alpha: 9.4368
+    Swift-EAGLE:
+      A1: 2.7847
+      A2: 2.074
+      k1: 0.3997
+      alpha: 10.9342
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T11.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 159
+- trial: T12
+  expr: -D*(A1*(1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + A2*f_b*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1
+    + (k/(k1*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  - f_b
+  hypothesis: '[ablation A3 G262] C_fit prescreen rank 36: [ablation A3 grammar G262] M2 kernels=[(''1-wb'', ''alphaD'', ''k1''),
+    (''fb'', ''Om'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:37:16'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -24492.4
+  marginalized:
+  - alpha
+  sigma_fold: 16771.9
+  ladder:
+  - R: []
+    logZ_cross: -93165.0
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -24492.4
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -8866.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2131.0
+    SIMBA: -31271.0
+    Astrid: 1757.1
+    Swift-EAGLE: 2890.4
+  L_zero_shot: 60.647
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.898
+    SIMBA: 230.259
+    Astrid: 4.399
+    Swift-EAGLE: 4.033
+  L_map: 5.299
+  L_map_per_fold:
+    IllustrisTNG: 1.553
+    SIMBA: 16.611
+    Astrid: 1.645
+    Swift-EAGLE: 1.388
+  chi2_per_suite:
+    IllustrisTNG: 0.129
+    SIMBA: 1.384
+    Astrid: 0.137
+    Swift-EAGLE: 0.116
+  chi2_mean: 0.442
+  chi2_std: 0.544
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.129
+    SIMBA: 1.384
+    Astrid: 0.137
+    Swift-EAGLE: 0.116
+  fold_mu:
+    IllustrisTNG:
+      A1: 2.6078
+      A2: 3.5764
+      k1: 0.4884
+      alpha: 12.8342
+    SIMBA:
+      A1: 2.5735
+      A2: 3.7572
+      k1: 0.5843
+      alpha: 11.2513
+    Astrid:
+      A1: 2.0568
+      A2: 9.1173
+      k1: 0.4432
+      alpha: 9.5721
+    Swift-EAGLE:
+      A1: 2.3587
+      A2: 3.9812
+      k1: 0.4377
+      alpha: 10.9759
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T12.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 146
+- trial: T13
+  expr: -A*D*(((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + Omega_b_over_Omega_m*((k/((k1/(1 + alpha*D))))**2/(1
+    + (k/((k1/(1 + alpha*D))))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G087] C_fit prescreen rank 39: [ablation A3 grammar G087] M2 kernels=[(''1'', ''alphaD'', ''k1''),
+    (''wb'', ''alphaD'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:39:44'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -19795.5
+  marginalized:
+  - alpha
+  sigma_fold: 14904.7
+  ladder:
+  - R: []
+    logZ_cross: -96250.0
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -19795.5
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -12804.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2906.1
+    SIMBA: -27277.2
+    Astrid: 1436.3
+    Swift-EAGLE: 3139.4
+  L_zero_shot: 62.32
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.38
+    SIMBA: 235.308
+    Astrid: 5.01
+    Swift-EAGLE: 4.581
+  L_map: 4.934
+  L_map_per_fold:
+    IllustrisTNG: 1.878
+    SIMBA: 15.584
+    Astrid: 0.996
+    Swift-EAGLE: 1.278
+  chi2_per_suite:
+    IllustrisTNG: 0.144
+    SIMBA: 1.199
+    Astrid: 0.077
+    Swift-EAGLE: 0.098
+  chi2_mean: 0.38
+  chi2_std: 0.474
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.144
+    SIMBA: 1.199
+    Astrid: 0.077
+    Swift-EAGLE: 0.098
+  fold_mu:
+    IllustrisTNG:
+      A: 1.8045
+      k1: 0.2626
+      alpha: 4.0679
+    SIMBA:
+      A: 1.9583
+      k1: 0.449
+      alpha: 4.9167
+    Astrid:
+      A: 1.9516
+      k1: 0.3119
+      alpha: 3.1759
+    Swift-EAGLE:
+      A: 1.8757
+      k1: 0.2631
+      alpha: 3.7882
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T13.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 76
+- trial: T14
+  expr: -A*D*(((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + f_b*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1
+    + alpha*D))))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - f_b
+  hypothesis: '[ablation A3 G099] C_fit prescreen rank 42: [ablation A3 grammar G099] M2 kernels=[(''1'', ''alphaD'', ''k1''),
+    (''fb'', ''alphaD'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:41:01'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -15433.8
+  marginalized:
+  - k1
+  sigma_fold: 12934.3
+  ladder:
+  - R: []
+    logZ_cross: -94712.9
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -15433.8
+    promoted: true
+  - R:
+    - k1
+    - A
+    logZ_cross: -14857.7
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2966.8
+    SIMBA: -23231.8
+    Astrid: 1625.3
+    Swift-EAGLE: 3205.8
+  L_zero_shot: 61.478
+  L_zero_shot_per_fold:
+    IllustrisTNG: 4.659
+    SIMBA: 231.349
+    Astrid: 4.652
+    Swift-EAGLE: 5.252
+  L_map: 4.713
+  L_map_per_fold:
+    IllustrisTNG: 1.663
+    SIMBA: 14.914
+    Astrid: 0.996
+    Swift-EAGLE: 1.279
+  chi2_per_suite:
+    IllustrisTNG: 0.128
+    SIMBA: 1.147
+    Astrid: 0.077
+    Swift-EAGLE: 0.098
+  chi2_mean: 0.363
+  chi2_std: 0.453
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.128
+    SIMBA: 1.147
+    Astrid: 0.077
+    Swift-EAGLE: 0.098
+  fold_mu:
+    IllustrisTNG:
+      A: 2.1025
+      k1: 0.349
+      alpha: 6.6667
+    SIMBA:
+      A: 2.2232
+      k1: 0.5489
+      alpha: 8.1241
+    Astrid:
+      A: 2.1951
+      k1: 0.3734
+      alpha: 4.9013
+    Swift-EAGLE:
+      A: 2.095
+      k1: 0.3484
+      alpha: 6.6533
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T14.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 85
+- trial: T15
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/((k1/(1
+    + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  hypothesis: '[ablation A3 G209] C_fit prescreen rank 45: [ablation A3 grammar G209] M2 kernels=[(''wb'', ''Om'', ''k1''),
+    (''1-wb'', ''alphaD'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:42:26'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -27070.5
+  marginalized:
+  - alpha
+  sigma_fold: 18232.5
+  ladder:
+  - R: []
+    logZ_cross: -91134.3
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -27070.5
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -9073.5
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2414.1
+    SIMBA: -34106.3
+    Astrid: 1708.0
+    Swift-EAGLE: 2913.7
+  L_zero_shot: 59.542
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.854
+    SIMBA: 225.861
+    Astrid: 4.649
+    Swift-EAGLE: 3.805
+  L_map: 4.066
+  L_map_per_fold:
+    IllustrisTNG: 1.553
+    SIMBA: 11.852
+    Astrid: 1.618
+    Swift-EAGLE: 1.241
+  chi2_per_suite:
+    IllustrisTNG: 0.129
+    SIMBA: 0.988
+    Astrid: 0.135
+    Swift-EAGLE: 0.103
+  chi2_mean: 0.339
+  chi2_std: 0.375
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.129
+    SIMBA: 0.988
+    Astrid: 0.135
+    Swift-EAGLE: 0.103
+  fold_mu:
+    IllustrisTNG:
+      A1: 2.4242
+      A2: 2.4177
+      k1: 0.5236
+      alpha: 15.7413
+    SIMBA:
+      A1: 3.2164
+      A2: 2.3599
+      k1: 0.6236
+      alpha: 14.0283
+    Astrid:
+      A1: 5.1846
+      A2: 1.8107
+      k1: 0.4487
+      alpha: 10.867
+    Swift-EAGLE:
+      A1: 2.8673
+      A2: 2.1506
+      k1: 0.4737
+      alpha: 13.8769
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T15.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 144
+- trial: T16
+  expr: -D*(A1*((k/(k1))**2/(1 + (k/(k1))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1
+    + alpha*D))))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  hypothesis: '[ablation A3 G046] C_fit prescreen rank 48: [ablation A3 grammar G046] M2 kernels=[(''1'', ''none'', ''k1''),
+    (''1-wb'', ''alphaD'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:44:51'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -10877.6
+  marginalized:
+  - alpha
+  - k1
+  sigma_fold: 10174.6
+  ladder:
+  - R: []
+    logZ_cross: -192367.0
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -37043.7
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -10877.6
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    - A2
+    logZ_cross: -8862.8
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2572.7
+    SIMBA: -17965.8
+    Astrid: 1726.3
+    Swift-EAGLE: 2789.3
+  L_zero_shot: 114.651
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.366
+    SIMBA: 436.554
+    Astrid: 13.378
+    Swift-EAGLE: 3.306
+  L_map: 1.958
+  L_map_per_fold:
+    IllustrisTNG: 0.49
+    SIMBA: 6.423
+    Astrid: 0.567
+    Swift-EAGLE: 0.354
+  chi2_per_suite:
+    IllustrisTNG: 0.041
+    SIMBA: 0.535
+    Astrid: 0.047
+    Swift-EAGLE: 0.029
+  chi2_mean: 0.163
+  chi2_std: 0.215
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.041
+    SIMBA: 0.535
+    Astrid: 0.047
+    Swift-EAGLE: 0.029
+  fold_mu:
+    IllustrisTNG:
+      A1: 0.2111
+      A2: 2.6217
+      k1: 0.424
+      alpha: 11.4999
+    SIMBA:
+      A1: 2.1144
+      A2: 0.1563
+      k1: 0.549
+      alpha: 8.3615
+    Astrid:
+      A1: 3.1241
+      A2: -0.8656
+      k1: 0.349
+      alpha: 7.0604
+    Swift-EAGLE:
+      A1: 2.489
+      A2: -0.7006
+      k1: 0.299
+      alpha: 6.8041
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T16.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 198
+- trial: T17
+  expr: -A*D*(((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)) + ((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    alpha:
+      lo: -5.0
+      hi: 30.0
+      spacing: lin
+  features:
+  - D
+  - Omega_m
+  hypothesis: '[ablation A3 G083] C_fit prescreen rank 51: [ablation A3 grammar G083] M2 kernels=[(''1'', ''alphaD'', ''k1''),
+    (''1'', ''Om'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:48:11'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -24848.9
+  marginalized:
+  - alpha
+  sigma_fold: 17246.1
+  ladder:
+  - R: []
+    logZ_cross: -86286.2
+    promoted: true
+  - R:
+    - alpha
+    logZ_cross: -24848.9
+    promoted: true
+  - R:
+    - alpha
+    - k1
+    logZ_cross: -11555.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2646.3
+    SIMBA: -32067.7
+    Astrid: 1631.2
+    Swift-EAGLE: 2941.3
+  L_zero_shot: 56.899
+  L_zero_shot_per_fold:
+    IllustrisTNG: 3.863
+    SIMBA: 214.666
+    Astrid: 4.78
+    Swift-EAGLE: 4.286
+  L_map: 3.921
+  L_map_per_fold:
+    IllustrisTNG: 1.555
+    SIMBA: 11.45
+    Astrid: 1.471
+    Swift-EAGLE: 1.208
+  chi2_per_suite:
+    IllustrisTNG: 0.12
+    SIMBA: 0.881
+    Astrid: 0.113
+    Swift-EAGLE: 0.093
+  chi2_mean: 0.302
+  chi2_std: 0.335
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.12
+    SIMBA: 0.881
+    Astrid: 0.113
+    Swift-EAGLE: 0.093
+  fold_mu:
+    IllustrisTNG:
+      A: 1.427
+      k1: 0.4739
+      alpha: 15.7126
+    SIMBA:
+      A: 1.5266
+      k1: 0.599
+      alpha: 14.8347
+    Astrid:
+      A: 1.3031
+      k1: 0.3989
+      alpha: 8.4162
+    Swift-EAGLE:
+      A: 1.4014
+      k1: 0.4489
+      alpha: 14.5459
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T17.md
+  n_coeff: 3
+  nl_nodes: 41
+  seconds: 89
+- trial: T18
+  expr: -D*(A1*Omega_b_over_Omega_m*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + A2*(1 - Omega_b_over_Omega_m)*((k/(k1*D**beta))**2/(1
+    + (k/(k1*D**beta))**2)))
+  lin:
+  - A1
+  - A2
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+    beta:
+      lo: -1.5
+      hi: 1.5
+      spacing: lin
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  hypothesis: '[ablation A3 G207] C_fit prescreen rank 54: [ablation A3 grammar G207] M2 kernels=[(''wb'', ''Om'', ''k1''),
+    (''1-wb'', ''Dbeta'', ''k1'')] shared_amp=False'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:49:42'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -18549.6
+  marginalized:
+  - k1
+  sigma_fold: 13973.7
+  ladder:
+  - R: []
+    logZ_cross: -73099.8
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -18549.6
+    promoted: true
+  - R:
+    - k1
+    - A1
+    logZ_cross: -9785.6
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2715.4
+    SIMBA: -25562.4
+    Astrid: 1206.5
+    Swift-EAGLE: 3090.8
+  L_zero_shot: 49.683
+  L_zero_shot_per_fold:
+    IllustrisTNG: 6.172
+    SIMBA: 179.782
+    Astrid: 5.582
+    Swift-EAGLE: 7.196
+  L_map: 0.802
+  L_map_per_fold:
+    IllustrisTNG: 0.55
+    SIMBA: 1.484
+    Astrid: 0.705
+    Swift-EAGLE: 0.468
+  chi2_per_suite:
+    IllustrisTNG: 0.046
+    SIMBA: 0.124
+    Astrid: 0.059
+    Swift-EAGLE: 0.039
+  chi2_mean: 0.067
+  chi2_std: 0.034
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.046
+    SIMBA: 0.124
+    Astrid: 0.059
+    Swift-EAGLE: 0.039
+  fold_mu:
+    IllustrisTNG:
+      A1: 1.049
+      A2: 2.9579
+      k1: -0.2816
+      beta: -0.4338
+    SIMBA:
+      A1: 1.7227
+      A2: 2.994
+      k1: -0.151
+      beta: -0.5
+    Astrid:
+      A1: 2.9474
+      A2: 2.4898
+      k1: 0.0459
+      beta: -0.1799
+    Swift-EAGLE:
+      A1: 2.6937
+      A2: 2.311
+      k1: -0.1044
+      beta: -0.2554
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T18.md
+  n_coeff: 4
+  nl_nodes: 41
+  seconds: 186
+- trial: T19
+  expr: -A*D*(Omega_b_over_Omega_m*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + (1 - Omega_b_over_Omega_m)*((k/(k1))**2/(1
+    + (k/(k1))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  hypothesis: '[ablation A3 G204] C_fit prescreen rank 57: [ablation A3 grammar G204] M2 kernels=[(''wb'', ''Om'', ''k1''),
+    (''1-wb'', ''none'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:52:50'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -12596.6
+  marginalized:
+  - k1
+  sigma_fold: 10864.8
+  ladder:
+  - R: []
+    logZ_cross: -103796.1
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -12596.6
+    promoted: true
+  - R:
+    - k1
+    - A
+    logZ_cross: -12442.0
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2718.7
+    SIMBA: -19400.8
+    Astrid: 1128.6
+    Swift-EAGLE: 2956.9
+  L_zero_shot: 66.419
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.555
+    SIMBA: 249.197
+    Astrid: 6.332
+    Swift-EAGLE: 4.59
+  L_map: 2.704
+  L_map_per_fold:
+    IllustrisTNG: 3.114
+    SIMBA: 4.636
+    Astrid: 1.16
+    Swift-EAGLE: 1.908
+  chi2_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.331
+    Astrid: 0.083
+    Swift-EAGLE: 0.136
+  chi2_mean: 0.193
+  chi2_std: 0.094
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.222
+    SIMBA: 0.331
+    Astrid: 0.083
+    Swift-EAGLE: 0.136
+  fold_mu:
+    IllustrisTNG:
+      A: 2.2025
+      k1: 0.074
+    SIMBA:
+      A: 2.3743
+      k1: 0.224
+    Astrid:
+      A: 2.3685
+      k1: 0.174
+    Swift-EAGLE:
+      A: 2.3121
+      k1: 0.099
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T19.md
+  n_coeff: 2
+  nl_nodes: 41
+  seconds: 41
+- trial: T20
+  expr: -A*D*(((k/(k1))**2/(1 + (k/(k1))**2)) + (1 - Omega_b_over_Omega_m)*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)))
+  lin:
+  - A
+  nl:
+    k1:
+      lo: 0.05
+      hi: 50.0
+      spacing: log
+  features:
+  - D
+  - Omega_b_over_Omega_m
+  - Omega_m
+  hypothesis: '[ablation A3 G049] C_fit prescreen rank 60: [ablation A3 grammar G049] M2 kernels=[(''1'', ''none'', ''k1''),
+    (''1-wb'', ''Om'', ''k1'')] shared_amp=True'
+  predicted_logZ_cross: null
+  predicted_chi2_mean: null
+  submitted: '2026-12-05 13:53:32'
+  status: presentable
+  gate0:
+    G0_1: true
+    G0_2: true
+    G0_3: true
+    G0_U: true
+    G0_U_min_frac_pass: 1.0
+  logZ_cross: -13103.2
+  marginalized:
+  - k1
+  sigma_fold: 10944.0
+  ladder:
+  - R: []
+    logZ_cross: -103947.3
+    promoted: true
+  - R:
+    - k1
+    logZ_cross: -13103.2
+    promoted: true
+  - R:
+    - k1
+    - A
+    logZ_cross: -12980.3
+    promoted: false
+  logZ_pred_per_fold:
+    IllustrisTNG: 2606.2
+    SIMBA: -19650.2
+    Astrid: 1090.3
+    Swift-EAGLE: 2850.5
+  L_zero_shot: 66.498
+  L_zero_shot_per_fold:
+    IllustrisTNG: 5.844
+    SIMBA: 249.011
+    Astrid: 6.339
+    Swift-EAGLE: 4.797
+  L_map: 2.965
+  L_map_per_fold:
+    IllustrisTNG: 3.443
+    SIMBA: 5.028
+    Astrid: 1.226
+    Swift-EAGLE: 2.164
+  chi2_per_suite:
+    IllustrisTNG: 0.246
+    SIMBA: 0.359
+    Astrid: 0.088
+    Swift-EAGLE: 0.155
+  chi2_mean: 0.212
+  chi2_std: 0.102
+  chi2_Cfv_Cdisc_per_suite:
+    IllustrisTNG: 0.246
+    SIMBA: 0.359
+    Astrid: 0.088
+    Swift-EAGLE: 0.155
+  fold_mu:
+    IllustrisTNG:
+      A: 1.2481
+      k1: 0.074
+    SIMBA:
+      A: 1.3473
+      k1: 0.224
+    Astrid:
+      A: 1.3422
+      k1: 0.174
+    Swift-EAGLE:
+      A: 1.3048
+      k1: 0.099
+  residuals: cfit_engine/ablation_cfit/A3/shard_2/residuals/T20.md
+  n_coeff: 2
+  nl_nodes: 41
+  seconds: 39

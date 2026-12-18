@@ -1,0 +1,29 @@
+{
+ "expr": "-A*D*(Omega_b_over_Omega_m*((k/(k1*(Omega_m/0.3)**(1/3)))**2/(1 + (k/(k1*(Omega_m/0.3)**(1/3)))**2)) + (1 - Omega_b_over_Omega_m)*((k/((k1/(1 + alpha*D))))**2/(1 + (k/((k1/(1 + alpha*D))))**2)))",
+ "lin": [
+  "A"
+ ],
+ "nl": {
+  "k1": {
+   "lo": 0.05,
+   "hi": 50.0,
+   "spacing": "log"
+  },
+  "alpha": {
+   "lo": -5.0,
+   "hi": 30.0,
+   "spacing": "lin"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "k1": "scale",
+  "alpha": "other"
+ },
+ "features": [
+  "D",
+  "Omega_b_over_Omega_m",
+  "Omega_m"
+ ],
+ "hypothesis": "[ablation A3 G208] C_fit prescreen rank 23: [ablation A3 grammar G208] M2 kernels=[('wb', 'Om', 'k1'), ('1-wb', 'alphaD', 'k1')] shared_amp=True"
+}

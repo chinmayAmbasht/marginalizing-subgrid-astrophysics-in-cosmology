@@ -1,0 +1,38 @@
+{
+ "expr": "-D*(D/Omega_b_over_Omega_m/0.3)**0.0703125*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.375/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.4921875 + B*k0**0.0546875*(k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125)/(1 + (k*Omega_b_over_Omega_m*(sigma_8/0.8)**0.078125/f_b*(D/Omega_b_over_Omega_m/0.3)**0.03125))**2) + (E*f_b*(Omega_b_over_Omega_m/0.16)**0.5625*(f_b/0.1)**0.0625*k0**0.00390625 - C*D*(sigma_8/0.8)**0.125*k1**0.28125*k0**-0.046875)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0*k0**-0.00390625/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m",
+  "sigma_8"
+ ],
+ "hypothesis": "Round 12 lane A (combine rule) on parent T53: add T54's inner reach-wavenumber tie y -> y k0^(-1/256) (both places) and T55's A-k0 and E-k0 ties retuned so they stack: A k0^(1/2) -> A k0^(63/128) and E ... -> E ... k0^(1/256) (half of T55's 1/128, which sends Astrid low). Scratch (A_R12): exact three-way combination -1107.1 (Astrid low); T53+T54 -670.1; + A k0^(63/128) -666.3; + E k0^(1/256) -666.0 (full ladder, Astrid high). All factors are constant in k: k^2 onset and bounded high-k end as in T53.",
+ "predicted_logZ_cross": -666.0,
+ "predicted_chi2_mean": 0.17
+}

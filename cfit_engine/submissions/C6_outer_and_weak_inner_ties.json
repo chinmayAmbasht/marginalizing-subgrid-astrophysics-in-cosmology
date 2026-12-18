@@ -1,0 +1,7 @@
+{"expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m", "sigma_8"],
+ "hypothesis": "T17 (outer amplitude A sqrt(k0)) with the inner deficit amplitude tied weakly to the inner scale, -C D k1^(1/4): the two ties act on different (linear, nonlinear) pairs and, with the weak inner tie, stack with A still the freed coefficient; the inner tie lifts SIMBA at R = {} and A covers TNG/Swift.",
+ "predicted_logZ_cross": -1586, "predicted_chi2_mean": 0.19}

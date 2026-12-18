@@ -1,0 +1,7 @@
+{"expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2/(1 + (k*D**0.5*(sigma_8/0.8)**0.25/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A*k0**0.5 + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))**2) + (E*f_b - C*D*k1**0.25)*((k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2/(1 + (k*(D/0.05)**0.75*(sigma_8/0.8)**1.0/k1)**2))",
+ "lin": ["A", "B", "C", "E"],
+ "nl": {"k0": {"lo": 0.1, "hi": 30, "spacing": "log"}, "k1": {"lo": 0.05, "hi": 30, "spacing": "log"}},
+ "roles": {"A": "amplitude", "B": "amplitude", "C": "amplitude", "E": "amplitude", "k0": "scale", "k1": "scale"},
+ "features": ["D", "f_b", "Omega_b_over_Omega_m", "sigma_8"],
+ "hypothesis": "T18 with the cosmic-baryon wavenumber k sqrt(D)/0.68 multiplied by (sigma_8/0.8)^(1/4): the scale over which the cosmic share of the missing baryons is redistributed grows weakly with sigma_8 (more massive haloes push it farther), the same direction as T15's sigma_8 in the inner wavenumber. Small single-change test; SIMBA sits within ~60 nats of its suite-level ceiling.",
+ "predicted_logZ_cross": -1560.2, "predicted_chi2_mean": 0.20}

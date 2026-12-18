@@ -1,0 +1,37 @@
+{
+ "expr": "-D*(Omega_b_over_Omega_m*((k*D**0.5/0.68)**2/(1 + (k*D**0.5/0.68)**2)) + (1 - Omega_b_over_Omega_m)*((k*Omega_b_over_Omega_m/(f_b*k0))**2/(1 + (k*Omega_b_over_Omega_m/(f_b*k0))**2)))*(A + B*(k*Omega_b_over_Omega_m/f_b)/(1 + (k*Omega_b_over_Omega_m/f_b))) + (E*f_b/k0**2.0 - C*D)*((k*(D/0.05)**0.75/k1)**2/(1 + (k*(D/0.05)**0.75/k1)**2))",
+ "lin": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "nl": {
+  "k0": {
+   "lo": 0.1,
+   "hi": 30,
+   "spacing": "log"
+  },
+  "k1": {
+   "lo": 0.05,
+   "hi": 30,
+   "spacing": "log"
+  }
+ },
+ "roles": {
+  "A": "amplitude",
+  "B": "amplitude",
+  "C": "amplitude",
+  "E": "amplitude",
+  "k0": "scale",
+  "k1": "scale"
+ },
+ "features": [
+  "D",
+  "f_b",
+  "Omega_b_over_Omega_m"
+ ],
+ "hypothesis": "T07 with the inner (high-k) f_b amplitude tied to the feedback reach: E f_b/k0^2 instead of E f_b. The high-k plateau of the ejected gas then scales as 1/k0^2, like the k^2 coefficient of the outer displaced-gas term, so a suite whose feedback reaches farther (small k0, SIMBA) is also more suppressed at high k. Same Stage-1 function space per suite (k0 is suite-level); it changes the population of the inner amplitude and the conditional path of the marginalized coefficient. Scratch engine: -3857 with k1.",
+ "predicted_logZ_cross": -3857,
+ "predicted_chi2_mean": 0.141
+}
